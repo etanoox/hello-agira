@@ -6,7 +6,7 @@ import PhotoGallery from './PhotoGallery.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import photos from '../data/photos.json';
-import { diodorusSlugs } from '../data/people';
+import { diodorusSlugs, peopleName } from '../data/people';
 import { getHistoryPage } from '../data/history';
 import { pageUrl, peopleUrl, personUrl, type Locale } from '../lib/i18n';
 
@@ -42,10 +42,12 @@ const diodorus = photos.diodorusImaginedBust;
       </div>
     </section>
 
-    <section class="history-reading section" aria-labelledby="history-reading-title">
-      <div class="container history-reading-grid">
-        <p class="eyebrow">{page.sectionEyebrow}</p>
-        <div><h2 id="history-reading-title">{page.sectionTitle}</h2><p>{page.readingText}</p><a class="text-link" href={peopleUrl(lang)}>{lang === 'it' ? 'Scopri le personalità di Agira' : 'Discover the people of Agira'}<Icon name="arrow"/></a></div>
+    <section class="section history-overview" aria-labelledby="history-reading-title">
+      <div class="container">
+        <div class="editorial-section-heading">
+          <div><p class="eyebrow">{page.sectionEyebrow}</p><h2 id="history-reading-title">{page.sectionTitle}</h2></div>
+          <p>{page.readingText}</p>
+        </div>
       </div>
     </section>
 
@@ -57,7 +59,7 @@ const diodorus = photos.diodorusImaginedBust;
           const largestWidth = photo ? Math.max(...photo.widths) : 0;
           return <article class={`history-chapter history-chapter-${chapter.number}${photo ? ' has-image' : ' is-typographic'}`} id={`history-${chapter.id}`}>
             <div class="history-chapter-copy">
-              <div class="history-chapter-top"><span>{chapter.number}</span><p class="eyebrow">{chapter.eyebrow}</p></div>
+              <div class="history-chapter-top"><span class="small-number" aria-hidden="true">{chapter.number}</span><p class="eyebrow">{chapter.eyebrow}</p></div>
               <h2>{chapter.title}</h2>
               <p>{chapter.text}</p>
               <div class="history-source-links">
@@ -88,6 +90,18 @@ const diodorus = photos.diodorusImaginedBust;
       </div>
     </section>
 
+    <section class="section" aria-labelledby="history-people-title">
+      <div class="container">
+        <div class="editorial-section-heading">
+          <div><p class="eyebrow">{page.peopleEyebrow}</p><h2 id="history-people-title">{peopleName[lang]}</h2></div>
+          <div class="editorial-section-action">
+            <p>{page.peopleIntro}</p>
+            <a class="text-link" href={peopleUrl(lang)}>{page.peopleAction}<Icon name="arrow"/></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <aside class="history-tradition-note"><div class="container"><div><p class="eyebrow">{lang === 'it' ? 'UNA NOTA SULLE FONTI' : 'A NOTE ON THE SOURCES'}</p><h2>{page.traditionTitle}</h2></div><div><p>{page.traditionText}</p><a class="text-link" href={page.sources.saint} target="_blank" rel="noopener noreferrer">{page.traditionSource}<Icon name="diagonal"/></a></div></div></aside>
 
     <section class="itinerary-next history-page-next" aria-label={lang === 'it' ? 'Continua a esplorare' : 'Keep exploring'}>
@@ -107,6 +121,9 @@ const diodorus = photos.diodorusImaginedBust;
 
 
 <style>
+  .history-overview{padding-bottom:0}
+  .history-overview + .history-chapters{padding-top:0}
+  @media(max-width:700px){.history-overview{padding-top:4rem}}
   #history-diodoro .history-chapter-visual{max-width:647px;margin-top:1.5rem}
   #history-diodoro .history-chapter-visual .photo-link{height:auto;aspect-ratio:auto}
   #history-diodoro .history-chapter-visual :global(img){display:block;height:auto}

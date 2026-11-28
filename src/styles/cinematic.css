@@ -619,7 +619,6 @@ body.gallery-is-open{overflow:hidden}
 .history-chapter-2::after{content:'Diodoro';position:absolute;z-index:-1;right:-.05em;bottom:-.25em;color:#ffffff0a;font-family:var(--display);font-size:clamp(7rem,20vw,19rem);line-height:.8;letter-spacing:-.09em;pointer-events:none}
 .history-chapter-2 .history-chapter-top .eyebrow{color:var(--grain)}
 .history-chapter-top{display:flex;align-items:center;gap:1rem;margin-bottom:2.2rem}
-.history-chapter-top>span{font-family:var(--display);font-size:1.5rem;letter-spacing:-.06em;color:#7b9183}
 .history-chapter-top .eyebrow{margin:0;font-size:.68rem}
 .history-chapter-copy h2{max-width:650px;font-size:clamp(2.4rem,4.8vw,5rem);line-height:.98;letter-spacing:-.065em}
 .history-chapter-copy>p{max-width:620px;margin-top:1.1rem;font-size:1rem;line-height:1.72;color:#46564e}
@@ -714,10 +713,11 @@ body.gallery-is-open{overflow:hidden}
 .events-hero-visual figcaption>a,.events-feature-photo figcaption>a{display:inline-flex;align-items:center;gap:.35rem;color:inherit}
 .events-hero-visual figcaption svg,.events-feature-photo figcaption svg{width:14px;height:14px}
 .events-calendar{background:var(--stone)}
-.events-calendar-heading{display:grid;grid-template-columns:1fr .7fr;gap:4rem;align-items:end;margin-bottom:3rem}
-.events-calendar-heading .eyebrow{color:var(--forest)}
-.events-calendar-heading h2{max-width:680px;font-size:clamp(2.8rem,5.7vw,5.6rem);line-height:.94;letter-spacing:-.07em}
-.events-calendar-heading>p{max-width:500px;margin-bottom:.25rem;font-size:.98rem;line-height:1.7}
+.editorial-section-heading{display:grid;grid-template-columns:1fr .7fr;gap:4rem;align-items:end;margin-bottom:3rem}
+.editorial-section-heading .eyebrow{color:var(--forest)}
+.editorial-section-heading h2{max-width:680px;font-size:clamp(2.8rem,5.7vw,5.6rem);line-height:.94;letter-spacing:-.07em}
+.editorial-section-heading>p,.editorial-section-action>p{max-width:500px;margin-bottom:.25rem;font-size:.98rem;line-height:1.7}
+.editorial-section-action .text-link{margin-top:.75rem}
 .events-featured{display:grid;grid-template-columns:1.08fr .88fr 200px;align-items:center;gap:clamp(1.5rem,4vw,4rem);padding-top:2rem;border-top:1px solid var(--line)}
 .events-feature-photo{min-width:0;margin:0}
 .events-feature-photo img{width:100%;height:clamp(300px,35vw,465px);object-fit:cover}
@@ -753,9 +753,9 @@ body.gallery-is-open{overflow:hidden}
   .events-hero-copy>p{font-size:.96rem}
   .events-hero-photo{height:auto;aspect-ratio:.98}
   .events-calendar{padding-block:4rem}
-  .events-calendar-heading{grid-template-columns:1fr;gap:.8rem;margin-bottom:2rem}
-  .events-calendar-heading h2{font-size:2.8rem}
-  .events-calendar-heading>p{font-size:.92rem}
+  .editorial-section-heading{grid-template-columns:1fr;gap:.8rem;margin-bottom:2rem}
+  .editorial-section-heading h2{font-size:2.8rem}
+  .editorial-section-heading>p,.editorial-section-action>p{font-size:.92rem}
   .events-featured{grid-template-columns:1fr;gap:1.5rem;padding-top:1.4rem}
   .events-feature-photo{grid-row:auto}
   .events-feature-photo img{height:auto;aspect-ratio:1.13}

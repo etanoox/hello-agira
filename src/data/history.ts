@@ -17,7 +17,7 @@ export function getHistoryPage(lang: Locale) {
     intro: l('Per capire Agira, seguiamo alcune tracce: la città antica di Agyrion, lo sguardo di Diodoro Siculo, la lunga vicenda dell’Abbazia di San Filippo e le memorie custodite nelle chiese. Le fonti non raccontano sempre le stesse cose: dove la storia lascia spazio alla tradizione, lo diciamo apertamente.', 'To understand Agira, follow a few traces: the ancient city of Agyrion, the perspective of Diodorus Siculus, the long history of San Filippo Abbey and the memories held in local churches. Sources do not always agree; where history meets tradition, we make that distinction clear.'),
     readingText: l('Nessun luogo racconta tutto da solo. Mettiamo accanto reperti, fonti scritte e tradizioni: una traccia per orientarsi, non una cronologia definitiva.', 'No single place tells the whole story. We bring archaeological finds, written sources and traditions together: a guide to reading the past, not a definitive chronology.'),
     action: l('Segui le tracce', 'Follow the traces'),
-    sectionEyebrow: l('01 / QUATTRO TRACCE', '01 / FOUR TRACES'),
+    sectionEyebrow: l('QUATTRO TRACCE', 'FOUR TRACES'),
     sectionTitle: l('Una città si legge a strati.', 'A town read in layers.'),
     chapters: [
       {
@@ -54,7 +54,7 @@ export function getHistoryPage(lang: Locale) {
         ],
       },
     ],
-    timelineEyebrow: l('02 / DATE DA TENERE A MENTE', '02 / DATES TO KEEP IN MIND'),
+    timelineEyebrow: l('DATE DA TENERE A MENTE', 'DATES TO KEEP IN MIND'),
     timelineTitle: l('Alcuni passaggi, non tutta la storia.', 'A few milestones, not the whole story.'),
     timeline: [
       { date: l('339 a.C.', '339 BCE'), text: l('Nell’età di Timoleonte, le fonti ricordano una fase di ricostruzione e crescita per Agyrion.', 'In the age of Timoleon, sources describe a period of rebuilding and growth for Agyrion.'), href: sources.cityHistory },
@@ -62,6 +62,9 @@ export function getHistoryPage(lang: Locale) {
       { date: l('1095–1101', '1095–1101'), text: l('In età normanna il monastero viene restaurato e affidato ai Benedettini, secondo la ricostruzione di Foti e Longo Minnolo.', 'In the Norman period, the monastery was restored and entrusted to the Benedictines, according to Foti and Longo Minnolo.'), href: sightUrl('abbey', lang) },
       { date: l('1537', '1537'), text: l('Una ricostruzione storica locale attribuisce a Carlo V il conferimento del titolo di città ad Agira.', 'A local historical account attributes Agira’s city title to Charles V in 1537.'), href: sources.cityHistory },
     ],
+    peopleEyebrow: l('LE PERSONE', 'THE PEOPLE'),
+    peopleIntro: l('Scopri la storia di Agira attraverso le persone che l’hanno vissuta e raccontata. Il primo profilo è dedicato a Diodoro Siculo.', 'Discover Agira’s history through the people who lived it and wrote about it. The first profile is dedicated to Diodorus Siculus.'),
+    peopleAction: l('Scopri le personalità di Agira', 'Discover the people of Agira'),
     traditionTitle: l('Storia e tradizione non sono la stessa cosa.', 'History and tradition are not the same thing.'),
     traditionText: l('Le agiografie di San Filippo propongono cronologie diverse: una lo colloca nel V secolo, un’altra nel I secolo. La tradizione agirina ha accolto soprattutto quest’ultima. Per questo distinguiamo la storia del monastero dalle narrazioni sulla vita del santo.', 'The hagiographies of San Filippo give different chronologies: one places him in the fifth century, another in the first. Agira’s local tradition has mostly followed the latter. We therefore distinguish the history of the monastery from the stories told about the saint’s life.'),
     traditionSource: l('Leggi lo studio sulle agiografie', 'Read the study of the hagiographies'),
