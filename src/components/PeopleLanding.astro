@@ -11,6 +11,7 @@ import { pageUrl, peopleUrl, personUrl, type Locale } from '../lib/i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const it = lang === 'it';
+const heroImage = 'heraclesImaginedBust';
 const alternatePaths = { it: peopleUrl('it'), en: peopleUrl('en') };
 const description = it
   ? 'Scopri le personalità di Agira: da Diodoro Siculo e Fortunato Fedele a Giuseppe Giusti Sinopoli ed Emilio Morina.'
@@ -19,17 +20,26 @@ const intro = it
   ? 'Uno storico dell’antica Agyrion, un medico del Seicento, un drammaturgo che portò le zolfare in teatro. Attraverso queste biografie puoi scoprire come Agira è stata raccontata, studiata e ricordata, anche da chi è partito lontano.'
   : 'A historian from ancient Agyrion, a seventeenth-century physician, a playwright who brought the sulphur mines to the stage. These biographies show how people have written about, studied and remembered Agira, even after moving far away.';
 ---
-<Base lang={lang} title={`${peopleName[lang]} | Hello Agira`} description={description} socialPhoto={people[0]?.image ?? 'historyHero'} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
+<Base lang={lang} title={`${peopleName[lang]} | Hello Agira`} description={description} socialPhoto={heroImage} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
   <SiteHeader lang={lang} alternatePaths={alternatePaths}/>
   <main id="main" tabindex="-1">
-    <section class="route-page-hero" aria-labelledby="people-title">
-      <div class="container route-page-copy">
-        <p class="eyebrow"><a href={pageUrl('history', lang)}>{it ? 'Storia di Agira' : 'History of Agira'}</a></p>
-        <h1 id="people-title">{peopleName[lang]}</h1>
-        <p>{intro}</p>
+    <section class="route-page-hero people-hero" aria-labelledby="people-title">
+      <div class="container route-page-hero-grid">
+        <div class="route-page-copy">
+          <p class="eyebrow"><a href={pageUrl('history', lang)}>{it ? 'Storia di Agira' : 'History of Agira'}</a></p>
+          <h1 id="people-title">{peopleName[lang]}</h1>
+          <p>{intro}</p>
+          <a class="button button-yellow" href="#people-profiles">{it ? 'Scopri le biografie' : 'Explore the biographies'}<Icon name="arrow"/></a>
+        </div>
+        <figure class="route-page-photo people-hero-photo">
+          <div class="people-hero-art">
+            <Photo name={heroImage} lang={lang} priority sizes="(max-width: 700px) 90vw, 46vw"/>
+          </div>
+          <figcaption>{[it ? 'Ercole, figura del mito' : 'Heracles, a figure of myth', photos[heroImage].credit[lang]].join(' · ')}</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section" aria-label={it ? 'Biografie' : 'Biographies'}>
+    <section id="people-profiles" class="section" aria-label={it ? 'Biografie' : 'Biographies'}>
       <div class="container people-grid">
         {people.map(person => (
           <article class="people-card">
@@ -49,7 +59,12 @@ const intro = it
   <SiteFooter lang={lang} alternatePaths={alternatePaths}/>
 </Base>
 <style>
-  .route-page-copy a { text-decoration: underline; text-underline-offset: .25em; }
+  .route-page-copy .eyebrow a { text-decoration: underline; text-underline-offset: .25em; }
+  .people-hero .route-page-copy h1 { overflow-wrap: anywhere; }
+  .people-hero-photo { min-width: 0; }
+  .people-hero-art { overflow: hidden; border-radius: 46% 46% 2px 2px; }
+  .people-hero-art :global(img) { display: block; height: auto; }
+  #people-profiles { scroll-margin-top: 2rem; }
   .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
   .people-card { display: flex; flex-direction: column; min-width: 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
   .people-card figure { margin: 0 0 1.2rem; }

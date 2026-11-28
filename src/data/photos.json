@@ -4298,5 +4298,29 @@
       "it": "Illustrazione di Hello Agira.",
       "en": "Illustration by Hello Agira."
     }
+  },
+  "heraclesImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Illustrazione di Ercole come busto in marmo chiaro, su sfondo verde scuro.",
+      "en": "Illustration of Heracles as a pale marble bust against a dark green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
   }
 }
