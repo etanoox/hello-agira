@@ -3820,8 +3820,7 @@
       "it": "Grafica Hello Agira · Foto dalla pagina Facebook Associazione Amici del Presepe Agira.",
       "en": "Graphic by Hello Agira · Photo from the Associazione Amici del Presepe Agira Facebook page."
     }
-  }
-,
+  },
   "breadForLifeGallery01": {
     "width": 1536,
     "height": 2048,
@@ -4096,6 +4095,198 @@
     "alt": {
       "it": "Ritratto di fantasia di Diodoro Siculo: un busto con rotoli su sfondo verde.",
       "en": "Imagined portrait of Diodorus Siculus: a bust with scrolls against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "fedeleImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Fortunato Fedele con gorgiera, su sfondo verde.",
+      "en": "Imagined bust of Fortunato Fedele with a ruff, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "giustiSinopoliImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Giuseppe Giusti Sinopoli con baffi e giacca, su sfondo verde.",
+      "en": "Imagined bust of Giuseppe Giusti Sinopoli with a moustache and jacket, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "morinaImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Emilio Morina in giacca e camicia aperta, su sfondo verde.",
+      "en": "Imagined bust of Emilio Morina in a jacket and open-collared shirt, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "sinopoliDiGiuntaImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Giovanni Pietro Sinopoli di Giunta in abito ecclesiastico, su sfondo verde.",
+      "en": "Imagined bust of Giovanni Pietro Sinopoli di Giunta in clerical dress, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "mineoImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Pietro Mineo in abito settecentesco, su sfondo verde.",
+      "en": "Imagined bust of Pietro Mineo in eighteenth-century dress, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "attardiImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Bonaventura Attardi in abito da frate, su sfondo verde.",
+      "en": "Imagined bust of Bonaventura Attardi in a friar’s habit, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "bonerbaImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Raffaele Bonerba in abito da frate, su sfondo verde.",
+      "en": "Imagined bust of Raffaele Bonerba in a friar’s habit, against a green background."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "valentiImaginedBust": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ],
+    "alt": {
+      "it": "Busto di fantasia di Angelo Valenti con occhiali e cravatta, su sfondo verde.",
+      "en": "Imagined bust of Angelo Valenti with glasses and a tie, against a green background."
     },
     "author": null,
     "authorUrl": null,

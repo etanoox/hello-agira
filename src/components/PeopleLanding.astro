@@ -13,11 +13,11 @@ const { lang } = Astro.props;
 const it = lang === 'it';
 const alternatePaths = { it: peopleUrl('it'), en: peopleUrl('en') };
 const description = it
-  ? 'Storie di persone legate ad Agira. Il primo ritratto è dedicato a Diodoro Siculo, autore della Biblioteca storica.'
-  : 'Stories of people connected to Agira. The first profile explores Diodorus Siculus, author of the Library of History.';
+  ? 'Scopri le personalità di Agira: da Diodoro Siculo e Fortunato Fedele a Giuseppe Giusti Sinopoli ed Emilio Morina.'
+  : 'Meet the people of Agira, from Diodorus Siculus and Fortunato Fedele to Giuseppe Giusti Sinopoli and Emilio Morina.';
 const intro = it
-  ? 'La storia di Agira si può leggere anche attraverso le persone che l’hanno raccontata, studiata e vissuta. Il percorso comincia con Diodoro Siculo, storico dell’antica Agyrion.'
-  : 'The history of Agira can also be told through the people who lived it, studied it and wrote about it. We begin with Diodorus Siculus, a historian from ancient Agyrion.';
+  ? 'Uno storico dell’antica Agyrion, un medico del Seicento, un drammaturgo che portò le zolfare in teatro. Attraverso queste biografie puoi scoprire come Agira è stata raccontata, studiata e ricordata, anche da chi è partito lontano.'
+  : 'A historian from ancient Agyrion, a seventeenth-century physician, a playwright who brought the sulphur mines to the stage. These biographies show how people have written about, studied and remembered Agira, even after moving far away.';
 ---
 <Base lang={lang} title={`${peopleName[lang]} | Hello Agira`} description={description} socialPhoto={people[0]?.image ?? 'historyHero'} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
   <SiteHeader lang={lang} alternatePaths={alternatePaths}/>
@@ -29,22 +29,18 @@ const intro = it
         <p>{intro}</p>
       </div>
     </section>
-    <section class="history-chapters section" aria-label={it ? 'Biografie' : 'Biographies'}>
-      <div class="container">
-        {people.map((person, index) => (
-          <article class="history-chapter">
-            <div class="history-chapter-copy">
-              <div class="history-chapter-top"><p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p></div>
-              <h2>{person.name[lang]}</h2>
-              <p>{person.summary[lang]}</p>
-              <div class="history-source-links">
-                <a class="text-link" href={personUrl(person.slugs[lang], lang)}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>
-              </div>
-            </div>
-            <figure class="history-chapter-visual">
-              <Photo name={person.image} lang={lang} priority={index === 0} sizes="(max-width: 700px) 90vw, 45vw"/>
+    <section class="section" aria-label={it ? 'Biografie' : 'Biographies'}>
+      <div class="container people-grid">
+        {people.map(person => (
+          <article class="people-card">
+            <figure>
+              <Photo name={person.image} lang={lang} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw"/>
               <figcaption>{[person.caption[lang], photos[person.image].credit?.[lang]].filter(Boolean).join(' · ')}</figcaption>
             </figure>
+            <p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p>
+            <h2>{person.name[lang]}</h2>
+            <p>{person.summary[lang]}</p>
+            <a class="text-link" href={personUrl(person.slugs[lang], lang)} aria-label={it ? `Leggi la biografia di ${person.name[lang]}` : `Read the biography of ${person.name[lang]}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>
           </article>
         ))}
       </div>
@@ -54,5 +50,14 @@ const intro = it
 </Base>
 <style>
   .route-page-copy a { text-decoration: underline; text-underline-offset: .25em; }
-  .history-chapter-visual :global(img) { display: block; height: auto; }
+  .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+  .people-card { display: flex; flex-direction: column; min-width: 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+  .people-card figure { margin: 0 0 1.2rem; }
+  .people-card figure :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .people-card figcaption { margin-top: .5rem; color: var(--muted); font-size: .75rem; }
+  .people-card .eyebrow { margin-bottom: .5rem; }
+  .people-card h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); margin-bottom: .6rem; }
+  .people-card h2 + p { flex: 1; font-size: .95rem; margin-bottom: .75rem; }
+  @media (max-width: 1000px) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .people-grid { grid-template-columns: 1fr; } }
 </style>

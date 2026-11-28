@@ -85,3 +85,169 @@ export const people: PersonProfile[] = [{
     },
   ],
 }];
+
+const l = (it: string, en: string): Text => ({ it, en });
+type Section = PersonProfile['sections'][number];
+const section = (id: string, title: Text, paragraphs: Text[], ...readings: Reading[]): Section =>
+  ({ id, title, paragraphs, readings });
+const profile = (slug: string, name: string, image: ImageKey, period: Text, role: Text,
+  summary: Text, sections: Section[]): PersonProfile => ({
+  slugs: l(slug, slug), name: l(name, name), image, period, role, summary,
+  caption: l('Ritratto di fantasia', 'Imagined portrait'), sections,
+});
+
+const fedele = 'https://www.treccani.it/enciclopedia/fortunato-fedele_(Dizionario-Biografico)/';
+const bonerba = 'https://www.treccani.it/enciclopedia/raffaele-bonerba_(Dizionario-Biografico)/';
+const attardi = 'https://www.agira.org/Biblioteca/bonaventura-attardi-agira-1683-1760.html';
+const historia = 'https://www.agira.org/Biblioteca/la-storia-di-agira-tra-sette-e-novecento-negli-scritti-di-bonaventura-attardi-e-giovanni-pietro-sinopoli-di-giunta.html';
+const sinopoli = 'https://www.agira.org/Biblioteca/giovanni-pietro-sinopoli-di-giunta.html';
+const morina = 'https://www.nuoveedizionibohemien.it/index.php/emilio-morina-un-poeta-tra-due-continenti/';
+const valenti = 'https://www.famigliagirinamilano.it/pagine/Biografia%20Valenti%20x%20w.pdf';
+
+people.push(
+  profile('fortunato-fedele', 'Fortunato Fedele', 'fedeleImaginedBust',
+    l('1550–1630', '1550–1630'), l('Medico', 'Physician'),
+    l('Nato ad Agira, Fortunato Fedele scrisse nel 1602 uno dei primi trattati sistematici di medicina legale, dedicato alle domande che la giustizia pone ai medici.',
+      'Born in Agira, Fortunato Fedele published one of the earliest systematic works on forensic medicine in 1602, examining the questions the justice system puts to physicians.'),
+    [
+      section('origini', l('Da San Filippo d’Argirò', 'From San Filippo d’Argirò'), [
+        l('Nelle fonti Fortunato compare anche come Fedeli o, in latino, Fidelis. Nacque nel 1550 a San Filippo d’Argirò, l’odierna Agira. Gli anni della formazione sono poco documentati: il rapporto con il medico siciliano Giovanni Filippo Ingrassia è plausibile, mentre i dettagli della sua carriera accademica sono meno sicuri.',
+          'Fortunato also appears in sources as Fedeli or, in Latin, Fidelis. He was born in 1550 in San Filippo d’Argirò, now Agira. Little is known about his training. A connection with the Sicilian physician Giovanni Filippo Ingrassia is plausible; the details of his academic career are less certain.'),
+      ], reading('Biografia · Treccani', 'Biography · Treccani', fedele)),
+      section('trattato', l('Quando il giudice interroga il medico', 'When a judge calls on a physician'), [
+        l('Stampato a Palermo nel 1602, il De relationibus medicorum è diviso in quattro libri. Affronta casi in cui il parere di un medico può avere conseguenze per un processo o per una decisione pubblica. Come valutare una ferita? Come discutere un sospetto avvelenamento? Riunire questioni simili in una sola opera significava rendere il sapere medico utile anche fuori dal luogo di cura.',
+          'Printed in Palermo in 1602, De relationibus medicorum consists of four books. It examines cases in which a physician’s opinion might affect a trial or a public decision. How should a wound be assessed? How should suspected poisoning be considered? Bringing such questions together made medical knowledge useful beyond the place where patients were treated.'),
+      ], reading('Scheda del volume · Wellcome Collection', 'Catalogue record · Wellcome Collection', 'https://wellcomecollection.org/works/snvh4gbu')),
+      section('eredita', l('Un’opera che viaggiò', 'A work that travelled'), [
+        l('Dopo la stampa siciliana, il trattato uscì a Venezia e a Lipsia. Le ristampe mostrano che il lavoro di Fedele trovò lettori lontano da Agira. La sua importanza sta nell’aver dato una forma organica a un campo in cui medicina e diritto avevano già cominciato a incontrarsi.',
+          'After its Sicilian printing, the treatise appeared in Venice and Leipzig. These editions show that Fedele’s work found readers far from Agira. His contribution was to give a systematic shape to a field in which medicine and law were already beginning to overlap.'),
+      ], reading('Le edizioni e gli altri scritti · Treccani', 'Editions and other writings · Treccani', fedele)),
+    ]),
+  profile('raffaele-bonerba', 'Raffaele Bonerba', 'bonerbaImaginedBust',
+    l('XVII secolo', '17th century'), l('Agostiniano e teologo', 'Augustinian friar and theologian'),
+    l('Dall’odierna Agira agli studi di Bologna e Milano, Raffaele Bonerba insegnò e scrisse di filosofia e teologia nell’Ordine agostiniano.',
+      'From present-day Agira to the schools of Bologna and Milan, Raffaele Bonerba taught and wrote about philosophy and theology within the Augustinian order.'),
+    [
+      section('formazione', l('Un percorso tra più città', 'A path through several cities'), [
+        l('Nato intorno al 1600 a San Filippo Argirense, Bonerba entrò giovane tra gli eremiti agostiniani. Studiò in Sicilia e in diverse città della penisola, fra cui Palermo, Siena e Bologna. Passò poi dall’apprendimento all’insegnamento e ricoprì incarichi negli studi dell’Ordine, tra Pavia e Milano.',
+          'Born around 1600 in San Filippo Argirense, Bonerba joined the Augustinian Hermits as a young man. He studied in Sicily and several cities on the Italian mainland, including Palermo, Siena and Bologna. He then took up teaching and held posts in the order’s schools in places including Pavia and Milan.'),
+      ], reading('Biografia · Treccani', 'Biography · Treccani', bonerba)),
+      section('filosofia', l('A che cosa serve la logica?', 'What is logic for?'), [
+        l('Bonerba partecipò al lavoro degli agostiniani per sistemare e discutere il pensiero di Egidio Romano. Tra i suoi temi c’è una distinzione utile anche al lettore di oggi: una cosa è studiare le regole del ragionamento, un’altra è usarle per affrontare un problema. È un esempio del genere di domande che animavano le scuole dell’epoca.',
+          'Bonerba took part in the Augustinians’ efforts to organise and discuss the thought of Giles of Rome. One distinction he explored remains useful today: studying the rules of reasoning is different from putting them to work on a problem. It is an example of the questions debated in the schools of his time.'),
+      ], reading('Le idee e il contesto · Treccani', 'Ideas and context · Treccani', bonerba)),
+      section('libri', l('I libri stampati a Palermo', 'Books printed in Palermo'), [
+        l('Accanto alla filosofia, Bonerba si occupò di predicazione e teologia morale. Il catalogo delle edizioni siciliane della Biblioteca comunale di Comiso registra sia i suoi Sacri problemi sui Vangeli della Quaresima sia il Viridarium. Sono due punti di partenza per seguire il suo lavoro attraverso le opere conservate.',
+          'Alongside philosophy, Bonerba wrote on preaching and moral theology. The catalogue of Sicilian editions held by Comiso’s public library records both his Sacri problemi on the Lenten Gospels and his Viridarium. They offer two starting points for exploring his surviving work.'),
+      ], reading('Catalogo delle edizioni siciliane · Biblioteca di Comiso', 'Catalogue of Sicilian editions · Comiso Library', 'https://www2.regione.sicilia.it/beniculturali/dirbenicult/soprintendenze/ragusa/Censimento%20edizioni%20siciliane%20biblio%20RG.pdf')),
+    ]),
+  profile('bonaventura-attardi', 'Bonaventura Attardi', 'attardiImaginedBust',
+    l('1683–1760', '1683–1760'), l('Agostiniano e storico di Agira', 'Augustinian friar and historian of Agira'),
+    l('Nel 1742 il frate agostiniano Bonaventura Attardi pubblicò una storia di Agira in cui il passato della città si intreccia con la tradizione di San Filippo.',
+      'In 1742 the Augustinian friar Bonaventura Attardi published a history of Agira that interweaves the town’s past with traditions about Saint Philip.'),
+    [
+      section('fra-bonaventura', l('Un frate che raccontò la sua città', 'A friar who wrote about his home town'), [
+        l('Nato ad Agira nel 1683, Attardi apparteneva all’Ordine agostiniano. Le notizie sulla sua vita sono meno abbondanti degli scritti che ci ha lasciato. I suoi libri e opuscoli lo mostrano impegnato nelle dispute religiose del Settecento, anche in polemica con Ludovico Antonio Muratori.',
+          'Born in Agira in 1683, Attardi belonged to the Augustinian order. We know less about his life than about his writings. His books and pamphlets show him taking part in the religious controversies of the eighteenth century, including debates with Ludovico Antonio Muratori.'),
+      ], reading('Note biografiche · Materiali per una storia di Agira', 'Biographical notes · Materials for a history of Agira', attardi)),
+      section('la-storia', l('Il libro del 1742', 'The book of 1742'), [
+        l('La Storia dell’Integra città di San Filippo d’Aggira uscì a Palermo. Attardi vi affronta la storia cittadina insieme ai temi che più lo appassionavano: le origini della Chiesa siciliana, la vita del patrono e il ruolo delle istituzioni religiose nella memoria locale. La riproduzione digitale permette di risalire direttamente a quest’opera, spesso citata da autori successivi.',
+          'The Storia dell’Integra città di San Filippo d’Aggira was published in Palermo. Attardi treats the town’s history alongside the subjects that mattered most to him: the origins of the Sicilian Church, the life of Agira’s patron saint and the place of religious institutions in local memory. A digital reproduction makes it possible to read the work directly, rather than only through later authors.'),
+      ], reading('Accedi all’edizione digitalizzata', 'Access the digitised edition', attardi)),
+      section('leggere-attardi', l('Che cosa ci dice oggi', 'What Attardi can tell us today'), [
+        l('Il libro è una testimonianza di come un autore del Settecento pensava il passato di Agira. Quando parla di tradizioni antiche, leggerlo insieme ad altre fonti aiuta a distinguere ciò che si può documentare da ciò che la comunità tramandava. Il confronto con Giovanni Pietro Sinopoli di Giunta mostra come la storia della stessa città sia stata scritta in epoche diverse.',
+          'The book shows how an eighteenth-century author understood Agira’s past. When it discusses old traditions, reading it alongside other sources helps distinguish what can be documented from what the community passed down. Comparing Attardi with Giovanni Pietro Sinopoli di Giunta shows how the history of the same town was written in different periods.'),
+      ], reading('Attardi e Sinopoli di Giunta a confronto', 'Attardi and Sinopoli di Giunta compared', historia)),
+    ]),
+  profile('pietro-mineo', 'Pietro Mineo', 'mineoImaginedBust',
+    l('1734–1799', '1734–1799'), l('Sacerdote e bibliofilo', 'Priest and book collector'),
+    l('La raccolta di libri del sacerdote Pietro Mineo è alla base del patrimonio della Biblioteca comunale di Agira, che oggi porta il suo nome.',
+      'The priest Pietro Mineo’s collection became a foundation of Agira’s public library, which now bears his name.'),
+    [
+      section('il-sacerdote', l('Un sacerdote nella Sicilia del Settecento', 'A priest in eighteenth-century Sicily'), [
+        l('Pietro Mineo visse tra il 1734 e il 1799. La ricerca della storica Rita Loredana Foti lo colloca in un ambiente in cui si discutevano i rapporti tra monarchia e Chiesa. Il suo profilo aiuta a leggere la raccolta libraria nel contesto della Sicilia in cui fu formata.',
+          'Pietro Mineo lived from 1734 to 1799. The historian Rita Loredana Foti places him in a world of debates about relations between the monarchy and the Church. His life helps set his library in the context of the Sicily in which it was assembled.'),
+      ], reading('Lo studio di Rita Loredana Foti · Università di Palermo', 'Rita Loredana Foti’s study · University of Palermo', 'https://iris.unipa.it/handle/10447/32983')),
+      section('la-raccolta', l('Da biblioteca privata a patrimonio cittadino', 'From private collection to public heritage'), [
+        l('La storia della biblioteca di Agira passa per la dotazione libraria di Mineo. Alla sua raccolta si affiancarono i libri dei conventi soppressi della città. Le due provenienze spiegano perché una biblioteca comunale conservi anche manoscritti, incunaboli e cinquecentine, cioè libri a stampa del Cinquecento.',
+          'The history of Agira’s library begins in part with Mineo’s books. His collection was joined by holdings from the town’s dissolved religious houses. These different origins help explain why a public library holds manuscripts, incunabula and books printed in the sixteenth century.'),
+      ], reading('Guida di Agira · Pro Loco', 'Guide to Agira · Pro Loco', 'https://www.prolocoagira.it/wp/wp-content/uploads/2018/05/guida-agira-compr.pdf')),
+      section('la-biblioteca', l('La biblioteca che porta il suo nome', 'The library that bears his name'), [
+        l('Il nome di Mineo è ancora quello della biblioteca comunale, registrata nell’Anagrafe delle biblioteche italiane. I fondi antichi raccontano la circolazione dei libri ad Agira: da chi li raccoglieva a chi, nel Novecento, contribuì a riordinarli e descriverli, come Giovanni Pietro Sinopoli di Giunta.',
+          'Agira’s public library still bears Mineo’s name in the Italian library directory. Its early collections tell the story of how books circulated in Agira, from the people who gathered them to those who helped organise and catalogue them in the twentieth century, such as Giovanni Pietro Sinopoli di Giunta.'),
+      ], reading('Scheda della Biblioteca comunale Pietro Mineo · ICCU', 'Pietro Mineo Public Library record · ICCU', 'https://anagrafe.iccu.sbn.it/isil/IT-EN0002')),
+    ]),
+  profile('giuseppe-giusti-sinopoli', 'Giuseppe Giusti Sinopoli', 'giustiSinopoliImaginedBust',
+    l('1866–1923', '1866–1923'), l('Drammaturgo', 'Playwright'),
+    l('Maestro, attore e drammaturgo, Giuseppe Giusti Sinopoli portò sulla scena la vita dei minatori di zolfo e fece del siciliano una lingua di teatro.',
+      'A teacher, actor and playwright, Giuseppe Giusti Sinopoli brought the lives of sulphur miners to the stage and made Sicilian a language of theatre.'),
+    [
+      section('maestro-e-attore', l('Tra scuola e teatro', 'Between school and theatre'), [
+        l('Nato ad Agira nel 1866, Giusti Sinopoli cominciò a pubblicare versi da giovane. Fu maestro elementare a Nissoria e frequentò il teatro anche dall’interno, come attore e capocomico al Machiavelli di Catania. L’esperienza di scena aiuta a capire la cura che, da autore, dedicò ai gesti e ai dialoghi.',
+          'Born in Agira in 1866, Giusti Sinopoli began publishing verse when he was young. He taught primary school in Nissoria and knew theatre from the inside, as an actor and company leader at the Machiavelli in Catania. His experience on stage helps explain the care he later gave to gestures and dialogue.'),
+      ], reading('Il contesto biografico e teatrale · Università di Roma Tor Vergata', 'Life and theatrical context · University of Rome Tor Vergata', 'https://art.torvergata.it/retrieve/e291c0d4-38a5-cddb-e053-3a05fe0aa144/Chiodo_172-222.pdf')),
+      section('la-zolfara', l('La zolfara, dalla miniera al palco', 'La zolfara: from mine to stage'), [
+        l('Nella regione in cui Giusti Sinopoli insegnava, l’estrazione dello zolfo segnava la vita di molte famiglie. La zolfara porta questo mondo a teatro: il lavoro sotterraneo, i rapporti di potere e le possibilità di riscatto diventano materia drammatica. Il siciliano dà voce ai personaggi e contribuisce alla forza delle rappresentazioni.',
+          'In the area where Giusti Sinopoli taught, sulphur mining shaped the lives of many families. La zolfara put their world on stage: work underground, relationships of power and the possibility of resistance all become part of the drama. Sicilian gives the characters their voices and adds to the force of the performances.'),
+      ], reading('Lo studio di Sergio Pattavina · Università di Palermo', 'Sergio Pattavina’s study · University of Palermo', 'https://iris.unipa.it/handle/10447/26436')),
+      section('versioni', l('Un’opera in più versioni', 'A play in several versions'), [
+        l('Il Centro Studi del Teatro Stabile di Torino registra una prima rappresentazione nel 1894 per la versione in due atti. Lo studio custodito nell’archivio di Tor Vergata segnala un’edizione a stampa del 1896 e una versione in tre atti del 1904. Sono tappe distinte della stessa opera, tra il lavoro sul palcoscenico e quello sulla pagina.',
+          'The Teatro Stabile di Torino’s research centre records a first performance in 1894 for the two-act version. The study held in the Tor Vergata archive notes a printed edition from 1896 and a three-act version from 1904. These are different stages in the life of one play, both on stage and on the page.'),
+      ], reading('Scheda teatrale · Teatro Stabile di Torino', 'Theatre record · Teatro Stabile di Torino', 'https://archivio.teatrostabiletorino.it/oggetti/46347-la-zolfara-dramma-in-due-atti-giuseppe-giusti-sinopoli')),
+    ]),
+  profile('giovanni-pietro-sinopoli-di-giunta', 'Giovanni Pietro Sinopoli di Giunta', 'sinopoliDiGiuntaImaginedBust',
+    l('1871–1940', '1871–1940'), l('Sacerdote, storico e bibliotecario', 'Priest, historian and librarian'),
+    l('Missionario fra gli emigrati italiani negli Stati Uniti, Giovanni Pietro Sinopoli di Giunta tornò a occuparsi dei documenti, dei libri e della storia di Agira.',
+      'A missionary among Italian immigrants in the United States, Giovanni Pietro Sinopoli di Giunta went on to study the records, books and history of Agira.'),
+    [
+      section('missione', l('Da Agira a Iron Mountain', 'From Agira to Iron Mountain'), [
+        l('Nato ad Agira nel 1871, Sinopoli di Giunta svolse attività missionaria fra gli emigrati italiani. A Iron Mountain, nel Michigan, si occupò di una comunità cresciuta attorno alle miniere di ferro e seguì da vicino la costruzione e la decorazione di una nuova chiesa. Nel 1903 lasciò un suo resoconto dell’esperienza.',
+          'Born in Agira in 1871, Sinopoli di Giunta served as a missionary among Italian immigrants. In Iron Mountain, Michigan, he worked with a community that had grown around the iron mines and took an active part in building and decorating a new church. In 1903 he left his own account of the experience.'),
+      ], reading('La missione e il Ricordo agli italiani di Iron Mountain', 'The mission and his account of Iron Mountain', sinopoli)),
+      section('agyrium', l('Agyrium e gli archivi di Agira', 'Agyrium and Agira’s archives'), [
+        l('Agira tornò al centro delle sue ricerche: studiò le carte dell’Abbazia di San Filippo e lavorò a più stesure di Agyrium, una storia della città dalle origini ai suoi tempi. Rimasta a lungo in dattiloscritto, l’opera si può leggere oggi online. Il confronto con Bonaventura Attardi permette di vedere come cambiarono le domande e i metodi con cui si raccontava il passato locale.',
+          'Agira returned to the centre of his research. He studied the records of San Filippo Abbey and drafted several versions of Agyrium, a history of the town from its origins to his own time. Long preserved as a typescript, the work can now be read online. Comparing it with Bonaventura Attardi’s history shows how the questions and methods of local history changed over time.'),
+      ], reading('Agyrium e il confronto con Attardi', 'Agyrium and a comparison with Attardi', historia)),
+      section('biblioteca', l('Il lavoro in biblioteca', 'Work at the library'), [
+        l('Dagli anni Venti fu a lungo bibliotecario della comunale Pietro Mineo. Ne riordinò i fondi, lavorò agli spazi di lettura e contribuì alla Notazione bibliografica degli incunaboli del 1936. Il catalogo è una traccia concreta del suo lavoro, accanto ai testi sui costumi e sulle feste di Agira.',
+          'From the 1920s he worked for many years as librarian at the Pietro Mineo Public Library. He reorganised its holdings, improved the reading spaces and helped compile the 1936 catalogue of incunabula. The catalogue is a tangible record of his work, alongside his writings about Agira’s customs and festivals.'),
+      ], reading('Biografia, documenti e fotografie', 'Biography, documents and photographs', sinopoli)),
+    ]),
+  profile('emilio-morina', 'Emilio Morina', 'morinaImaginedBust',
+    l('1888–1981', '1888–1981'), l('Medico e poeta', 'Physician and poet'),
+    l('Medico a New York e poeta in dialetto agirino, Emilio Morina raccontò il paese natale attraverso le voci, i lavori e le abitudini di ogni giorno.',
+      'A physician in New York and a poet in Agira’s dialect, Emilio Morina wrote about his home town through its everyday voices, trades and habits.'),
+    [
+      section('due-sponde', l('Tra Agira e New York', 'Between Agira and New York'), [
+        l('Morina nacque ad Agira nel 1888. Dopo gli studi di medicina e la specializzazione in pediatria, partì per gli Stati Uniti nel 1922. Esercitò a New York e visse a Brooklyn. Aveva già pubblicato poesie prima di partire: la distanza diede un nuovo contesto a un legame con Agira che era presente fin dai primi versi.',
+          'Morina was born in Agira in 1888. After studying medicine and specialising in paediatrics, he left for the United States in 1922. He practised in New York and lived in Brooklyn. He had already published poetry before leaving; distance gave a new setting to a bond with Agira that was there from his earliest verses.'),
+      ], reading('Un poeta tra due continenti · Graziella Graziano', 'A poet between two continents · Graziella Graziano', morina)),
+      section('poesia', l('Una lingua per la vita del paese', 'A language for everyday life'), [
+        l('Da Primintiu a La surgiva, Morina tornò alle parole con cui aveva imparato a conoscere Agira. Nei suoi versi ci sono le feste e le fatiche, i mestieri e i pettegolezzi. La lingua locale permette di cogliere il ritmo di una conversazione e l’ironia con cui si racconta un fatto di paese.',
+          'From Primintiu to La surgiva, Morina returned to the words through which he had learned to know Agira. His verses capture celebrations and hardships, trades and gossip. The local dialect preserves the rhythms of conversation and the humour of a story told around town.'),
+      ], reading('Le raccolte e la lingua di Morina', 'Morina’s collections and language', morina)),
+      section('antologia', l('Da dove cominciare a leggerlo', 'Where to start reading'), [
+        l('L’antologia del 2006, promossa dall’Università Popolare di Agira e curata con il contributo di Concetta Brex, riunisce una scelta di liriche. Si può cominciare da La surgiva e poi seguire le scene della vita quotidiana: il lavoro, gli incontri e i piccoli gesti da cui Morina ricavava una poesia.',
+          'The 2006 anthology, promoted by Agira’s community education association and prepared with the contribution of Concetta Brex, brings together a selection of poems. A reader might start with La surgiva and then follow the scenes of everyday life: work, encounters and the small gestures from which Morina made poetry.'),
+      ], reading('Consulta l’antologia Le poesie di Emilio Morina', 'Explore the anthology Le poesie di Emilio Morina', 'https://diazilla.com/doc/411297/le-poesie-di-emilio-morina--516kb')),
+    ]),
+  profile('angelo-valenti', 'Angelo Valenti', 'valentiImaginedBust',
+    l('XX secolo', '20th century'), l('Avvocato e filantropo', 'Lawyer and philanthropist'),
+    l('Da Agira a Milano, Angelo Valenti promosse iniziative di formazione e sostegno per i giovani. Con Angela Corazza legò il suo nome a una fondazione che porta il nome di entrambi.',
+      'From Agira to Milan, Angelo Valenti promoted training and support for young people. With Angela Corazza he helped establish a foundation that bears both their names.'),
+    [
+      section('agira-milano', l('Da Agira a Milano', 'From Agira to Milan'), [
+        l('Angelo Valenti crebbe ad Agira e costruì la propria vita professionale a Milano. Le ricostruzioni della Famiglia Agirina ricordano il legame tra le due città: la possibilità di trovare un lavoro al Nord dipendeva anche da dove vivere, da come formarsi e da chi poteva aiutare nei primi passi.',
+          'Angelo Valenti grew up in Agira and built his professional life in Milan. Accounts from the Famiglia Agirina recall the link between the two towns: finding work in northern Italy also depended on a place to live, access to training and someone to help with the first steps.'),
+      ], reading('La biografia conservata dalla Famiglia Agirina di Milano', 'The biography held by the Famiglia Agirina in Milan', valenti)),
+      section('formazione', l('Una casa e una possibilità di formazione', 'A place to live and a chance to learn'), [
+        l('Il racconto pubblicato dalla Pro Loco di Agira ripercorre la storia della struttura milanese di via Monza, legata ad Angelo e Angela Valenti. L’esperienza mette in luce un aspetto concreto della loro filantropia: accompagnare i giovani nel passaggio dalla formazione al lavoro e alla vita in una città nuova.',
+          'An account published by Pro Loco Agira traces the history of the premises on Via Monza in Milan associated with Angelo and Angela Valenti. It illustrates a practical side of their philanthropy: helping young people move from training into work and settle in a new city.'),
+      ], reading('La storia di Corte Valenti · Pro Loco Agira', 'The story of Corte Valenti · Pro Loco Agira', 'https://www.prolocoagira.it/wp/2024/06/02/1148/')),
+      section('fondazione', l('La Fondazione Angelo e Angela Valenti', 'The Angelo and Angela Valenti Foundation'), [
+        l('Un decreto del 22 novembre 1971 riconobbe la personalità giuridica della Fondazione Angelo e Angela Valenti, con sede a Milano. Dopo la morte di Angelo, nel 1975, Angela Corazza assunse la presidenza e proseguì l’opera. L’archivio della Famiglia Agirina conserva inoltre il ricordo dei busti dedicati ad Angelo a Milano e ad Agira.',
+          'A decree dated 22 November 1971 gave legal recognition to the Angelo and Angela Valenti Foundation, based in Milan. After Angelo’s death in 1975, Angela Corazza became president and continued the work. The Famiglia Agirina archive also records the busts dedicated to Angelo in Milan and Agira.'),
+      ], reading('Il decreto di riconoscimento · Gazzetta Ufficiale', 'The decree of recognition · Official Gazette', 'https://www.gazzettaufficiale.it/eli/id/1972/05/19/071U1430/sg'),
+      reading('Archivio della Famiglia Agirina', 'Famiglia Agirina archive', 'https://www.famigliagirinamilano.it/')),
+    ]),
+);

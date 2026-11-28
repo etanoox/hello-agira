@@ -24,7 +24,8 @@ const schema = site && {
   '@graph': [
     {
       '@type': 'Person', '@id': new URL(`${alternatePaths.it}#person`, site).href,
-      name: person.name[lang], alternateName: person.name[it ? 'en' : 'it'],
+      name: person.name[lang],
+      ...(person.name.it !== person.name.en ? { alternateName: person.name[it ? 'en' : 'it'] } : {}),
       description: person.summary[lang], jobTitle: person.role[lang],
       image: imageReference(site, person.image),
       mainEntityOfPage: { '@id': `${currentUrl}#page` },
@@ -91,6 +92,7 @@ const schema = site && {
 <style>
   .profile-breadcrumb { display: flex; flex-wrap: wrap; gap: .4rem; }
   .profile-breadcrumb a { text-decoration: underline; text-underline-offset: .25em; }
+  .route-page-copy h1 { font-size: clamp(2.65rem, 6vw, 6rem); overflow-wrap: anywhere; }
   .profile-photo :global(img) { display: block; height: auto; }
   .profile-section + .profile-section > .container { border-top: 1px solid var(--line); padding-top: 2rem; }
   .profile-section + .profile-section { padding-top: 0; }

@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { imageMetadata, imageFile } from '../src/lib/image-metadata.ts';
+import { people } from '../src/data/people.ts';
+import { personUrl } from '../src/lib/i18n.ts';
 const directory = 'dist';
 for (const name of fs.readdirSync(path.join(directory, 'images'))) {
   const file = path.join(directory, 'images', name);
@@ -11,7 +13,7 @@ const read = file => fs.readFileSync(path.join(directory,file),'utf8');
 const htmlPages = ['it/index.html','en/index.html','it/itinerari/index.html','en/itineraries/index.html','it/cosa-vedere/index.html','en/things-to-see/index.html','it/mangiare/index.html','en/food-and-drink/index.html','it/dormire/index.html','en/where-to-stay/index.html','it/storia/index.html','en/history/index.html','it/eventi/index.html','en/events/index.html','it/sagra-cassatella/index.html','en/cassatella-festival/index.html'];
 const detailPairs = [
   { it: '/it/storia/personaggi/', en: '/en/history/people/' },
-  { it: '/it/storia/personaggi/diodoro-siculo/', en: '/en/history/people/diodorus-siculus/' },
+  ...people.map(person => ({ it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') })),
   { it: '/it/un-pane-per-la-vita/', en: '/en/un-pane-per-la-vita/' },
   { it: '/it/invecchiare-non-significa-arrendersi/', en: '/en/growing-older-seminar/' },
   { it: '/it/convegno-diodoro-siculo/', en: '/en/diodorus-siculus-conference/' },

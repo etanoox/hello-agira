@@ -63,7 +63,7 @@ export function getHistoryPage(lang: Locale) {
       { date: l('1537', '1537'), text: l('Una ricostruzione storica locale attribuisce a Carlo V il conferimento del titolo di città ad Agira.', 'A local historical account attributes Agira’s city title to Charles V in 1537.'), href: sources.cityHistory },
     ],
     peopleEyebrow: l('LE PERSONE', 'THE PEOPLE'),
-    peopleIntro: l('Scopri la storia di Agira attraverso le persone che l’hanno vissuta e raccontata. Il primo profilo è dedicato a Diodoro Siculo.', 'Discover Agira’s history through the people who lived it and wrote about it. The first profile is dedicated to Diodorus Siculus.'),
+    peopleIntro: l('Scopri la storia di Agira attraverso le persone che l’hanno vissuta e raccontata: da Diodoro Siculo a Fortunato Fedele, Giuseppe Giusti Sinopoli ed Emilio Morina.', 'Discover Agira’s history through the people who lived it and wrote about it, from Diodorus Siculus to Fortunato Fedele, Giuseppe Giusti Sinopoli and Emilio Morina.'),
     peopleAction: l('Scopri le personalità di Agira', 'Discover the people of Agira'),
     traditionTitle: l('Storia e tradizione non sono la stessa cosa.', 'History and tradition are not the same thing.'),
     traditionText: l('Le agiografie di San Filippo propongono cronologie diverse: una lo colloca nel V secolo, un’altra nel I secolo. La tradizione agirina ha accolto soprattutto quest’ultima. Per questo distinguiamo la storia del monastero dalle narrazioni sulla vita del santo.', 'The hagiographies of San Filippo give different chronologies: one places him in the fifth century, another in the first. Agira’s local tradition has mostly followed the latter. We therefore distinguish the history of the monastery from the stories told about the saint’s life.'),
