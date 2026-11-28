@@ -1,0 +1,15 @@
+---
+import PersonDetail from '../../../../components/PersonDetail.astro';
+import { people } from '../../../../data/people';
+import { clusters, locales, peopleSegments } from '../../../../lib/i18n';
+
+export function getStaticPaths() {
+  return locales.flatMap(lang => people.map(person => ({
+    params: { lang, collection: clusters.history[lang], entry: peopleSegments[lang], person: person.slugs[lang] },
+    props: { lang, person },
+  })));
+}
+
+const { lang, person } = Astro.props;
+---
+<PersonDetail lang={lang} person={person}/>

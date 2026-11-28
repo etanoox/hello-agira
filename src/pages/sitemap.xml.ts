@@ -1,6 +1,7 @@
+import { people } from '../data/people';
 import { getSightPages } from '../data/sight-pages';
 import type { APIRoute } from 'astro';
-import { pageUrl, itinerarySlugs, itineraryUrl, type ItineraryId, sightUrl } from '../lib/i18n';
+import { pageUrl, itinerarySlugs, itineraryUrl, type ItineraryId, sightUrl, peopleUrl, personUrl } from '../lib/i18n';
 export const GET: APIRoute = ({ site }) => {
   const pairs = [
     { it: pageUrl('quiz', 'it'), en: pageUrl('quiz', 'en') },
@@ -23,6 +24,8 @@ export const GET: APIRoute = ({ site }) => {
     { it: pageUrl('eat', 'it'), en: pageUrl('eat', 'en') },
     { it: pageUrl('stay', 'it'), en: pageUrl('stay', 'en') },
     { it: pageUrl('history', 'it'), en: pageUrl('history', 'en') },
+    { it: peopleUrl('it'), en: peopleUrl('en') },
+    ...people.map(person => ({ it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') })),
     { it: pageUrl('events', 'it'), en: pageUrl('events', 'en') },
     { it: pageUrl('festival', 'it'), en: pageUrl('festival', 'en') },
     { it: pageUrl('saintFestival', 'it'), en: pageUrl('saintFestival', 'en') },

@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { peopleName, type PersonProfile } from '../data/people';
+import photos from '../data/photos.json';
+import { pageUrl, peopleUrl, personUrl, type Locale } from '../lib/i18n';
+import { imageReference, serializeSchema } from '../lib/schema';
+
+interface Props { lang: Locale; person: PersonProfile }
+const { lang, person } = Astro.props;
+const it = lang === 'it';
+const alternatePaths = { it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') };
+const historyPath = pageUrl('history', lang);
+const hubPath = peopleUrl(lang);
+const historyLabel = it ? 'Storia di Agira' : 'History of Agira';
+const credit = photos[person.image].credit?.[lang];
+const site = Astro.site?.protocol === 'https:' ? Astro.site : undefined;
+const currentUrl = site && new URL(alternatePaths[lang], site).href;
+const schema = site && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': new URL(`${alternatePaths.it}#person`, site).href,
+      name: person.name[lang], alternateName: person.name[it ? 'en' : 'it'],
+      description: person.summary[lang], jobTitle: person.role[lang],
+      image: imageReference(site, person.image),
+      mainEntityOfPage: { '@id': `${currentUrl}#page` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [historyPath, hubPath, alternatePaths[lang]].map((path, index) => ({
+        '@type': 'ListItem', position: index + 1, item: new URL(path, site).href,
+        name: [historyLabel, peopleName[lang], person.name[lang]][index],
+      })),
+    },
+  ],
+};
+---
+<Base lang={lang} title={`${person.name[lang]} | ${peopleName[lang]} | Hello Agira`} description={person.summary[lang]} socialPhoto={person.image} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
+  {schema && <script type="application/ld+json" set:html={serializeSchema(schema)}/>}
+  <SiteHeader lang={lang} alternatePaths={alternatePaths}/>
+  <main id="main" tabindex="-1">
+    <section class="route-page-hero" aria-labelledby="person-title">
+      <div class="container route-page-hero-grid">
+        <div class="route-page-copy">
+          <nav class="eyebrow profile-breadcrumb" aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'}>
+            <a href={historyPath}>{historyLabel}</a><span aria-hidden="true"> / </span><a href={hubPath}>{peopleName[lang]}</a>
+          </nav>
+          <p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p>
+          <h1 id="person-title">{person.name[lang]}</h1>
+          <p>{person.summary[lang]}</p>
+          <a class="button button-yellow" href={`#${person.sections[0].id}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>
+        </div>
+        <figure class="route-page-photo profile-photo">
+          <Photo name={person.image} lang={lang} priority sizes="(max-width: 700px) 90vw, 45vw"/>
+          <figcaption>{[person.caption[lang], credit].filter(Boolean).join(' · ')}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {person.sections.map((section, i) => (
+      <section class="history-reading profile-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <div class="container history-reading-grid">
+          <p class="eyebrow" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <div>
+            <h2 id={`${section.id}-title`}>{section.title[lang]}</h2>
+            {section.paragraphs.map(p => <p>{p[lang]}</p>)}
+            {section.readings && <div class="history-source-links">
+              {section.readings.map(reading => <a class="text-link" href={reading.href}>{reading.label[lang]}<Icon name="diagonal"/></a>)}
+            </div>}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <div class="itinerary-next history-page-next">
+      <div class="container itinerary-next-inner">
+        <div><p class="eyebrow">{it ? 'Continua a esplorare' : 'Keep exploring'}</p><h2>{historyLabel}</h2></div>
+        <div class="itinerary-next-links">
+          <a class="button button-yellow" href={hubPath}>{peopleName[lang]}<Icon name="arrow"/></a>
+          <a class="text-link" href={historyPath}>{it ? 'Torna alla pagina Storia' : 'Back to the History page'}<Icon name="arrow"/></a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <SiteFooter lang={lang} alternatePaths={alternatePaths}/>
+</Base>
+<style>
+  .profile-breadcrumb { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .profile-breadcrumb a { text-decoration: underline; text-underline-offset: .25em; }
+  .profile-photo :global(img) { display: block; height: auto; }
+  .profile-section + .profile-section > .container { border-top: 1px solid var(--line); padding-top: 2rem; }
+  .profile-section + .profile-section { padding-top: 0; }
+</style>

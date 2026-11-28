@@ -70,3 +70,8 @@ export const sightSlugs = {
 } as const;
 export type SightId = keyof typeof sightSlugs;
 export const sightUrl = (id: SightId, lang: Locale) => `${pageUrl('sights', lang)}${sightSlugs[id][lang]}/`;
+
+
+export const peopleSegments = { it: 'personaggi', en: 'people' } as const;
+export const peopleUrl = (lang: Locale) => `${pageUrl('history', lang)}${peopleSegments[lang]}/`;
+export const personUrl = (slug: string, lang: Locale) => `${peopleUrl(lang)}${slug}/`;
