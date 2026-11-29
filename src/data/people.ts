@@ -147,22 +147,28 @@ people.push(
       ], reading('Catalogo delle edizioni siciliane · Biblioteca di Comiso', 'Catalogue of Sicilian editions · Comiso Library', 'https://www2.regione.sicilia.it/beniculturali/dirbenicult/soprintendenze/ragusa/Censimento%20edizioni%20siciliane%20biblio%20RG.pdf')),
     ]),
   profile('bonaventura-attardi', 'Bonaventura Attardi', 'attardiImaginedBust',
-    l('1683–1760', '1683–1760'), l('Agostiniano e storico di Agira', 'Augustinian friar and historian of Agira'),
-    l('Nel 1742 il frate agostiniano Bonaventura Attardi pubblicò una storia di Agira in cui il passato della città si intreccia con la tradizione di San Filippo.',
-      'In 1742 the Augustinian friar Bonaventura Attardi published a history of Agira that interweaves the town’s past with traditions about Saint Philip.'),
+    l('1683–1760', '1683–1760'), l('Agostiniano, teologo e storico', 'Augustinian friar, theologian and historian'),
+    l('Bonaventura Attardi iniziò a studiare nel convento di Sant’Agostino ad Agira. Insegnò all’Università di Catania, guidò l’Ordine agostiniano in Sicilia e a Malta e prese parte alle discussioni religiose del Settecento.',
+      'Bonaventura Attardi began his studies at the convent of Sant’Agostino in Agira. He went on to teach at the University of Catania, lead the Augustinian Order in Sicily and Malta, and take part in the religious debates of the eighteenth century.'),
     [
-      section('fra-bonaventura', l('Un frate che raccontò la sua città', 'A friar who wrote about his home town'), [
-        l('Nato ad Agira nel 1683, Attardi apparteneva all’Ordine agostiniano. Le notizie sulla sua vita sono meno abbondanti degli scritti che ci ha lasciato. I suoi libri e opuscoli lo mostrano impegnato nelle dispute religiose del Settecento, anche in polemica con Ludovico Antonio Muratori.',
-          'Born in Agira in 1683, Attardi belonged to the Augustinian order. We know less about his life than about his writings. His books and pamphlets show him taking part in the religious controversies of the eighteenth century, including debates with Ludovico Antonio Muratori.'),
+      section('fra-bonaventura', l('Da Sant’Agostino all’università', 'From Sant’Agostino to the university'), [
+        l('Attardi si formò da ragazzo nel convento di Sant’Agostino, nella sua Agira. Proseguì gli studi a Messina e a Palermo, poi a Siena, dove cominciò anche a insegnare. La biografia pubblicata su Agira.org indica il 1683 come anno di nascita, ma altre fonti riportano il 1679.',
+          'Attardi received his early education at the convent of Sant’Agostino in his home town of Agira. He continued his studies in Messina and Palermo, then in Siena, where he also began teaching. The biography on Agira.org gives his year of birth as 1683, though other sources give 1679.'),
+        l('Tornato in Sicilia, insegnò storia sacra e teologia polemica all’Università di Catania. Nella stessa città fu consultore e qualificatore del Sant’Uffizio, incarichi che comportavano l’esame di questioni di dottrina.',
+          'Back in Sicily, he taught sacred history and polemical theology at the University of Catania. He also served as a consultor and qualificator for the Holy Office in the city, advising on and assessing questions of religious doctrine.'),
       ], reading('Note biografiche · Materiali per una storia di Agira', 'Biographical notes · Materials for a history of Agira', attardi)),
-      section('la-storia', l('Il libro del 1742', 'The book of 1742'), [
-        l('La Storia dell’Integra città di San Filippo d’Aggira uscì a Palermo. Attardi vi affronta la storia cittadina insieme ai temi che più lo appassionavano: le origini della Chiesa siciliana, la vita del patrono e il ruolo delle istituzioni religiose nella memoria locale. La riproduzione digitale permette di risalire direttamente a quest’opera, spesso citata da autori successivi.',
-          'The Storia dell’Integra città di San Filippo d’Aggira was published in Palermo. Attardi treats the town’s history alongside the subjects that mattered most to him: the origins of the Sicilian Church, the life of Agira’s patron saint and the place of religious institutions in local memory. A digital reproduction makes it possible to read the work directly, rather than only through later authors.'),
-      ], reading('Accedi all’edizione digitalizzata', 'Access the digitised edition', attardi)),
-      section('leggere-attardi', l('Che cosa ci dice oggi', 'What Attardi can tell us today'), [
-        l('Il libro è una testimonianza di come un autore del Settecento pensava il passato di Agira. Quando parla di tradizioni antiche, leggerlo insieme ad altre fonti aiuta a distinguere ciò che si può documentare da ciò che la comunità tramandava. Il confronto con Giovanni Pietro Sinopoli di Giunta mostra come la storia della stessa città sia stata scritta in epoche diverse.',
-          'The book shows how an eighteenth-century author understood Agira’s past. When it discusses old traditions, reading it alongside other sources helps distinguish what can be documented from what the community passed down. Comparing Attardi with Giovanni Pietro Sinopoli di Giunta shows how the history of the same town was written in different periods.'),
-      ], reading('Attardi e Sinopoli di Giunta a confronto', 'Attardi and Sinopoli di Giunta compared', historia)),
+      section('sicilia-e-malta', l('Un agostiniano tra Sicilia e Malta', 'An Augustinian in Sicily and Malta'), [
+        l('Attardi divenne priore del convento di Sant’Agostino ad Agira. Negli anni Trenta del Settecento fu anche provinciale di Sicilia e Malta: gli spettava il compito di guidare le comunità agostiniane della provincia, che incontrava durante le visite ai conventi.',
+          'Attardi became prior of the convent of Sant’Agostino in Agira. In the 1730s he also served as provincial superior for Sicily and Malta, overseeing the Augustinian communities and visiting their convents.'),
+        l('Tra i suoi allievi ci fu Pietro Mineo, il sacerdote la cui raccolta di libri contribuì a formare il patrimonio della biblioteca comunale di Agira. Attardi morì nel 1760, nello stesso convento in cui aveva iniziato a studiare.',
+          'Among his pupils was Pietro Mineo, the priest whose book collection helped establish Agira’s public library. Attardi died in 1760 in the same convent where he had begun his studies.'),
+      ], reading('Agira e i suoi santi · Cenni biografici', 'Agira e i suoi santi · Biographical notes', 'https://www.linguasiciliana.com/wp-content/uploads/2013/03/Agira-e-i-suoi-santi.pdf')),
+      section('altri-scritti', l('Gli altri scritti', 'Other writings'), [
+        l('Attardi studiò le testimonianze del passaggio di san Paolo a Malta e dedicò ai conventi agostiniani siciliani Il monachismo in Sicilia, pubblicato nel 1741. Scrisse anche testi di intento morale, tra cui il discorso Chi ha merito non ha fortuna.',
+          'Attardi examined accounts of Saint Paul’s time in Malta and wrote about Sicilian Augustinian convents in Il monachismo in Sicilia, published in 1741. He also wrote on moral questions, including the discourse Chi ha merito non ha fortuna.'),
+        l('Con La risposta senza maschera intervenne in una polemica con lo storico Ludovico Antonio Muratori sulle forme di devozione all’Immacolata Concezione. La disputa mostra un altro aspetto della sua attività: Attardi prendeva posizione nei dibattiti religiosi del suo tempo.',
+          'In La risposta senza maschera he challenged the historian Ludovico Antonio Muratori in a dispute over forms of devotion to the Immaculate Conception. The exchange shows how Attardi took an active part in the religious debates of his day.'),
+      ]),
       {
         id: 'opera-originale',
         title: l('Consulta l’opera originale del 1742', 'Read the original 1742 edition'),
