@@ -102,7 +102,6 @@ const profile = (slug: string, name: string, image: ImageKey, period: Text, role
   caption: l('Ritratto di fantasia', 'Imagined portrait'), sections, ...options,
 });
 
-const bonerba = 'https://www.treccani.it/enciclopedia/raffaele-bonerba_(Dizionario-Biografico)/';
 const attardi = 'https://www.agira.org/Biblioteca/bonaventura-attardi-agira-1683-1760.html';
 const historia = 'https://www.agira.org/Biblioteca/la-storia-di-agira-tra-sette-e-novecento-negli-scritti-di-bonaventura-attardi-e-giovanni-pietro-sinopoli-di-giunta.html';
 const sinopoli = 'https://www.agira.org/Biblioteca/giovanni-pietro-sinopoli-di-giunta.html';
@@ -144,23 +143,33 @@ people.push(
       },
     ], { internalLinksOnly: true }),
   profile('raffaele-bonerba', 'Raffaele Bonerba', 'bonerbaImaginedBust',
-    l('XVII secolo', '17th century'), l('Agostiniano e teologo', 'Augustinian friar and theologian'),
-    l('Dall’odierna Agira agli studi di Bologna e Milano, Raffaele Bonerba insegnò e scrisse di filosofia e teologia nell’Ordine agostiniano.',
-      'From present-day Agira to the schools of Bologna and Milan, Raffaele Bonerba taught and wrote about philosophy and theology within the Augustinian order.'),
+    l('ca. 1600–1681', 'c. 1600–1681'), l('Agostiniano e teologo', 'Augustinian friar and theologian'),
+    l('Raffaele Bonerba si formò nel convento di Sant’Agostino ad Agira. Insegnò nelle scuole dell’Ordine in diverse città italiane e scrisse di filosofia, teologia morale e predicazione.',
+      'Raffaele Bonerba began his studies at the convent of Sant’Agostino in Agira. He taught at Augustinian schools in several Italian cities and wrote about philosophy, moral theology and preaching.'),
     [
-      section('formazione', l('Un percorso tra più città', 'A path through several cities'), [
-        l('Nato intorno al 1600 a San Filippo Argirense, Bonerba entrò giovane tra gli eremiti agostiniani. Studiò in Sicilia e in diverse città della penisola, fra cui Palermo, Siena e Bologna. Passò poi dall’apprendimento all’insegnamento e ricoprì incarichi negli studi dell’Ordine, tra Pavia e Milano.',
-          'Born around 1600 in San Filippo Argirense, Bonerba joined the Augustinian Hermits as a young man. He studied in Sicily and several cities on the Italian mainland, including Palermo, Siena and Bologna. He then took up teaching and held posts in the order’s schools in places including Pavia and Milan.'),
-      ], reading('Biografia · Treccani', 'Biography · Treccani', bonerba)),
-      section('filosofia', l('A che cosa serve la logica?', 'What is logic for?'), [
-        l('Bonerba partecipò al lavoro degli agostiniani per sistemare e discutere il pensiero di Egidio Romano. Tra i suoi temi c’è una distinzione utile anche al lettore di oggi: una cosa è studiare le regole del ragionamento, un’altra è usarle per affrontare un problema. È un esempio del genere di domande che animavano le scuole dell’epoca.',
-          'Bonerba took part in the Augustinians’ efforts to organise and discuss the thought of Giles of Rome. One distinction he explored remains useful today: studying the rules of reasoning is different from putting them to work on a problem. It is an example of the questions debated in the schools of his time.'),
-      ], reading('Le idee e il contesto · Treccani', 'Ideas and context · Treccani', bonerba)),
+      {
+        id: 'formazione', title: l('Da Sant’Agostino alle scuole dell’Ordine', 'From Sant’Agostino to the Order’s schools'),
+        paragraphs: [
+          l('La costruzione del convento di Sant’Agostino ad Agira iniziò nel 1512. La comunità degli eremiti agostiniani divenne un centro di studi per la città. Fu qui che Raffaele Bonerba, nato ad Agira intorno al 1600, entrò nell’Ordine verso il 1616.',
+            'Work on the convent of Sant’Agostino in Agira began in 1512. Its community of Augustinian Hermits became a centre of learning for the town. Raffaele Bonerba, born in Agira around 1600, joined the Order there around 1616.'),
+          l('Studiò teologia a Palermo, Milano, Siena e Bologna. A Bologna, nel 1624, l’Ordine gli affidò l’insegnamento e la formazione degli studenti. Nel 1629 era già reggente, cioè responsabile degli studi dell’Ordine a Pavia. Nel 1633 tornò a Milano come lettore e in seguito divenne reggente anche lì.',
+            'He studied theology in Palermo, Milan, Siena and Bologna. In 1624 he was appointed lecturer in Bologna and put in charge of training students. By 1629 he was regent, overseeing the Order’s school in Pavia. In 1633 he returned to Milan as a lecturer and later became regent there too.'),
+        ],
+      },
+      {
+        id: 'filosofia', title: l('Gli incarichi e il ritorno in Sicilia', 'His appointments and return to Sicily'),
+        paragraphs: [
+          l('Nel 1636 Bonerba partecipò al capitolo generale dell’Ordine a Roma come rappresentante della provincia siciliana. Nello stesso anno fu nominato reggente a Siena. Nei suoi scritti cercò di rendere il pensiero di Egidio Romano accessibile agli studenti e vi ricorse per conciliare alcune posizioni di Tommaso d’Aquino e di Duns Scoto.',
+            'In 1636 Bonerba represented the Sicilian province at the Order’s general chapter in Rome. That same year he was appointed regent in Siena. In his writings he sought to make the ideas of Giles of Rome accessible to students, drawing on them to reconcile some of the views of Thomas Aquinas and Duns Scotus.'),
+          l('Nel 1649 fu nominato provinciale di Sicilia. Trascorse gli ultimi anni ad Agira, dove morì il 5 aprile 1681. Una via del centro storico porta il suo nome.',
+            'In 1649 he was appointed provincial superior of Sicily. He spent his final years in Agira, where he died on 5 April 1681. A street in the historic centre bears his name.'),
+        ],
+      },
       section('libri', l('I libri stampati a Palermo', 'Books printed in Palermo'), [
-        l('Accanto alla filosofia, Bonerba si occupò di predicazione e teologia morale. Il catalogo delle edizioni siciliane della Biblioteca comunale di Comiso registra sia i suoi Sacri problemi sui Vangeli della Quaresima sia il Viridarium. Sono due punti di partenza per seguire il suo lavoro attraverso le opere conservate.',
-          'Alongside philosophy, Bonerba wrote on preaching and moral theology. The catalogue of Sicilian editions held by Comiso’s public library records both his Sacri problemi on the Lenten Gospels and his Viridarium. They offer two starting points for exploring his surviving work.'),
+        l('Nei Sacri problemi, Bonerba commentò i Vangeli della Quaresima e organizzò il materiale perché fosse utile a chi preparava le prediche. Il censimento delle edizioni siciliane registra un’edizione palermitana del 1667. Sempre a Palermo uscirono, nel 1671 e nel 1674, i due volumi del Viridarium, dedicati alle questioni di teologia morale che confessori e sacerdoti incontravano nel loro lavoro.',
+          'In Sacri problemi, Bonerba commented on the Lenten Gospels and arranged the material for those preparing sermons. The survey of Sicilian editions records a Palermo edition from 1667. His two volumes of Viridarium also appeared in Palermo, in 1671 and 1674. They address questions of moral theology that confessors and priests encountered in their work.'),
       ], reading('Catalogo delle edizioni siciliane · Biblioteca di Comiso', 'Catalogue of Sicilian editions · Comiso Library', 'https://www2.regione.sicilia.it/beniculturali/dirbenicult/soprintendenze/ragusa/Censimento%20edizioni%20siciliane%20biblio%20RG.pdf')),
-    ]),
+    ], { internalLinksOnly: true }),
   profile('bonaventura-attardi', 'Bonaventura Attardi', 'attardiImaginedBust',
     l('1683–1760', '1683–1760'), l('Agostiniano, teologo e storico', 'Augustinian friar, theologian and historian'),
     l('Bonaventura Attardi iniziò a studiare nel convento di Sant’Agostino ad Agira. Insegnò all’Università di Catania, guidò l’Ordine agostiniano in Sicilia e a Malta e prese parte alle discussioni religiose del Settecento.',
