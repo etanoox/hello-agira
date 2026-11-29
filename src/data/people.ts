@@ -251,22 +251,39 @@ people.push(
     ], { internalLinksOnly: true }),
   profile('giuseppe-giusti-sinopoli', 'Giuseppe Giusti Sinopoli', 'giustiSinopoliImaginedBust',
     l('1866–1923', '1866–1923'), l('Drammaturgo', 'Playwright'),
-    l('Maestro, attore e drammaturgo, Giuseppe Giusti Sinopoli portò sulla scena la vita dei minatori di zolfo e fece del siciliano una lingua di teatro.',
-      'A teacher, actor and playwright, Giuseppe Giusti Sinopoli brought the lives of sulphur miners to the stage and made Sicilian a language of theatre.'),
+    l('Maestro a Nissoria e attore a Catania, Giuseppe Giusti Sinopoli portò nel teatro verista le voci dei minatori che incontrava lungo la strada da Agira. La Zolfara divenne la sua opera più nota.',
+      'A teacher in Nissoria and an actor in Catania, Giuseppe Giusti Sinopoli brought the voices of miners he met on the road from Agira to Sicily’s realist stage. La Zolfara became his best-known play.'),
     [
-      section('maestro-e-attore', l('Tra scuola e teatro', 'Between school and theatre'), [
-        l('Nato ad Agira nel 1866, Giusti Sinopoli cominciò a pubblicare versi da giovane. Fu maestro elementare a Nissoria e frequentò il teatro anche dall’interno, come attore e capocomico al Machiavelli di Catania. L’esperienza di scena aiuta a capire la cura che, da autore, dedicò ai gesti e ai dialoghi.',
-          'Born in Agira in 1866, Giusti Sinopoli began publishing verse when he was young. He taught primary school in Nissoria and knew theatre from the inside, as an actor and company leader at the Machiavelli in Catania. His experience on stage helps explain the care he later gave to gestures and dialogue.'),
-      ], reading('Il contesto biografico e teatrale · Università di Roma Tor Vergata', 'Life and theatrical context · University of Rome Tor Vergata', 'https://art.torvergata.it/retrieve/e291c0d4-38a5-cddb-e053-3a05fe0aa144/Chiodo_172-222.pdf')),
-      section('la-zolfara', l('La zolfara, dalla miniera al palco', 'La zolfara: from mine to stage'), [
-        l('Nella regione in cui Giusti Sinopoli insegnava, l’estrazione dello zolfo segnava la vita di molte famiglie. La zolfara porta questo mondo a teatro: il lavoro sotterraneo, i rapporti di potere e le possibilità di riscatto diventano materia drammatica. Il siciliano dà voce ai personaggi e contribuisce alla forza delle rappresentazioni.',
-          'In the area where Giusti Sinopoli taught, sulphur mining shaped the lives of many families. La zolfara put their world on stage: work underground, relationships of power and the possibility of resistance all become part of the drama. Sicilian gives the characters their voices and adds to the force of the performances.'),
+      {
+        id: 'maestro-e-attore', title: l('Tra scuola e teatro', 'Between school and theatre'),
+        paragraphs: [
+          l('Nato ad Agira il 24 febbraio 1866, Giusti Sinopoli pubblicò versi fin da giovane. Fu maestro elementare a Nissoria e lavorò come attore e capocomico al Teatro Machiavelli di Catania, prima di affermarsi come drammaturgo del teatro verista siciliano.',
+            'Born in Agira on 24 February 1866, Giusti Sinopoli began publishing verse as a young man. He taught primary school in Nissoria and acted and led a company at the Teatro Machiavelli in Catania before making his name as a playwright in Sicily’s realist theatre, known as verismo.'),
+        ],
+      },
+      section('la-zolfara', l('La Zolfara, dalla miniera al palco', 'La Zolfara: from mine to stage'), [
+        l('Per raggiungere la scuola di Nissoria, Giusti Sinopoli percorreva un tratto di strada con i minatori diretti alla zolfara di Zimbalìo. I loro racconti ispirarono il suo dramma più noto. Nel clima delle rivendicazioni dei Fasci siciliani, La Zolfara portò in scena la fatica del lavoro sottoterra e la rabbia di chi chiedeva condizioni di vita e di lavoro migliori.',
+          'On his way to school in Nissoria, Giusti Sinopoli walked part of the route alongside miners heading to the Zimbalìo sulphur mine. Their stories inspired his best-known play. Against the backdrop of the protests led by the Fasci Siciliani workers’ leagues, La Zolfara put the hardships of working underground and the anger of those demanding better living and working conditions on stage.'),
       ], reading('Lo studio di Sergio Pattavina · Università di Palermo', 'Sergio Pattavina’s study · University of Palermo', 'https://iris.unipa.it/handle/10447/26436')),
-      section('versioni', l('Un’opera in più versioni', 'A play in several versions'), [
-        l('Il Centro Studi del Teatro Stabile di Torino registra una prima rappresentazione nel 1894 per la versione in due atti. Lo studio custodito nell’archivio di Tor Vergata segnala un’edizione a stampa del 1896 e una versione in tre atti del 1904. Sono tappe distinte della stessa opera, tra il lavoro sul palcoscenico e quello sulla pagina.',
-          'The Teatro Stabile di Torino’s research centre records a first performance in 1894 for the two-act version. The study held in the Tor Vergata archive notes a printed edition from 1896 and a three-act version from 1904. These are different stages in the life of one play, both on stage and on the page.'),
-      ], reading('Scheda teatrale · Teatro Stabile di Torino', 'Theatre record · Teatro Stabile di Torino', 'https://archivio.teatrostabiletorino.it/oggetti/46347-la-zolfara-dramma-in-due-atti-giuseppe-giusti-sinopoli')),
-    ]),
+      {
+        id: 'versioni', title: l('Dal debutto al successo in siciliano', 'From early performances to success in Sicilian'),
+        paragraphs: [
+          l('Le fonti non concordano sulla data del debutto. L’archivio del Teatro Stabile di Torino indica il 1894 per il testo in due atti; a Catania è documentata una rappresentazione in italiano nel 1895. La prima edizione a stampa uscì nel 1896, seguita nel 1904 da una versione in tre atti.',
+            'Sources differ on the date of the premiere. The Teatro Stabile di Torino archive gives 1894 for the two-act play; a performance in Italian is documented in Catania in 1895. The first printed edition appeared in 1896, followed by a three-act version in 1904.'),
+          l('Il successo arrivò con la versione in siciliano. La compagnia di Giovanni Grasso, di cui faceva parte Angelo Musco, portò il dramma in tournée. Nel dicembre del 1902 La Zolfara andò in scena al Teatro Argentina e al Metastasio di Roma.',
+            'The play found success in Sicilian. Giovanni Grasso’s company, which included Angelo Musco, took it on tour. In December 1902 La Zolfara was staged at the Teatro Argentina and the Metastasio in Rome.'),
+        ],
+      },
+      {
+        id: 'roma-e-agira', title: l('Gli ultimi anni e il ricordo ad Agira', 'His final years and legacy in Agira'),
+        paragraphs: [
+          l('Giusti Sinopoli scrisse anche Calanniredda, Per il vecchio Palermo incoronato e Il liberatore, quest’ultimo in italiano. Trascorse parte della sua carriera a Roma, dove visse gli ultimi anni tra malattia e difficoltà economiche. Morì il 10 luglio 1923 in via Mecenate.',
+            'Giusti Sinopoli also wrote Calanniredda, Per il vecchio Palermo incoronato and Il liberatore, the last in Italian. He spent part of his career in Rome, where illness and financial hardship marked his final years. He died on 10 July 1923 in Via Mecenate.'),
+          l('Ad Agira oggi portano il suo nome una via e l’istituto comprensivo. Il legame con la città resta anche nel suo teatro, nato dall’ascolto di chi lavorava nelle miniere della zona.',
+            'In Agira, a street and the local school bear his name. His ties to the town also live on in his plays, shaped by the stories he heard from people who worked in the local mines.'),
+        ],
+      },
+    ], { internalLinksOnly: true }),
   profile('giovanni-pietro-sinopoli-di-giunta', 'Giovanni Pietro Sinopoli di Giunta', 'sinopoliDiGiuntaImaginedBust',
     l('1871–1940', '1871–1940'), l('Sacerdote, storico e bibliotecario', 'Priest, historian and librarian'),
     l('Missionario fra gli emigrati italiani negli Stati Uniti, Giovanni Pietro Sinopoli di Giunta tornò a occuparsi dei documenti, dei libri e della storia di Agira.',
