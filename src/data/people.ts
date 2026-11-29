@@ -223,22 +223,32 @@ people.push(
     ]),
   profile('pietro-mineo', 'Pietro Mineo', 'mineoImaginedBust',
     l('1734–1799', '1734–1799'), l('Sacerdote e bibliofilo', 'Priest and book collector'),
-    l('La raccolta di libri del sacerdote Pietro Mineo è alla base del patrimonio della Biblioteca comunale di Agira, che oggi porta il suo nome.',
-      'The priest Pietro Mineo’s collection became a foundation of Agira’s public library, which now bears his name.'),
+    l('Allievo di Bonaventura Attardi, Pietro Mineo studiò diritto e lingue antiche prima di diventare sacerdote. Lasciò i suoi libri ad Agira perché fossero a disposizione di tutti: da quel lascito nacque la biblioteca comunale che oggi porta il suo nome.',
+      'A pupil of Bonaventura Attardi, Pietro Mineo studied law and ancient languages before becoming a priest. He left his books to Agira so that anyone could read them. His collection laid the foundations for the public library that now bears his name.'),
     [
-      section('il-sacerdote', l('Un sacerdote nella Sicilia del Settecento', 'A priest in eighteenth-century Sicily'), [
-        l('Pietro Mineo visse tra il 1734 e il 1799. La ricerca della storica Rita Loredana Foti lo colloca in un ambiente in cui si discutevano i rapporti tra monarchia e Chiesa. Il suo profilo aiuta a leggere la raccolta libraria nel contesto della Sicilia in cui fu formata.',
-          'Pietro Mineo lived from 1734 to 1799. The historian Rita Loredana Foti places him in a world of debates about relations between the monarchy and the Church. His life helps set his library in the context of the Sicily in which it was assembled.'),
-      ], reading('Lo studio di Rita Loredana Foti · Università di Palermo', 'Rita Loredana Foti’s study · University of Palermo', 'https://iris.unipa.it/handle/10447/32983')),
-      section('la-raccolta', l('Da biblioteca privata a patrimonio cittadino', 'From private collection to public heritage'), [
-        l('La storia della biblioteca di Agira passa per la dotazione libraria di Mineo. Alla sua raccolta si affiancarono i libri dei conventi soppressi della città. Le due provenienze spiegano perché una biblioteca comunale conservi anche manoscritti, incunaboli e cinquecentine, cioè libri a stampa del Cinquecento.',
-          'The history of Agira’s library begins in part with Mineo’s books. His collection was joined by holdings from the town’s dissolved religious houses. These different origins help explain why a public library holds manuscripts, incunabula and books printed in the sixteenth century.'),
-      ], reading('Guida di Agira · Pro Loco', 'Guide to Agira · Pro Loco', 'https://www.prolocoagira.it/wp/wp-content/uploads/2018/05/guida-agira-compr.pdf')),
-      section('la-biblioteca', l('La biblioteca che porta il suo nome', 'The library that bears his name'), [
-        l('Il nome di Mineo è ancora quello della biblioteca comunale, registrata nell’Anagrafe delle biblioteche italiane. I fondi antichi raccontano la circolazione dei libri ad Agira: da chi li raccoglieva a chi, nel Novecento, contribuì a riordinarli e descriverli, come Giovanni Pietro Sinopoli di Giunta.',
-          'Agira’s public library still bears Mineo’s name in the Italian library directory. Its early collections tell the story of how books circulated in Agira, from the people who gathered them to those who helped organise and catalogue them in the twentieth century, such as Giovanni Pietro Sinopoli di Giunta.'),
+      {
+        id: 'il-sacerdote', title: l('Dagli studi con Attardi alla Collegiata', 'From studying with Attardi to serving at the collegiate church'),
+        paragraphs: [
+          l('Pietro Mineo nacque ad Agira nel 1734, in una famiglia nobile e benestante. Studiò con gli agostiniani della sua città, dove ebbe per maestro Bonaventura Attardi. Si laureò in giurisprudenza a Catania e si trasferì poi a Napoli. Qui poté dedicarsi alla storia, alla filosofia e alle lingue antiche, tra cui l’ebraico e l’arabo.',
+            'Pietro Mineo was born into a wealthy noble family in Agira in 1734. He studied with the town’s Augustinians, where Bonaventura Attardi was his teacher. After graduating in law in Catania, he moved to Naples to pursue his interests in history, philosophy and ancient languages, including Hebrew and Arabic.'),
+          l('Dedicò parte dei suoi studi alla teologia, insegnò ebraico per un periodo al seminario di Catania e, una volta sacerdote, fu prevosto della collegiata di Sant’Antonio di Padova ad Agira.',
+            'He also took up theology, taught Hebrew for a time at the seminary in Catania and, as a priest, went on to lead the collegiate church of Sant’Antonio di Padova in Agira.'),
+        ],
+      },
+      {
+        id: 'la-raccolta', title: l('Una biblioteca in molte lingue', 'A library in many languages'),
+        paragraphs: [
+          l('Mineo acquistò libri e manoscritti anche a Napoli e a Roma. Il viaggiatore francese Dominique Vivant Denon raccontò che, durante la sua visita ad Agira, il canonico gli mostrò la biblioteca. Denon rimase colpito dalla varietà delle lingue rappresentate e riferì che Mineo aveva speso cinquantamila franchi per arricchire la raccolta.',
+            'Mineo acquired books and manuscripts in cities including Naples and Rome. The French traveller Dominique Vivant Denon recalled how Mineo showed him his library during a visit to Agira. Struck by the range of languages represented, Denon reported that Mineo had spent fifty thousand francs expanding the collection.'),
+        ],
+      },
+      section('la-biblioteca', l('Il lascito alla città', 'A gift to the town'), [
+        l('Nel testamento del 18 maggio 1799, Mineo destinò la sua raccolta ad Agira e previde fondi per mantenerla, perché fosse accessibile a persone di ogni condizione. La biblioteca aprì al pubblico nel 1826. Ai libri del suo primo nucleo si aggiunsero in seguito quelli di alcuni conventi soppressi della città.',
+          'In his will of 18 May 1799, Mineo left his collection to Agira and set aside funds to maintain it so that people from all walks of life could use it. The library opened to the public in 1826. Books from several of the town’s dissolved religious houses later joined the original collection.'),
+        l('Oggi la Biblioteca comunale Pietro Mineo custodisce, fra gli altri volumi, manoscritti, incunaboli e libri a stampa del Cinquecento.',
+          'Today, the Pietro Mineo Public Library holds manuscripts, incunabula and sixteenth-century printed books among its collections.'),
       ], reading('Scheda della Biblioteca comunale Pietro Mineo · ICCU', 'Pietro Mineo Public Library record · ICCU', 'https://anagrafe.iccu.sbn.it/isil/IT-EN0002')),
-    ]),
+    ], { internalLinksOnly: true }),
   profile('giuseppe-giusti-sinopoli', 'Giuseppe Giusti Sinopoli', 'giustiSinopoliImaginedBust',
     l('1866–1923', '1866–1923'), l('Drammaturgo', 'Playwright'),
     l('Maestro, attore e drammaturgo, Giuseppe Giusti Sinopoli portò sulla scena la vita dei minatori di zolfo e fece del siciliano una lingua di teatro.',
