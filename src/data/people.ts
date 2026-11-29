@@ -3,6 +3,11 @@ import type { Locale } from '../lib/i18n';
 
 type Text = Record<Locale, string>;
 type Reading = { label: Text; href: string };
+type OriginalEdition = {
+  title: string;
+  details: { label: Text; value: Text }[];
+  pdf: Reading;
+};
 
 export interface PersonProfile {
   slugs: Text;
@@ -12,7 +17,7 @@ export interface PersonProfile {
   summary: Text;
   image: ImageKey;
   caption: Text;
-  sections: { id: string; title: Text; paragraphs: Text[]; readings?: Reading[] }[];
+  sections: { id: string; title: Text; paragraphs: Text[]; readings?: Reading[]; originalEdition?: OriginalEdition }[];
 }
 
 export const peopleName: Text = { it: 'Personalità di Agira', en: 'People of Agira' };
@@ -158,6 +163,33 @@ people.push(
         l('Il libro è una testimonianza di come un autore del Settecento pensava il passato di Agira. Quando parla di tradizioni antiche, leggerlo insieme ad altre fonti aiuta a distinguere ciò che si può documentare da ciò che la comunità tramandava. Il confronto con Giovanni Pietro Sinopoli di Giunta mostra come la storia della stessa città sia stata scritta in epoche diverse.',
           'The book shows how an eighteenth-century author understood Agira’s past. When it discusses old traditions, reading it alongside other sources helps distinguish what can be documented from what the community passed down. Comparing Attardi with Giovanni Pietro Sinopoli di Giunta shows how the history of the same town was written in different periods.'),
       ], reading('Attardi e Sinopoli di Giunta a confronto', 'Attardi and Sinopoli di Giunta compared', historia)),
+      {
+        id: 'opera-originale',
+        title: l('Consulta l’opera originale del 1742', 'Read the original 1742 edition'),
+        paragraphs: [
+          l('L’opera di Attardi è una fonte per capire come ad Agira, nel Settecento, si raccontavano la storia della città e le sue tradizioni religiose. Grazie al lavoro di digitalizzazione e pubblicazione di Agira.org, oggi si può leggere l’edizione originale per intero.',
+            'Attardi’s work offers a firsthand look at how eighteenth-century Agira told the story of its past and its religious traditions. Thanks to Agira.org’s work digitising and publishing the book, the complete original edition can now be read online.'),
+        ],
+        originalEdition: {
+          title: 'Storia dell’Integra città di Aggira',
+          details: [
+            { label: l('Autore', 'Author'), value: l('Bonaventura Attardi (1683–1760)', 'Bonaventura Attardi (1683–1760)') },
+            { label: l('Pubblicazione', 'Publication'), value: l('Palermo, 1742', 'Palermo, 1742') },
+            { label: l('Formato', 'Format'), value: l('PDF integrale, circa 77 MB', 'Complete PDF in the original Italian, approximately 77 MB') },
+            { label: l('Provenienza', 'Provenance'), value: l('Biblioteca privata del dott. Mariano La Marca. Volume messo a disposizione da Clelia La Marca Castro ed Enza Giannazzi Castro.',
+              'From the private library of Dr Mariano La Marca. The volume was made available by Clelia La Marca Castro and Enza Giannazzi Castro.') },
+            { label: l('Progetto Making History', 'Making History project'), value: l('Ideazione e cura scientifica di Rita Loredana Foti e Salvatore Longo Minnolo; progetto curato dall’associazione PuntoOrg.',
+              'Conceived by Rita Loredana Foti and Salvatore Longo Minnolo, who led the scholarly work. The project was coordinated by the PuntoOrg association.') },
+            { label: l('Digitalizzazione ed editing', 'Digitisation and editing'), value: l('Carmelo Giammona, Salvo Galletta e Angelo Rocca, nell’ambito del progetto dell’associazione PuntoOrg.',
+              'Carmelo Giammona, Salvo Galletta and Angelo Rocca, as part of the PuntoOrg association’s project.') },
+          ],
+          pdf: reading('Consulta l’opera originale (PDF)', 'Read the original work (PDF)', 'https://www.agira.org/Pubblicazioni_Attardi/Storia_Aggira/content/StoriaAggira_Attardi.pdf'),
+        },
+        readings: [
+          reading('Presentazione scientifica', 'Scholarly introduction', historia),
+          reading('Progetto Making History', 'Making History project', 'https://www.agira.org/Ultime/making-history-gli-scritti-di-bonaventura-attardi-e-g-pietro-sinopoli-di-giunta-on-line-su-wwwagiraorg.html'),
+        ],
+      },
     ]),
   profile('pietro-mineo', 'Pietro Mineo', 'mineoImaginedBust',
     l('1734–1799', '1734–1799'), l('Sacerdote e bibliofilo', 'Priest and book collector'),

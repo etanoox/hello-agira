@@ -69,6 +69,22 @@ const schema = site && {
           <div>
             <h2 id={`${section.id}-title`}>{section.title[lang]}</h2>
             {section.paragraphs.map(p => <p>{p[lang]}</p>)}
+            {section.originalEdition && (
+              <div class="profile-edition">
+                <h3><cite lang="it">{section.originalEdition.title}</cite></h3>
+                <dl>
+                  {section.originalEdition.details.map(({ label, value }) => (
+                    <div>
+                      <dt>{label[lang]}</dt>
+                      <dd>{value[lang]}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <a class="button button-green" href={section.originalEdition.pdf.href} type="application/pdf">
+                  {section.originalEdition.pdf.label[lang]}<Icon name="diagonal"/>
+                </a>
+              </div>
+            )}
             {section.readings && <div class="history-source-links">
               {section.readings.map(reading => <a class="text-link" href={reading.href}>{reading.label[lang]}<Icon name="diagonal"/></a>)}
             </div>}
@@ -96,4 +112,9 @@ const schema = site && {
   .profile-photo :global(img) { display: block; height: auto; }
   .profile-section + .profile-section > .container { border-top: 1px solid var(--line); padding-top: 2rem; }
   .profile-section + .profile-section { padding-top: 0; }
+  .profile-edition { max-width: 600px; margin-top: 1.5rem; }
+  .profile-edition dl { margin: 1rem 0 1.5rem; border-top: 1px solid var(--line); }
+  .profile-edition dl > div { padding-block: .65rem; border-bottom: 1px solid var(--line); }
+  .profile-edition dt { font-weight: 600; }
+  .profile-edition dd { margin: 0; color: var(--muted); }
 </style>
