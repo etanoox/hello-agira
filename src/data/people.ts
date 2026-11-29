@@ -17,6 +17,7 @@ export interface PersonProfile {
   summary: Text;
   image: ImageKey;
   caption: Text;
+  internalLinksOnly?: boolean;
   sections: { id: string; title: Text; paragraphs: Text[]; readings?: Reading[]; originalEdition?: OriginalEdition }[];
 }
 
@@ -96,12 +97,11 @@ type Section = PersonProfile['sections'][number];
 const section = (id: string, title: Text, paragraphs: Text[], ...readings: Reading[]): Section =>
   ({ id, title, paragraphs, readings });
 const profile = (slug: string, name: string, image: ImageKey, period: Text, role: Text,
-  summary: Text, sections: Section[]): PersonProfile => ({
+  summary: Text, sections: Section[], options?: Pick<PersonProfile, 'internalLinksOnly'>): PersonProfile => ({
   slugs: l(slug, slug), name: l(name, name), image, period, role, summary,
-  caption: l('Ritratto di fantasia', 'Imagined portrait'), sections,
+  caption: l('Ritratto di fantasia', 'Imagined portrait'), sections, ...options,
 });
 
-const fedele = 'https://www.treccani.it/enciclopedia/fortunato-fedele_(Dizionario-Biografico)/';
 const bonerba = 'https://www.treccani.it/enciclopedia/raffaele-bonerba_(Dizionario-Biografico)/';
 const attardi = 'https://www.agira.org/Biblioteca/bonaventura-attardi-agira-1683-1760.html';
 const historia = 'https://www.agira.org/Biblioteca/la-storia-di-agira-tra-sette-e-novecento-negli-scritti-di-bonaventura-attardi-e-giovanni-pietro-sinopoli-di-giunta.html';
@@ -111,23 +111,38 @@ const valenti = 'https://www.famigliagirinamilano.it/pagine/Biografia%20Valenti%
 
 people.push(
   profile('fortunato-fedele', 'Fortunato Fedele', 'fedeleImaginedBust',
-    l('1550–1630', '1550–1630'), l('Medico', 'Physician'),
-    l('Nato ad Agira, Fortunato Fedele scrisse nel 1602 uno dei primi trattati sistematici di medicina legale, dedicato alle domande che la giustizia pone ai medici.',
-      'Born in Agira, Fortunato Fedele published one of the earliest systematic works on forensic medicine in 1602, examining the questions the justice system puts to physicians.'),
+    l('1550–1630', '1550–1630'), l('Medico e pioniere della medicina legale', 'Physician and pioneer of forensic medicine'),
+    l('Come può un medico aiutare un giudice a capire la gravità di una ferita o a riconoscere un avvelenamento? Il medico agirino Fortunato Fedele raccolse domande come queste in uno dei primi trattati di medicina legale.',
+      'How can a physician help a judge assess the severity of a wound or recognise poisoning? Fortunato Fedele, a physician from Agira, brought questions like these together in one of the earliest works on forensic medicine.'),
     [
-      section('origini', l('Da San Filippo d’Argirò', 'From San Filippo d’Argirò'), [
-        l('Nelle fonti Fortunato compare anche come Fedeli o, in latino, Fidelis. Nacque nel 1550 a San Filippo d’Argirò, l’odierna Agira. Gli anni della formazione sono poco documentati: il rapporto con il medico siciliano Giovanni Filippo Ingrassia è plausibile, mentre i dettagli della sua carriera accademica sono meno sicuri.',
-          'Fortunato also appears in sources as Fedeli or, in Latin, Fidelis. He was born in 1550 in San Filippo d’Argirò, now Agira. Little is known about his training. A connection with the Sicilian physician Giovanni Filippo Ingrassia is plausible; the details of his academic career are less certain.'),
-      ], reading('Biografia · Treccani', 'Biography · Treccani', fedele)),
-      section('trattato', l('Quando il giudice interroga il medico', 'When a judge calls on a physician'), [
-        l('Stampato a Palermo nel 1602, il De relationibus medicorum è diviso in quattro libri. Affronta casi in cui il parere di un medico può avere conseguenze per un processo o per una decisione pubblica. Come valutare una ferita? Come discutere un sospetto avvelenamento? Riunire questioni simili in una sola opera significava rendere il sapere medico utile anche fuori dal luogo di cura.',
-          'Printed in Palermo in 1602, De relationibus medicorum consists of four books. It examines cases in which a physician’s opinion might affect a trial or a public decision. How should a wound be assessed? How should suspected poisoning be considered? Bringing such questions together made medical knowledge useful beyond the place where patients were treated.'),
-      ], reading('Scheda del volume · Wellcome Collection', 'Catalogue record · Wellcome Collection', 'https://wellcomecollection.org/works/snvh4gbu')),
-      section('eredita', l('Un’opera che viaggiò', 'A work that travelled'), [
-        l('Dopo la stampa siciliana, il trattato uscì a Venezia e a Lipsia. Le ristampe mostrano che il lavoro di Fedele trovò lettori lontano da Agira. La sua importanza sta nell’aver dato una forma organica a un campo in cui medicina e diritto avevano già cominciato a incontrarsi.',
-          'After its Sicilian printing, the treatise appeared in Venice and Leipzig. These editions show that Fedele’s work found readers far from Agira. His contribution was to give a systematic shape to a field in which medicine and law were already beginning to overlap.'),
-      ], reading('Le edizioni e gli altri scritti · Treccani', 'Editions and other writings · Treccani', fedele)),
-    ]),
+      {
+        id: 'origini', title: l('Da Agira a Palermo', 'From Agira to Palermo'),
+        paragraphs: [
+          l('Fortunato Fedele nacque nel 1550 a San Filippo d’Argirò, l’odierna Agira. Il suo nome compare anche come Fedeli e, nelle edizioni latine, come Fidelis. Studiò medicina, con ogni probabilità a Palermo, dove il medico siciliano Giovanni Filippo Ingrassia fu un riferimento per la sua formazione.',
+            'Fortunato Fedele was born in 1550 in San Filippo d’Argirò, now Agira. His name also appears as Fedeli and, in Latin editions, as Fidelis. He most likely studied medicine in Palermo, where the Sicilian physician Giovanni Filippo Ingrassia influenced his training.'),
+          l('Esercitò la medicina in Sicilia. Alcune ricostruzioni gli attribuiscono anche un incarico di insegnamento a Palermo, ma le notizie sulla sua attività accademica restano scarse.',
+            'He practised medicine in Sicily. Some accounts say he also taught in Palermo, but little is known about his academic career.'),
+        ],
+      },
+      {
+        id: 'trattato', title: l('Il trattato che portò la medicina in tribunale', 'The treatise that brought medicine into the courtroom'),
+        paragraphs: [
+          l('Nel 1602 uscì a Palermo il De relationibus medicorum libri quatuor. Nei quattro libri del trattato, Fedele spiegò come raccogliere e comunicare osservazioni mediche utili nei processi e nelle questioni di interesse pubblico. Si occupò, fra l’altro, di lesioni, avvelenamenti e accertamento delle cause di morte. Il suo contributo fu riunire questi problemi in un’opera organica, alla base della nascente medicina legale.',
+            'De relationibus medicorum libri quatuor was published in Palermo in 1602. Across four books, Fedele explained how to record and report medical findings relevant to court cases and matters of public interest. He covered injuries, poisoning and how to determine the cause of death. By bringing these questions together in one systematic work, he helped lay the foundations of forensic medicine.'),
+          l('Il trattato fu ristampato a Venezia nel 1617, quando Fedele era ancora in vita, e a Lipsia nel 1674, più di quarant’anni dopo la sua morte. Le due edizioni raccontano fin dove arrivò un’opera nata in Sicilia.',
+            'The treatise was reprinted in Venice in 1617, during Fedele’s lifetime, and in Leipzig in 1674, more than forty years after his death. The two editions show how far a work first published in Sicily travelled.'),
+        ],
+      },
+      {
+        id: 'eredita', title: l('La memoria di Fedele tra Agira e Palermo', 'Remembering Fedele in Agira and Palermo'),
+        paragraphs: [
+          l('Fedele morì nel 1630. Le fonti non concordano sul luogo della morte: alcune indicano Palermo, altre Agira. La sua sepoltura è ricordata ad Agira, nella chiesa di Santa Maria degli Angeli.',
+            'Fedele died in 1630. Accounts differ on where he died: some name Palermo, others Agira. He is remembered as having been buried in Agira, in the church of Santa Maria degli Angeli.'),
+          l('A Palermo gli fu dedicato un busto in marmo nell’antica sede universitaria di via Maqueda. Ad Agira il suo nome è rimasto nella vita quotidiana: lo portano la piazza degli uffici comunali e l’istituto superiore che comprende il liceo delle scienze umane.',
+            'In Palermo, a marble bust was dedicated to him at the former university premises on Via Maqueda. In Agira, his name is part of everyday life: it is borne by the square where the municipal offices are located and by the secondary school that teaches human sciences.'),
+        ],
+      },
+    ], { internalLinksOnly: true }),
   profile('raffaele-bonerba', 'Raffaele Bonerba', 'bonerbaImaginedBust',
     l('XVII secolo', '17th century'), l('Agostiniano e teologo', 'Augustinian friar and theologian'),
     l('Dall’odierna Agira agli studi di Bologna e Milano, Raffaele Bonerba insegnò e scrisse di filosofia e teologia nell’Ordine agostiniano.',

@@ -3,8 +3,8 @@ import Icon from './Icon.astro';
 import { socialProfiles } from '../data/social';
 import { getCopy } from '../data/copy';
 import { homeUrl, pageUrl, sectionIds, type Locale } from '../lib/i18n';
-interface Props { lang: Locale; currentPage?: 'services' | 'routes' | 'sights' | 'eat' | 'stay' | 'history' | 'festival' | 'events'; alternatePaths?: Record<Locale, string> }
-const { lang, currentPage, alternatePaths } = Astro.props;
+interface Props { lang: Locale; currentPage?: 'services' | 'routes' | 'sights' | 'eat' | 'stay' | 'history' | 'festival' | 'events'; alternatePaths?: Record<Locale, string>; internalLinksOnly?: boolean }
+const { lang, currentPage, alternatePaths, internalLinksOnly = false } = Astro.props;
 const c = getCopy(lang);
 const navKeys = ['sights', 'eat', 'stay', 'routes', 'events'] as const;
 const localeTarget = (locale: Locale) => alternatePaths?.[locale] ?? (currentPage ? pageUrl(currentPage, locale) : homeUrl(locale));
@@ -12,16 +12,16 @@ const localeTarget = (locale: Locale) => alternatePaths?.[locale] ?? (currentPag
 <footer class="site-footer" id={sectionIds.about[lang]}><div class="container">
   <div class="footer-top">
     <div><a class="wordmark footer-logo" href={homeUrl(lang)}>hello agira<span>.</span></a><p class="footer-title">{c.footerLine}</p><p class="footer-about">{c.footerAbout}</p>
-      <nav class="footer-social" aria-label={lang === 'it' ? 'Seguici sui social' : 'Follow us on social media'}>
+      {!internalLinksOnly && <nav class="footer-social" aria-label={lang === 'it' ? 'Seguici sui social' : 'Follow us on social media'}>
         <p class="eyebrow">{lang === 'it' ? 'Seguici' : 'Follow us'}</p>
         <div>{socialProfiles.map(profile => <a href={profile.url} target="_blank" rel="noopener noreferrer">{profile.name}<Icon name="diagonal"/></a>)}</div>
-      </nav>
+      </nav>}
     </div>
     <div class="footer-nav"><p class="eyebrow">{c.footerExplore}</p>{navKeys.map((key,i)=><a href={pageUrl(key,lang)}>{c.nav[i]}</a>)}<a href={pageUrl('history',lang)}>{lang === 'it' ? 'Storia' : 'History'}</a></div>
     <div class="footer-nav"><p class="eyebrow">{c.footerUseful}</p><a href={pageUrl('services',lang)}>{lang === 'it' ? 'Servizi utili' : 'Useful services'}</a><a href={pageUrl('quiz', lang)}>{lang === 'it' ? 'Quanto conosci Agira?' : 'The Agira quiz'}</a><a href={pageUrl('thanks',lang)}>{lang === 'it' ? 'Ringraziamenti' : 'Acknowledgements'}</a><nav class="footer-language" aria-label={lang === 'it' ? 'Lingua del sito' : 'Site language'}><a href={localeTarget('it')} lang="it" hreflang="it" aria-current={lang === 'it' ? 'page' : undefined}>Italiano</a><a href={localeTarget('en')} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>English</a></nav></div>
   </div>
   <div class="footer-bottom">
-    <p> {c.footerDisclaimer.split('Giuseppe Ricceri')[0]} <a href="https://etanoox.me/">Giuseppe Ricceri</a> {c.footerDisclaimer.split('Giuseppe Ricceri')[1]} </p>
+    <p> {c.footerDisclaimer.split('Giuseppe Ricceri')[0]} {internalLinksOnly ? 'Giuseppe Ricceri' : <a href="https://etanoox.me/">Giuseppe Ricceri</a>} {c.footerDisclaimer.split('Giuseppe Ricceri')[1]} </p>
     <nav class="footer-legal" aria-label={lang === 'it' ? 'Note legali e cookie' : 'Legal and cookies'}>
       <a href={pageUrl('legal',lang)}>{lang === 'it' ? 'Note legali e condizioni d’uso' : 'Legal notice and terms of use'}</a>
       <a href={`${pageUrl('legal',lang)}#cookie`}>Cookie</a>
