@@ -286,22 +286,43 @@ people.push(
     ], { internalLinksOnly: true }),
   profile('giovanni-pietro-sinopoli-di-giunta', 'Giovanni Pietro Sinopoli di Giunta', 'sinopoliDiGiuntaImaginedBust',
     l('1871–1940', '1871–1940'), l('Sacerdote, storico e bibliotecario', 'Priest, historian and librarian'),
-    l('Missionario fra gli emigrati italiani negli Stati Uniti, Giovanni Pietro Sinopoli di Giunta tornò a occuparsi dei documenti, dei libri e della storia di Agira.',
-      'A missionary among Italian immigrants in the United States, Giovanni Pietro Sinopoli di Giunta went on to study the records, books and history of Agira.'),
+    l('Missionario nel Michigan e prevosto di Santa Margherita, Giovanni Pietro Sinopoli di Giunta scrisse la biografia del cardinale Rampolla e dedicò gran parte della vita ai documenti e ai libri di Agira.',
+      'A missionary in Michigan and parish priest at Santa Margherita, Giovanni Pietro Sinopoli di Giunta wrote the biography of Cardinal Rampolla and devoted much of his life to the records and books of Agira.'),
     [
-      section('missione', l('Da Agira a Iron Mountain', 'From Agira to Iron Mountain'), [
-        l('Nato ad Agira nel 1871, Sinopoli di Giunta svolse attività missionaria fra gli emigrati italiani. A Iron Mountain, nel Michigan, si occupò di una comunità cresciuta attorno alle miniere di ferro e seguì da vicino la costruzione e la decorazione di una nuova chiesa. Nel 1903 lasciò un suo resoconto dell’esperienza.',
-          'Born in Agira in 1871, Sinopoli di Giunta served as a missionary among Italian immigrants. In Iron Mountain, Michigan, he worked with a community that had grown around the iron mines and took an active part in building and decorating a new church. In 1903 he left his own account of the experience.'),
-      ], reading('La missione e il Ricordo agli italiani di Iron Mountain', 'The mission and his account of Iron Mountain', sinopoli)),
-      section('agyrium', l('Agyrium e gli archivi di Agira', 'Agyrium and Agira’s archives'), [
-        l('Agira tornò al centro delle sue ricerche: studiò le carte dell’Abbazia di San Filippo e lavorò a più stesure di Agyrium, una storia della città dalle origini ai suoi tempi. Rimasta a lungo in dattiloscritto, l’opera si può leggere oggi online. Il confronto con Bonaventura Attardi permette di vedere come cambiarono le domande e i metodi con cui si raccontava il passato locale.',
-          'Agira returned to the centre of his research. He studied the records of San Filippo Abbey and drafted several versions of Agyrium, a history of the town from its origins to his own time. Long preserved as a typescript, the work can now be read online. Comparing it with Bonaventura Attardi’s history shows how the questions and methods of local history changed over time.'),
-      ], reading('Agyrium e il confronto con Attardi', 'Agyrium and a comparison with Attardi', historia)),
-      section('biblioteca', l('Il lavoro in biblioteca', 'Work at the library'), [
-        l('Dagli anni Venti fu a lungo bibliotecario della comunale Pietro Mineo. Ne riordinò i fondi, lavorò agli spazi di lettura e contribuì alla Notazione bibliografica degli incunaboli del 1936. Il catalogo è una traccia concreta del suo lavoro, accanto ai testi sui costumi e sulle feste di Agira.',
-          'From the 1920s he worked for many years as librarian at the Pietro Mineo Public Library. He reorganised its holdings, improved the reading spaces and helped compile the 1936 catalogue of incunabula. The catalogue is a tangible record of his work, alongside his writings about Agira’s customs and festivals.'),
-      ], reading('Biografia, documenti e fotografie', 'Biography, documents and photographs', sinopoli)),
-    ]),
+      {
+        id: 'missione', title: l('Da Agira al Michigan, poi a Santa Margherita', 'From Agira to Michigan and back to Santa Margherita'),
+        paragraphs: [
+          l('Nato ad Agira il 15 gennaio 1871, Sinopoli di Giunta fu ordinato sacerdote a Nicosia nel 1894. A Iron Mountain, nel Michigan, fu missionario tra gli emigrati italiani di una cittadina cresciuta intorno alle miniere di ferro. Seguì la costruzione e la decorazione di una nuova chiesa e nel 1903 raccontò l’esperienza nel Ricordo agli italiani di Iron Mountain.',
+            'Born in Agira on 15 January 1871, Sinopoli di Giunta was ordained in Nicosia in 1894. He served as a missionary to Italian immigrants in Iron Mountain, Michigan, a town that grew up around the iron mines. He helped oversee the building and decoration of a new church and wrote about the experience in his 1903 account, Ricordo agli italiani di Iron Mountain.'),
+          l('Tornato ad Agira, nel 1914 divenne prevosto e parroco di Santa Margherita, dove si dedicò alla vita della comunità e alla cura della chiesa. Nel 1928 papa Pio XI gli conferì il titolo di protonotaro apostolico.',
+            'Back in Agira, he became provost and parish priest at Santa Margherita in 1914, serving the community and caring for the church. In 1928 Pope Pius XI granted him the title of apostolic protonotary.'),
+        ],
+      },
+      {
+        id: 'rampolla', title: l('Il cardinale Rampolla e il conclave del 1903', 'Cardinal Rampolla and the conclave of 1903'),
+        paragraphs: [
+          l('Papa Benedetto XV gli affidò la biografia di Mariano Rampolla del Tindaro, il cardinale siciliano che era stato segretario di Stato di Leone XIII. Il cardinale Mariano Rampolla del Tindaro uscì a Roma nel 1923 e ripercorre la carriera del cardinale e il suo lavoro diplomatico, in particolare nei rapporti della Santa Sede con la Spagna e la Francia.',
+            'Pope Benedict XV commissioned him to write the biography of Mariano Rampolla del Tindaro, the Sicilian cardinal who had served as Leo XIII’s secretary of state. Il cardinale Mariano Rampolla del Tindaro was published in Rome in 1923 and traces Rampolla’s career and diplomatic work, particularly the Holy See’s relations with Spain and France.'),
+          l('Rampolla era tra i candidati più votati al conclave del 1903. Il cardinale Jan Puzyna comunicò il veto contro la sua elezione in nome dell’imperatore Francesco Giuseppe d’Austria. Il conclave elesse Giuseppe Sarto, che prese il nome di Pio X.',
+            'Rampolla was among the leading candidates at the 1903 conclave. Cardinal Jan Puzyna announced a veto against his election on behalf of Emperor Franz Joseph of Austria. The conclave elected Giuseppe Sarto, who took the name Pius X.'),
+        ],
+      },
+      {
+        id: 'agyrium', title: l('Agyrium e gli archivi di Agira', 'Agyrium and Agira’s archives'),
+        paragraphs: [
+          l('Alla storia religiosa della sua città dedicò San Filippo d’Agira e il suo tempo, pubblicato nel 1899. Nel 1911 pubblicò La Badia regia di Santa Maria Latina in Agira. Studiò le pergamene dell’abbazia, nota anche come abbazia di San Filippo, e nel 1926 pubblicò una sintesi dei documenti che aveva riordinato.',
+            'He wrote about the religious history of his home town in San Filippo d’Agira e il suo tempo, published in 1899. In 1911 he published La Badia regia di Santa Maria Latina in Agira. He studied the parchments of the abbey, also known as San Filippo Abbey, and in 1926 published summaries of the documents he had organised.'),
+          l('Per molti anni lavorò ad Agyrium, una storia di Agira dalle origini al suo tempo. Ne preparò più stesure e il testo rimase inedito durante la sua vita. La biblioteca comunale conserva il dattiloscritto, oggi consultabile anche online.',
+            'For many years he worked on Agyrium, a history of Agira from its origins to his own day. He prepared several drafts, and the work remained unpublished in his lifetime. The public library holds the typescript, which can now also be read online.'),
+        ],
+      },
+      section('biblioteca', l('La biblioteca Pietro Mineo e il ricordo ad Agira', 'The Pietro Mineo Library and his legacy in Agira'), [
+        l('Dagli anni Venti lavorò come bibliotecario alla comunale Pietro Mineo. Riordinò le raccolte, contribuì ad aprire una nuova sala di lettura e collaborò al catalogo degli incunaboli, i libri stampati nel Quattrocento, pubblicato nel 1936.',
+          'From the 1920s he worked as a librarian at the Pietro Mineo Public Library. He reorganised its collections, helped open a new reading room and contributed to the 1936 catalogue of its incunabula, or books printed in the fifteenth century.'),
+        l('Morì ad Agira nel 1940. L’Università Popolare del Tempo Libero, nata ad Agira nel 2003, fu intitolata alla sua memoria.',
+          'He died in Agira in 1940. The Università Popolare del Tempo Libero, an adult education association founded in Agira in 2003, was named in his memory.'),
+      ], reading('Biografia e documenti · Agira.org', 'Biography and documents · Agira.org', sinopoli)),
+    ], { internalLinksOnly: true }),
   profile('emilio-morina', 'Emilio Morina', 'morinaImaginedBust',
     l('1888–1981', '1888–1981'), l('Medico e poeta', 'Physician and poet'),
     l('Medico a New York e poeta in dialetto agirino, Emilio Morina raccontò il paese natale attraverso le voci, i lavori e le abitudini di ogni giorno.',
