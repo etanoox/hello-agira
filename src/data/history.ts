@@ -2,7 +2,6 @@ import { pageUrl, sightUrl, type Locale } from '../lib/i18n';
 
 const sources = {
   proloco: 'https://www.prolocoagira.it/wp/storia-e-cultura/',
-  cityHistory: 'https://www.agira.org/Sintesi-storiche/agira-citta-darte.html',
   saint: 'https://www.agira.org/Pubblicazioni/la-vita-di-san-filippo-dagira/All-Pages.html',
 };
 
@@ -32,9 +31,7 @@ export function getHistoryPage(lang: Locale) {
         id: 'diodoro', number: '02', eyebrow: l('UNA VOCE DALLA CITTÀ', 'A VOICE FROM THE CITY'), image: 'diodorusImaginedBust',
         title: l('Diodoro Siculo guarda il Mediterraneo.', 'Diodorus Siculus looks to the Mediterranean.'),
         text: l('Diodoro Siculo, storico del I secolo a.C. ricordato come nato ad Agira, raccontò le vicende della Sicilia e del mondo antico nella Biblioteca storica. Nelle sue pagine Agyrion entra in un racconto più ampio, fatto di città, culti e relazioni mediterranee.', 'Diodorus Siculus, a first-century BCE historian remembered as a native of Agira, wrote about Sicily and the ancient world in his Bibliotheca historica. In his work, Agyrion appears within a wider story of cities, cults and Mediterranean connections.'),
-        sourceLinks: [
-          { label: l('Diodoro e la storia di Agira · Materiali storici', 'Diodorus and Agira’s history · Historical materials'), href: sources.cityHistory },
-        ],
+        sourceLinks: [],
       },
       {
         id: 'san-filippo', number: '03', eyebrow: l('IL MONASTERO E LA MEMORIA', 'MONASTERY AND MEMORY'), image: 'abbeyAnelloPanorama',
@@ -50,17 +47,16 @@ export function getHistoryPage(lang: Locale) {
         text: l('La Collegiata del SS. Salvatore conserva l’Aron in pietra, legato alla storia della comunità ebraica agirina. Il monumento invita a leggere la città attraverso le comunità che l’hanno abitata e le interpretazioni storiche che ancora si confrontano.', 'The Collegiate Church of SS. Salvatore holds the stone Aron, connected with Agira’s Jewish community. It offers a way to read the town through the communities who lived here and the historical interpretations that continue to be discussed.'),
         sourceLinks: [
           { label: l('Scopri la Collegiata del SS. Salvatore', 'Explore the Collegiate Church of SS. Salvatore'), href: sightUrl('salvatore', lang) },
-          { label: l('Visita la Collegiata · Pro Loco Agira', 'Visit the Collegiate Church · Pro Loco Agira'), href: 'https://www.prolocoagira.it/wp/2017/06/22/collegiata-del-ss-salvatore/' },
         ],
       },
     ],
     timelineEyebrow: l('DATE DA TENERE A MENTE', 'DATES TO KEEP IN MIND'),
     timelineTitle: l('Alcuni passaggi, non tutta la storia.', 'A few milestones, not the whole story.'),
     timeline: [
-      { date: l('339 a.C.', '339 BCE'), text: l('Nell’età di Timoleonte, le fonti ricordano una fase di ricostruzione e crescita per Agyrion.', 'In the age of Timoleon, sources describe a period of rebuilding and growth for Agyrion.'), href: sources.cityHistory },
-      { date: l('I sec. a.C.', '1st century BCE'), text: l('Diodoro Siculo, storico nato ad Agira, racconta la città nella sua Biblioteca storica.', 'Diodorus Siculus, a historian born in Agira, writes about the city in his Bibliotheca historica.'), href: sources.cityHistory },
+      { date: l('339 a.C.', '339 BCE'), text: l('Nell’età di Timoleonte, le fonti ricordano una fase di ricostruzione e crescita per Agyrion.', 'In the age of Timoleon, sources describe a period of rebuilding and growth for Agyrion.') },
+      { date: l('I sec. a.C.', '1st century BCE'), text: l('Diodoro Siculo, storico nato ad Agira, racconta la città nella sua Biblioteca storica.', 'Diodorus Siculus, a historian born in Agira, writes about the city in his Bibliotheca historica.') },
       { date: l('1095–1101', '1095–1101'), text: l('In età normanna il monastero viene restaurato e affidato ai Benedettini, secondo la ricostruzione di Foti e Longo Minnolo.', 'In the Norman period, the monastery was restored and entrusted to the Benedictines, according to Foti and Longo Minnolo.'), href: sightUrl('abbey', lang) },
-      { date: l('1537', '1537'), text: l('Una ricostruzione storica locale attribuisce a Carlo V il conferimento del titolo di città ad Agira.', 'A local historical account attributes Agira’s city title to Charles V in 1537.'), href: sources.cityHistory },
+      { date: l('1537', '1537'), text: l('Una ricostruzione storica locale attribuisce a Carlo V il conferimento del titolo di città ad Agira.', 'A local historical account attributes Agira’s city title to Charles V in 1537.') },
     ],
     peopleEyebrow: l('LE PERSONE', 'THE PEOPLE'),
     peopleIntro: l('Scopri la storia di Agira attraverso le persone che l’hanno vissuta e raccontata: da Diodoro Siculo a Fortunato Fedele, Giuseppe Giusti Sinopoli ed Emilio Morina.', 'Discover Agira’s history through the people who lived it and wrote about it, from Diodorus Siculus to Fortunato Fedele, Giuseppe Giusti Sinopoli and Emilio Morina.'),

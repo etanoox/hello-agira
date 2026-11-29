@@ -85,7 +85,16 @@ const diodorus = photos.diodorusImaginedBust;
       <div class="container">
         <div class="history-timeline-heading"><p class="eyebrow">{page.timelineEyebrow}</p><h2 id="history-timeline-title">{page.timelineTitle}</h2></div>
         <ol class="history-timeline-list">
-          {page.timeline.map((item) => <li><a href={item.href} target={isExternal(item.href) ? '_blank' : undefined} rel={isExternal(item.href) ? 'noopener noreferrer' : undefined}><span class="history-timeline-date">{item.date}</span><span>{item.text}</span><Icon name={isExternal(item.href) ? 'diagonal' : 'arrow'}/></a></li>)}
+          {page.timeline.map((item) => {
+            const Entry = item.href ? 'a' : 'div';
+            const external = item.href && isExternal(item.href);
+            return <li>
+              <Entry class="history-timeline-entry" href={item.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                <span class="history-timeline-date">{item.date}</span><span>{item.text}</span>
+                {item.href && <Icon name={external ? 'diagonal' : 'arrow'}/>}
+              </Entry>
+            </li>;
+          })}
         </ol>
       </div>
     </section>
