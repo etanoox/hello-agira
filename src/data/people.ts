@@ -342,22 +342,33 @@ people.push(
       ], reading('Consulta l’antologia Le poesie di Emilio Morina', 'Explore the anthology Le poesie di Emilio Morina', 'https://diazilla.com/doc/411297/le-poesie-di-emilio-morina--516kb')),
     ]),
   profile('angelo-valenti', 'Angelo Valenti', 'valentiImaginedBust',
-    l('XX secolo', '20th century'), l('Avvocato e filantropo', 'Lawyer and philanthropist'),
-    l('Da Agira a Milano, Angelo Valenti promosse iniziative di formazione e sostegno per i giovani. Con Angela Corazza legò il suo nome a una fondazione che porta il nome di entrambi.',
-      'From Agira to Milan, Angelo Valenti promoted training and support for young people. With Angela Corazza he helped establish a foundation that bears both their names.'),
+    l('1891–1975', '1891–1975'), l('Avvocato e filantropo', 'Lawyer and philanthropist'),
+    l('Dalla zolfara di Zimbalìo alla professione di avvocato a Milano, Angelo Valenti conobbe il valore di poter studiare. Con Angela Corazza aiutò molti giovani agirini a formarsi e a trovare il proprio posto nel mondo del lavoro.',
+      'From the Zimbalìo sulphur mine to a legal career in Milan, Angelo Valenti learned what a chance to study could mean. With Angela Corazza, he helped young people from Agira gain qualifications and find their footing at work.'),
     [
-      section('agira-milano', l('Da Agira a Milano', 'From Agira to Milan'), [
-        l('Angelo Valenti crebbe ad Agira e costruì la propria vita professionale a Milano. Le ricostruzioni della Famiglia Agirina ricordano il legame tra le due città: la possibilità di trovare un lavoro al Nord dipendeva anche da dove vivere, da come formarsi e da chi poteva aiutare nei primi passi.',
-          'Angelo Valenti grew up in Agira and built his professional life in Milan. Accounts from the Famiglia Agirina recall the link between the two towns: finding work in northern Italy also depended on a place to live, access to training and someone to help with the first steps.'),
-      ], reading('La biografia conservata dalla Famiglia Agirina di Milano', 'The biography held by the Famiglia Agirina in Milan', valenti)),
-      section('formazione', l('Una casa e una possibilità di formazione', 'A place to live and a chance to learn'), [
-        l('Il racconto pubblicato dalla Pro Loco di Agira ripercorre la storia della struttura milanese di via Monza, legata ad Angelo e Angela Valenti. L’esperienza mette in luce un aspetto concreto della loro filantropia: accompagnare i giovani nel passaggio dalla formazione al lavoro e alla vita in una città nuova.',
-          'An account published by Pro Loco Agira traces the history of the premises on Via Monza in Milan associated with Angelo and Angela Valenti. It illustrates a practical side of their philanthropy: helping young people move from training into work and settle in a new city.'),
-      ], reading('La storia di Corte Valenti · Pro Loco Agira', 'The story of Corte Valenti · Pro Loco Agira', 'https://www.prolocoagira.it/wp/2024/06/02/1148/')),
+      {
+        id: 'agira-milano', title: l('Dalla zolfara al diritto marittimo', 'From the sulphur mine to maritime law'),
+        paragraphs: [
+          l('Valenti crebbe ad Agira in una famiglia di poche risorse. Da ragazzo affiancò per breve tempo il padre nella zolfara di Zimbalìo, dove lavoravano anche i carusi, i ragazzi addetti ai lavori di miniera. Riprese poi gli studi e nel 1911 si laureò in giurisprudenza a Catania. Le fonti riportano due anni di nascita: il 1891 e, nella biografia della Famiglia Agirina, il 1890.',
+            'Valenti grew up in Agira in a family of modest means. As a boy he briefly worked alongside his father at the Zimbalìo sulphur mine, where children known as carusi worked underground. He went back to school and graduated in law in Catania in 1911. Accounts give two years of birth: 1891, or 1890 in the Famiglia Agirina’s biography.'),
+          l('Si arruolò volontario nella Prima guerra mondiale. Sottotenente di artiglieria, fu ferito nel 1916 e ricevette la Croce di Guerra. Nel dopoguerra si trasferì a Milano, dove si specializzò nel diritto marittimo. La professione lo portò a lavorare anche all’estero.',
+            'He volunteered for military service in the First World War. An artillery second lieutenant, he was wounded in 1916 and received the Italian War Cross. After the war he moved to Milan and specialised in maritime law, which also took him abroad.'),
+        ],
+      },
+      {
+        id: 'formazione', title: l('Dalle borse di studio al primo lavoro', 'From scholarships to a first job'),
+        paragraphs: [
+          l('Nel 1957 avviò un programma di borse di studio per i giovani agirini che non potevano sostenere da soli le spese della formazione. I primi corsi si tennero in un convitto a Monguzzo, in provincia di Como: vitto e alloggio permettevano ai ragazzi di seguire le lezioni e le esercitazioni fino alla qualifica professionale.',
+            'In 1957 he launched a scholarship programme for young people from Agira who could not afford training. The first courses took place at a boarding school in Monguzzo, in the province of Como. With room and board covered, students could attend classes and practical sessions until they earned a vocational qualification.'),
+          l('Nel 1971 fondò a Milano la Famiglia Agirina. L’associazione proseguiva il sostegno anche dopo l’assunzione, aiutando i giovani a trovare casa e a inserirsi nella vita milanese.',
+            'In 1971 he founded the Famiglia Agirina in Milan. The association continued to help young people after they found work, supporting them as they looked for housing and settled into life in the city.'),
+        ],
+      },
       section('fondazione', l('La Fondazione Angelo e Angela Valenti', 'The Angelo and Angela Valenti Foundation'), [
-        l('Un decreto del 22 novembre 1971 riconobbe la personalità giuridica della Fondazione Angelo e Angela Valenti, con sede a Milano. Dopo la morte di Angelo, nel 1975, Angela Corazza assunse la presidenza e proseguì l’opera. L’archivio della Famiglia Agirina conserva inoltre il ricordo dei busti dedicati ad Angelo a Milano e ad Agira.',
-          'A decree dated 22 November 1971 gave legal recognition to the Angelo and Angela Valenti Foundation, based in Milan. After Angelo’s death in 1975, Angela Corazza became president and continued the work. The Famiglia Agirina archive also records the busts dedicated to Angelo in Milan and Agira.'),
-      ], reading('Il decreto di riconoscimento · Gazzetta Ufficiale', 'The decree of recognition · Official Gazette', 'https://www.gazzettaufficiale.it/eli/id/1972/05/19/071U1430/sg'),
-      reading('Archivio della Famiglia Agirina', 'Famiglia Agirina archive', 'https://www.famigliagirinamilano.it/')),
-    ]),
+        l('Con la moglie Angela Corazza sostenne famiglie, associazioni e parrocchie. I due destinarono parte del patrimonio alla Fondazione Angelo e Angela Valenti, riconosciuta con decreto del 22 novembre 1971. Quando Angelo morì a Sanremo nel 1975, Angela assunse la presidenza e portò avanti il lavoro.',
+          'With his wife Angela Corazza, he supported families, associations and parishes. The couple set aside part of their estate for the Angelo and Angela Valenti Foundation, which received legal recognition by decree on 22 November 1971. When Angelo died in Sanremo in 1975, Angela took over as president and carried on the work.'),
+        l('Il loro sostegno si estese alla ricerca: grazie a una donazione dei coniugi, nel 1983 l’Istituto Mario Negri aggiunse una torre per i laboratori alla sede milanese di via Eritrea. La loro memoria è legata anche a Corte Valenti, sede della biblioteca comunale di Garbagnate Milanese, e allo stadio comunale di Agira, che porta il nome di Angelo.',
+          'Their support extended to scientific research: a donation from the couple enabled the Mario Negri Institute to add a laboratory tower to its Via Eritrea site in Milan in 1983. The couple is also remembered at Corte Valenti, home to Garbagnate Milanese’s public library, and at Agira’s municipal stadium, which bears Angelo’s name.'),
+      ], reading('Biografia di Angelo Valenti · Famiglia Agirina di Milano', 'Angelo Valenti’s biography · Famiglia Agirina in Milan', valenti)),
+    ], { internalLinksOnly: true }),
 );
