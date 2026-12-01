@@ -1,14 +1,11 @@
 import { pageUrl, sightUrl, type Locale } from '../lib/i18n';
 import type { Itinerary } from './itineraries';
 
-const checkpointMap = 'https://sicilydivide.it/checkpoint-sulla-sicily-divide/';
 const jollyMap = 'https://www.google.com/maps/search/?api=1&query=Bar+Jolly%2C+Piazza+Giuseppe+Garibaldi+22%2C+Agira';
-const classicStage = 'https://sicilydivide.it/tappe-e-traccia-sicily-divide/da-enna-a-regalbuto-in-bici/';
 
 export function getSicilyDivideItinerary(lang: Locale): Itinerary {
   const l = (it: string, en: string) => lang === 'it' ? it : en;
   const tracks = l('https://sicilydivide.it/tappe-e-traccia-sicily-divide/', 'https://sicilydivide.it/en/sicily-divide-tracks-and-maps/');
-  const pass = l('https://sicilydivide.it/richiedi-il-pass-sicily-divide/', 'https://sicilydivide.it/en/request-your-dividers-pass/');
 
   return {
     id: 'sicilyDivide',
@@ -86,12 +83,6 @@ export function getSicilyDivideItinerary(lang: Locale): Itinerary {
       { title: l('Tieni il pass a portata di mano', 'Keep your pass handy'), text: l('Il Divider’s Pass è il libretto dove raccogli i timbri ai checkpoint. Consulta la mappa ufficiale per pianificare le soste lungo il resto del percorso.', 'The Divider’s Pass is the booklet where you collect checkpoint stamps. Use the official map to plan your stops along the rest of the ride.') },
       { title: l('Fai rifornimento in paese', 'Stock up in town'), text: l('Approfitta della sosta per acqua e qualcosa da mangiare. Prima di lasciare Agira, controlla dove potrai fermarti di nuovo sulla tua tappa.', 'Use your stop to pick up water and something to eat. Before leaving Agira, check where you can next stop on your stage.') },
       { title: l('Per lo sterrato', 'For the unpaved sections'), text: l('Porta una pompa e il necessario per una foratura. Verifica le condizioni del percorso dopo la pioggia e pianifica un margine di luce se riparti nel pomeriggio.', 'Carry a pump and a puncture kit. Check trail conditions after rain and leave plenty of daylight if you’re riding on in the afternoon.') },
-    ],
-    sources: [
-      { title: l('Sicily Divide · Tracce e tappe ufficiali', 'Sicily Divide · Official tracks and stages'), url: tracks },
-      { title: l('Sicily Divide · Tappa Enna–Regalbuto', 'Sicily Divide · Enna to Regalbuto stage (Italian)'), url: classicStage },
-      { title: l('Sicily Divide · Mappa dei checkpoint', 'Sicily Divide · Checkpoint map'), url: checkpointMap },
-      { title: l('Sicily Divide · Richiedi il Divider’s Pass', 'Sicily Divide · Request a Divider’s Pass'), url: pass },
     ],
   };
 }
