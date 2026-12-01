@@ -20,5 +20,5 @@
 
 /* Additional itineraries keep the existing two-column card layout. */
 .route-grid--extended,.itinerary-grid--extended{grid-template-columns:repeat(2,minmax(0,1fr))}
-.itinerary-detail-shell[data-itinerary=saintPhilip] .itinerary-stop-content>p+p,.itinerary-detail-shell[data-itinerary=baronialPalaces] .itinerary-stop-content>p+p{margin-top:1rem}
+.itinerary-detail-shell[data-itinerary=saintPhilip] .itinerary-stop-content>p+p,.itinerary-detail-shell[data-itinerary=baronialPalaces] .itinerary-stop-content>p+p,.itinerary-detail-shell[data-itinerary=sicilyDivide] .itinerary-stop-content>p+p{margin-top:1rem}
 @media(max-width:700px){.route-grid--extended,.itinerary-grid--extended{grid-template-columns:1fr}}

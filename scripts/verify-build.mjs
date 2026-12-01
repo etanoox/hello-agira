@@ -26,6 +26,7 @@ const detailPairs = [
   { it: '/it/cosa-vedere/chiesa-santa-margherita/', en: '/en/things-to-see/santa-margherita-church/' },
   { it: '/it/cosa-vedere/collegiata-santa-maria-maggiore/', en: '/en/things-to-see/santa-maria-maggiore-collegiate-church/' },
   { it: '/it/itinerari/i-palazzi-baronali/', en: '/en/itineraries/baronial-palaces/' },
+  { it: '/it/itinerari/sicily-divide-tappa-agira/', en: '/en/itineraries/sicily-divide-agira/' },
   { it: '/it/itinerari/sui-passi-di-san-filippo/', en: '/en/itineraries/in-saint-philips-footsteps/' },
   { it: '/it/note-legali/', en: '/en/legal-notice/' },
   { it: '/it/ringraziamenti/', en: '/en/acknowledgements/' },
@@ -122,7 +123,7 @@ assert.notEqual(titles[0],titles[1],'Localized titles must differ');
 for(const file of ['404.html','robots.txt','sitemap.xml','_redirects','_headers','favicon.svg'])assert.ok(fs.existsSync(path.join(directory,file)),`Required ${file}`);
 assert.match(read('_redirects'),/^\/ \/it\/ 301/m);
 assert.ok(!read('sitemap.xml').includes('404'));
-console.log('PASS: IT/EN home, seven editorial page pairs and five itinerary pairs and three place pairs, ' + totalLinks + ' local links, ' + totalAssets + ' image uses, metadata, JSON-LD, hreflang, sitemap, redirect and 404.');
+console.log('PASS: IT/EN home, seven editorial page pairs and six itinerary pairs and three place pairs, ' + totalLinks + ' local links, ' + totalAssets + ' image uses, metadata, JSON-LD, hreflang, sitemap, redirect and 404.');
 
 for (const file of ['it/cosa-vedere/aron-memoria-ebraica/index.html', 'en/things-to-see/aron-jewish-heritage/index.html']) {
   const html = read(file);

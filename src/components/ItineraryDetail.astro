@@ -40,7 +40,7 @@ const breadcrumbs = origin ? {
           <figure class="itinerary-feature-photo"><Photo name={route.photo} lang={lang} priority sizes="(max-width: 800px) 100vw, 60vw"/><figcaption>{photo.credit?.[lang] ?? photo.alt[lang]}</figcaption></figure>
           <aside class="itinerary-facts" aria-labelledby="visit-heading">
             <p class="eyebrow">0{index+1} / {l('LA VISITA', 'YOUR VISIT')}</p><h2 id="visit-heading">{route.heading}</h2>
-            <dl><div><dt>{l('Tempo da riservare', 'Time to set aside')}</dt><dd>{route.duration}</dd></div><div><dt>{l('La tua giornata', 'Your pace')}</dt><dd>{route.pace}</dd></div><div><dt>{l('Cammino e accessibilità', 'Walking and access')}</dt><dd class="itinerary-walking">{route.walking}</dd></div></dl>
+            <dl><div><dt>{l('Tempo da riservare', 'Time to set aside')}</dt><dd>{route.duration}</dd></div><div><dt>{l('La tua giornata', 'Your pace')}</dt><dd>{route.pace}</dd></div><div><dt>{route.accessLabel ?? l('Cammino e accessibilità', 'Walking and access')}</dt><dd class="itinerary-walking">{route.walking}</dd></div></dl>
             <a class="button button-yellow" href={route.mapStops ? "#mappa-itinerario" : "#percorso"}>{route.mapStops ? l('Apri la mappa', 'Open the map') : l('Segui le tappe', 'Explore the stops')}<Icon name="arrow"/></a>
           </aside>
         </div>
@@ -64,7 +64,7 @@ const breadcrumbs = origin ? {
         </aside>
       </section>
       {route.id !== 'saintPhilip' && route.sources?.length && <section class="container itinerary-estimate-note"><details><summary>{l('Fonti per approfondire', 'Sources for further reading')}</summary><ul>{route.sources.map(source => <li><a class="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<Icon name="diagonal"/></a></li>)}</ul></details></section>}
-      {route.id !== 'saintPhilip' && route.id !== 'baronialPalaces' && <div class="container itinerary-estimate-note"><p>{l('I tempi indicati sono suggerimenti per organizzare la visita, non percorrenze misurate. Vanno adattati al punto di partenza, al passo, al meteo e alle aperture.', 'The times shown are planning suggestions, not measured walking times. Adapt them to your starting point, pace, weather and opening hours.')}</p></div>}
+      {route.id !== 'saintPhilip' && route.id !== 'baronialPalaces' && route.id !== 'sicilyDivide' && <div class="container itinerary-estimate-note"><p>{l('I tempi indicati sono suggerimenti per organizzare la visita, non percorrenze misurate. Vanno adattati al punto di partenza, al passo, al meteo e alle aperture.', 'The times shown are planning suggestions, not measured walking times. Adapt them to your starting point, pace, weather and opening hours.')}</p></div>}
       <section class="itinerary-related" aria-labelledby="other-routes"><div class="container"><p class="eyebrow">{l('IL VIAGGIO CONTINUA', 'KEEP EXPLORING')}</p><h2 id="other-routes">{l('Un altro ritmo, un’altra Agira.', 'Another pace, another side of Agira.')}</h2><div class="itinerary-related-grid">{routes.filter(item=>item.id!==route.id).map(item=><a href={itineraryUrl(item.id,lang)}><span>{item.pace}</span><h3>{item.title}</h3><Icon name="arrow"/></a>)}</div><a class="text-link" href={pageUrl('routes',lang)}>{l('Tutti gli itinerari', 'All itineraries')}<Icon name="arrow"/></a></div></section>
     </main>
     <SiteFooter lang={lang} currentPage="routes" alternatePaths={alternates}/>

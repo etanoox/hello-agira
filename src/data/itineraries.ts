@@ -1,5 +1,6 @@
 import { getBaronialPalacesItinerary } from './baronial-palaces-itinerary';
 import { getSaintPhilipItinerary } from './saint-philip-itinerary';
+import { getSicilyDivideItinerary } from './sicily-divide-itinerary';
 import { pageUrl, sightUrl, type Locale, type ItineraryId } from '../lib/i18n';
 import type photos from './photos.json';
 
@@ -16,6 +17,7 @@ export interface Itinerary {
   id: ItineraryId; title: string; description: string; intro: string;
   photo: keyof typeof photos; duration: string; pace: string; heading: string;
   routeTitle: string; routeIntro: string; walking: string;
+  accessLabel?: string;
   mapStops?: ItineraryMapStop[];
   sources?: { title: string; url: string }[];
   steps: ItineraryStep[]; tips: { title: string; text: string }[];
@@ -95,5 +97,6 @@ export function getItineraries(lang: Locale): Itinerary[] {
     },
     getSaintPhilipItinerary(lang),
     getBaronialPalacesItinerary(lang),
+    getSicilyDivideItinerary(lang),
   ];
 }
