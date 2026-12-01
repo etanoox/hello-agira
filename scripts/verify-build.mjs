@@ -19,6 +19,7 @@ const detailPairs = [
   { it: '/it/convegno-diodoro-siculo/', en: '/en/diodorus-siculus-conference/' },
   { it: '/it/quiz/', en: '/en/quiz/' },
   { it: '/it/cosa-vedere/palazzo-baronale-zuccaro/', en: '/en/things-to-see/palazzo-baronale-zuccaro/' },
+  { it: '/it/cosa-vedere/circolo-degli-operai/', en: '/en/things-to-see/workers-club/' },
   { it: '/it/agira-borghi-piu-belli-italia/', en: '/en/agira-most-beautiful-villages-italy/' },
   { it: '/it/natale-nessun-dorma/', en: '/en/christmas-at-nessun-dorma/' },
   { it: '/it/motor-expo-agira/', en: '/en/motor-expo-agira/' },

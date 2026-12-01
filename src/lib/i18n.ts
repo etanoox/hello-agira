@@ -54,6 +54,7 @@ export type ItineraryId = keyof typeof itinerarySlugs;
 export const itineraryUrl = (id: ItineraryId, lang: Locale) => `${pageUrl('routes', lang)}${itinerarySlugs[id][lang]}/`;
 
 export const sightSlugs = {
+  workersClub: { it: 'circolo-degli-operai', en: 'workers-club' },
   materialCultureMuseum: { it: 'museo-della-cultura-materiale', en: 'museum-of-material-culture' },
   zuccaro: { it: 'palazzo-baronale-zuccaro', en: 'palazzo-baronale-zuccaro' },
   saintPhilipCave: { it: 'grotta-di-san-filippo', en: 'cave-of-san-filippo' },

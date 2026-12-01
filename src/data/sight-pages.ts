@@ -1,4 +1,5 @@
 import { getMaterialCultureMuseumPage } from './material-culture-museum-page';
+import { getWorkersClubPage } from './workers-club-page';
 import { getZuccaroPage } from './zuccaro-page';
 import { getSaintPhilipCavePage } from './saint-philip-cave-page';
 import { getSantaMargheritaPage } from './santa-margherita-page';
@@ -41,13 +42,17 @@ export interface SightPage {
   title: string;
   description: string;
   introduction: string;
+  storyIntroduction?: string;
   image: keyof typeof photos;
+  coverCaption?: string;
   location: string;
+  streetAddress?: string;
+  schemaType?: 'Place' | 'TouristAttraction';
   mapQuery: string;
   visitorNote?: string;
   visitorContacts?: { label: string; href: string }[];
   facts: { label: string; value: string }[];
-  story: { title: string; paragraphs: string[] }[];
+  story: { title: string; paragraphs: string[]; link?: { label: string; href: string } }[];
   highlights: { title: string; text: string }[];
   practical: { title: string; text: string }[];
   gallery: { key: keyof typeof photos; title: string }[];
@@ -113,5 +118,5 @@ export function getSightPages(lang: Locale): SightPage[] {
     sources: [
       {title:'Agira città d’arte — Rita Loredana Foti e Salvatore Longo Minnolo',url:'https://www.agira.org/Sintesi-storiche/agira-citta-darte.html'},
     ],
-  }, getAbbeyPage(lang), getSaintAnthonyPage(lang), getAronPage(lang), getCanadianCemeteryPage(lang), getManmanoGussioPage(lang), getRocchePage(lang), getSalvatorePage(lang), getSantaMariaMaggiorePage(lang), getSantaMargheritaPage(lang), getSaintPhilipCavePage(lang), getZuccaroPage(lang), getMaterialCultureMuseumPage(lang)];
+  }, getAbbeyPage(lang), getSaintAnthonyPage(lang), getAronPage(lang), getCanadianCemeteryPage(lang), getManmanoGussioPage(lang), getRocchePage(lang), getSalvatorePage(lang), getSantaMariaMaggiorePage(lang), getSantaMargheritaPage(lang), getSaintPhilipCavePage(lang), getZuccaroPage(lang), getMaterialCultureMuseumPage(lang), getWorkersClubPage(lang)];
 }
