@@ -10,7 +10,10 @@ document.querySelectorAll<HTMLElement>('[data-place-map]').forEach(root => {
     const source=frame.dataset.src;
     if(!source) return;
     const url=new URL(source);
-    if(url.origin!=='https://www.google.com' || url.pathname!=='/maps') return;
+    if(url.origin!=='https://www.google.com') return;
+    const isMap = url.pathname === '/maps' && url.searchParams.get('output') === 'embed';
+    const isPanorama = url.pathname === '/maps/embed' && Boolean(url.searchParams.get('pb'));
+    if (!isMap && !isPanorama) return;
     if (!validConsent() || !acceptedCategory('maps')) {
       // This button explicitly grants Maps only; do not opt into Analytics.
       const accepted = getUserPreferences().acceptedCategories;

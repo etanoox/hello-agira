@@ -46,6 +46,7 @@ export interface SightPage {
   image: keyof typeof photos;
   coverCaption?: string;
   location: string;
+  virtualTour?: { embedUrl: string; description: string };
   streetAddress?: string;
   schemaType?: 'Place' | 'TouristAttraction';
   mapQuery: string;

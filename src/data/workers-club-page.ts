@@ -31,6 +31,13 @@ export function getWorkersClubPage(lang: Locale): SightPage {
     streetAddress,
     location: `${streetAddress} · Agira`,
     mapQuery: `${name}, ${streetAddress}, Agira`,
+    virtualTour: {
+      embedUrl: 'https://www.google.com/maps/embed?pb=!4v1796140122176!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGNpOGE0YWc.!2m2!1d37.65670678868445!2d14.52174082914431!3f188.16!4f-15!5f0.7820865974627469',
+      description: l(
+        'Due fotografie panoramiche a 360° di Giuseppe Ricceri, scattate al Circolo degli Operai nel 2017.',
+        'Two 360° panoramic photographs taken at the Circolo degli Operai by Giuseppe Ricceri in 2017.',
+      ),
+    },
     visitorNote: l(
       'La sede è un circolo associativo. Per gli incontri, controlla nel programma quali sono aperti al pubblico.',
       'This is a members’ club. Check the programme to see which events are open to the public.',
@@ -82,13 +89,6 @@ export function getWorkersClubPage(lang: Locale): SightPage {
       { title: l('Incontri aperti al pubblico', 'Events open to the public'), text: l('Verifica nel programma di ciascuna iniziativa se è aperta anche a chi non è socio.', 'Check the details of each event to see whether non-members can attend.') },
     ],
     gallery: [],
-    sources: [
-      { title: l('Epistolario di Giuseppe Garibaldi · Lettera n. 3980', 'Giuseppe Garibaldi’s correspondence · Letter no. 3980'), url: 'https://www.risorgimento.it/wp-content/uploads/2023/02/10_Volume_X_colBN_C3_1_0_OCR.pdf#page=98' },
-      { title: l('Cettina Laudani · Studi sulle società di mutuo soccorso', 'Cettina Laudani · Research on mutual aid societies'), url: 'https://www.accademiadeglizelanti.it/2000-2001/laudani.pdf' },
-      { title: 'Filippo Maria Provitina · Agira e i suoi santi', url: 'https://www.linguasiciliana.com/wp-content/uploads/2013/03/Agira-e-i-suoi-santi.pdf#page=136' },
-      { title: l('Circolo degli Operai · Avvisi e iniziative', 'Circolo degli Operai · Notices and events'), url: officialSite },
-      { title: l('Circolo degli Operai · Progetto di fusione con la Lega Miglioramento Zolfatai', 'Circolo degli Operai · Proposed merger with the Sulphur Miners’ League'), url: `${officialSite}fusione-fra-la-lega-miglioramento-zolfatai-ed-il-circolo-degli-operai-di-agira/` },
-      { title: l('Agira.org · I 150 anni del Circolo', 'Agira.org · The club’s 150th anniversary'), url: 'https://www.agira.org/Notizie/agira-e-il-suo-circolo-operaio-150-anni-di-storia.html' },
-    ],
+    sources: [],
   };
 }

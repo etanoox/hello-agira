@@ -10,3 +10,5 @@
 .place-photo-grid img[src*="/roccheAnello"]{height:auto;aspect-ratio:auto;object-fit:contain}
 
 .place-photo-grid img[src*="/salvatoreAnelloAltar-"],.place-photo-grid img[src*="/salvatoreAnelloColumns-"],.place-photo-grid img[src*="/salvatoreAnelloEntrance-"]{height:auto;aspect-ratio:auto;object-fit:contain}
+.place-map--tour iframe,.place-map--tour .place-map-cover{height:clamp(320px,42vw,480px)}
+.place-map--tour .place-map-cover{justify-content:center}

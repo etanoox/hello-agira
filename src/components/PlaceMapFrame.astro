@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { pageUrl, type Locale } from '../lib/i18n';
+
+interface Props { lang: Locale; name: string; src: string; tour?: boolean }
+const { lang, name, src, tour = false } = Astro.props;
+const l = (it: string, en: string) => lang === 'it' ? it : en;
+const title = tour ? l('Tour virtuale a 360°', '360° virtual tour') : l('Mappa', 'Map');
+const button = tour ? l('Carica il tour a 360°', 'Load the 360° tour') : l('Acconsento e carico la mappa Google', 'I consent and load the Google map');
+---
+<div class:list={['place-map', { 'place-map--tour': tour }]} data-place-map>
+  <div class="place-map-cover" data-map-cover>
+    <Icon name="pin"/><span>{name}</span>
+    <button class="button button-green" type="button" data-load-map hidden>{button}</button>
+    <p>{tour
+      ? l('Caricando il tour consenti il collegamento a Google Maps, che riceve dati tecnici e può utilizzare cookie propri.', 'Loading the tour consents to a connection to Google Maps, which receives technical data and may use its own cookies.')
+      : l('Caricando la mappa consenti il collegamento a Google, che riceve dati tecnici come il tuo IP e può utilizzare cookie propri. La scelta non attiva le statistiche.', 'Loading the map consents to a connection to Google, which receives technical data such as your IP and may use its own cookies. This choice does not enable statistics.')}
+      {' '}<a href={`${pageUrl('legal',lang)}#cookie`}>{l('Informazioni sui cookie','Cookie information')}</a>
+    </p>
+  </div>
+  <iframe hidden data-src={src} title={`${title}: ${name}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="0"></iframe>
+</div>
