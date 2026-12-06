@@ -43,13 +43,14 @@ const structured=ready ? {
 <Base socialPhoto={place.image} lang={lang} title={place.title} description={place.description} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
   <SiteHeader lang={lang} currentPage="sights" alternatePaths={alternatePaths}/>
   <main id="main" tabindex="-1" class="place-detail">
-    <section class="place-hero" aria-labelledby="place-title">
+    <section class="place-hero" data-place={place.id} aria-labelledby="place-title">
       <Photo name={place.image} lang={lang} priority class="place-hero-image" sizes="100vw"/>
       <div class="place-hero-shade"></div>
       <div class="container place-hero-content">
         <nav class="place-breadcrumb" aria-label={l('Percorso di navigazione','Breadcrumb')}><a href={pageUrl('sights',lang)}>{l('Cosa vedere','Things to see')}</a><span aria-hidden="true"> / </span><span aria-current="page">{place.name}</span></nav>
         <p class="eyebrow">{place.category}</p><h1 id="place-title">{place.name}<span>.</span></h1>
         <div class="place-hero-bottom"><p><Icon name="pin"/>{place.location}</p><a href={fullImage(place.image)} data-gallery-open={place.image} aria-haspopup="dialog" aria-label={place.coverCaption ? `${l('Guarda la foto','View photo')}: ${place.coverCaption}` : l('Apri la fotografia del luogo','Open the place photograph')}><Icon name="plus"/>{l('Guarda la foto','View photo')}</a></div>
+        {place.coverCaption && credit(place.image) && <p class="place-hero-credit">{credit(place.image)}</p>}
       </div>
     </section>
     <div class="container place-layout">

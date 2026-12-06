@@ -3057,6 +3057,31 @@
       "en": "Photo by Filippo Anello."
     }
   },
+  "workersClubFacade": {
+    "width": 2048,
+    "height": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2048
+    ],
+    "alt": {
+      "it": "La facciata del Circolo degli Operai di Agira, con due portoni e il nome del Circolo sopra la data 1865.",
+      "en": "The façade of the Circolo degli Operai in Agira, with two entrances and the club’s name above the date 1865."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
+  },
   "zuccaroAnello9643": {
     "width": 2048,
     "height": 1365,

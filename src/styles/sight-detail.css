@@ -12,3 +12,5 @@
 .place-photo-grid img[src*="/salvatoreAnelloAltar-"],.place-photo-grid img[src*="/salvatoreAnelloColumns-"],.place-photo-grid img[src*="/salvatoreAnelloEntrance-"]{height:auto;aspect-ratio:auto;object-fit:contain}
 .place-map--tour iframe,.place-map--tour .place-map-cover{height:clamp(320px,42vw,480px)}
 .place-map--tour .place-map-cover{justify-content:center}
+.place-hero[data-place="workersClub"] .place-hero-image{object-position:center 31%}
+.place-hero-credit{margin:10px 0 0;text-align:right;font-size:.75rem;color:#fff}
