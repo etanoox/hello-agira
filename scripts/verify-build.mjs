@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { eventHasEnded, splitCalendar } from '../src/lib/event-dates.ts';
 import { imageMetadata, imageFile } from '../src/lib/image-metadata.ts';
 import { people } from '../src/data/people.ts';
-import { personUrl } from '../src/lib/i18n.ts';
+import { eventsArchiveUrl, pageUrl, personUrl } from '../src/lib/i18n.ts';
 const directory = 'dist';
 for (const name of fs.readdirSync(path.join(directory, 'images'))) {
   const file = path.join(directory, 'images', name);
@@ -12,6 +13,7 @@ for (const name of fs.readdirSync(path.join(directory, 'images'))) {
 const read = file => fs.readFileSync(path.join(directory,file),'utf8');
 const htmlPages = ['it/index.html','en/index.html','it/itinerari/index.html','en/itineraries/index.html','it/cosa-vedere/index.html','en/things-to-see/index.html','it/mangiare/index.html','en/food-and-drink/index.html','it/dormire/index.html','en/where-to-stay/index.html','it/storia/index.html','en/history/index.html','it/eventi/index.html','en/events/index.html','it/sagra-cassatella/index.html','en/cassatella-festival/index.html'];
 const detailPairs = [
+  { it: '/it/eventi/archivio/', en: '/en/events/archive/' },
   { it: '/it/storia/personaggi/', en: '/en/history/people/' },
   ...people.map(person => ({ it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') })),
   { it: '/it/un-pane-per-la-vita/', en: '/en/un-pane-per-la-vita/' },
@@ -124,6 +126,46 @@ for(const file of ['404.html','robots.txt','sitemap.xml','_redirects','_headers'
 assert.match(read('_redirects'),/^\/ \/it\/ 301/m);
 assert.ok(!read('sitemap.xml').includes('404'));
 console.log('PASS: IT/EN home, seven editorial page pairs and six itinerary pairs and three place pairs, ' + totalLinks + ' local links, ' + totalAssets + ' image uses, metadata, JSON-LD, hreflang, sitemap, redirect and 404.');
+
+const htmlAt = url => read(url.slice(1) + 'index.html');
+for (const lang of ['it', 'en']) {
+  const calendarUrl = pageUrl('events', lang);
+  const archiveUrl = eventsArchiveUrl(lang);
+  const calendar = htmlAt(calendarUrl);
+  const archive = htmlAt(archiveUrl);
+  assert.ok(calendar.includes(`href="${archiveUrl}"`) && archive.includes(`href="${calendarUrl}"`), `${lang}: calendar and archive are linked`);
+}
+
+const verifyEventListing = (lang, key, through, archiveFragment = '') => {
+  const href = pageUrl(key, lang);
+  const past = eventHasEnded(through);
+  const calendar = htmlAt(pageUrl('events', lang));
+  const archive = htmlAt(eventsArchiveUrl(lang));
+  assert.equal(calendar.includes(`href="${href}"`), !past, `${lang}/${key}: listed in the calendar through the end`);
+  assert.equal(archive.includes(`href="${href}${archiveFragment}"`), past, `${lang}/${key}: archived after the end`);
+};
+for (const lang of ['it', 'en']) {
+  verifyEventListing(lang, 'festival', '2026-11-15', '#edizione-2026');
+  verifyEventListing(lang, 'agingSeminar', '2026-11-28');
+  verifyEventListing(lang, 'nativity', '2026-12-25', '#edizione-2026');
+  verifyEventListing(lang, 'breadForLife', '2027-01-05');
+  verifyEventListing(lang, 'saintFestival', '2027-05-12');
+}
+
+const testEvents = [
+  { id: 'confirmed', date: '2026-11-21' },
+  { id: 'tentative', date: '2026-11', tentative: true },
+  { id: 'multi-day', date: '2026-11-13', through: '2026-11-15' },
+];
+const beforeMidnight = splitCalendar(testEvents, new Date('2026-11-15T22:59:59Z'));
+assert.deepEqual(beforeMidnight.upcoming.map(event => event.id), ['multi-day', 'confirmed']);
+assert.equal(beforeMidnight.past.length, 0, 'Multi-day event remains listed for the entire final day in Rome');
+const afterMidnight = splitCalendar(testEvents, new Date('2026-11-15T23:00:00Z'));
+assert.deepEqual(afterMidnight.past.map(event => event.id), ['multi-day']);
+assert.deepEqual(afterMidnight.tentative.map(event => event.id), ['tentative']);
+assert.equal(eventHasEnded('2026-12-25T05:00:00+01:00', new Date('2026-12-25T03:59:59Z')), false);
+assert.equal(eventHasEnded('2026-12-25T05:00:00+01:00', new Date('2026-12-25T04:00:00Z')), true);
+console.log('PASS: Event archive IT/EN, existing detail links, tentative dates, and event endings in Europe/Rome.');
 
 for (const file of ['it/cosa-vedere/aron-memoria-ebraica/index.html', 'en/things-to-see/aron-jewish-heritage/index.html']) {
   const html = read(file);
@@ -385,9 +427,9 @@ for (const [lang, listing] of [['it', 'eventi'], ['en', 'events']]) {
 console.log('PASS: Motor Expo IT/EN pages, seven gallery photos, source attribution, calendar links and no invented event date.');
 
 const christmasEventIds = [];
-for (const [lang, slug, calendar, nativity] of [
-  ['it', 'natale-nessun-dorma', 'eventi', 'presepe-vivente'],
-  ['en', 'christmas-at-nessun-dorma', 'events', 'living-nativity'],
+for (const [lang, slug, nativity] of [
+  ['it', 'natale-nessun-dorma', 'presepe-vivente'],
+  ['en', 'christmas-at-nessun-dorma', 'living-nativity'],
 ]) {
   const html = read(`${lang}/${slug}/index.html`);
   const nodes = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
@@ -405,7 +447,7 @@ for (const [lang, slug, calendar, nativity] of [
   assert.equal(resolve(event.mainEntityOfPage).mainEntity['@id'], event['@id']);
   assert.match(html, /datetime="2026-12-25T00:01:00\+01:00"/);
   assert.match(html, /datetime="2026-12-25T05:00:00\+01:00"/);
-  assert.ok(read(`${lang}/${calendar}/index.html`).includes(`href="/${lang}/${slug}/"`));
+  verifyEventListing(lang, 'nessunDormaChristmas', event.endDate, '#edizione-2026');
   assert.ok(read(`${lang}/${nativity}/index.html`).includes(`href="/${lang}/${slug}/"`));
   christmasEventIds.push(event['@id']);
 }
@@ -569,14 +611,14 @@ for (const file of ['it/sagra-cassatella/index.html', 'en/cassatella-festival/in
 }
 console.log('PASS: Cassatella menus IT/EN, eleven venue cards with fourteen responsive menus, offer dates on every venue and full-size links.');
 
-for (const [lang, slug, listing, venue, admission] of [
-  ['it', 'convegno-diodoro-siculo', 'eventi', '/it/cosa-vedere/collegiata-ss-salvatore/', 'Ingresso gratuito, senza prenotazione.'],
-  ['en', 'diodorus-siculus-conference', 'events', '/en/things-to-see/ss-salvatore-collegiate-church/', 'Free admission. No booking required.'],
+for (const [lang, slug, venue, admission] of [
+  ['it', 'convegno-diodoro-siculo', '/it/cosa-vedere/collegiata-ss-salvatore/', 'Ingresso gratuito, senza prenotazione.'],
+  ['en', 'diodorus-siculus-conference', '/en/things-to-see/ss-salvatore-collegiate-church/', 'Free admission. No booking required.'],
 ]) {
   const file = `${lang}/${slug}/index.html`;
   const html = read(file);
-  const calendar = read(`${lang}/${listing}/index.html`);
-  assert.ok(calendar.includes(`href="/${lang}/${slug}/"`) && calendar.includes(admission), `${file}: linked calendar card with admission`);
+  verifyEventListing(lang, 'diodorusConference', '2026-11-21');
+  assert.equal(html.includes(lang === 'it' ? 'Evento concluso' : 'Past event'), eventHasEnded('2026-11-21'), `${file}: visible past event label`);
   assert.ok(html.includes(`href="${venue}"`) && html.includes(admission), `${file}: localized venue and admission`);
   for (const time of ['16:00', '18:00', '19:30']) assert.ok(html.includes(`datetime="${time}"`), `${file}: programme ${time}`);
   assert.ok(html.includes('/images/diodorusConferenceHelloAgira-1080.webp'), `${file}: full-size poster`);

@@ -42,6 +42,8 @@ export const clusters = {
   info: { it: 'informazioni', en: 'visitor-information' },
 } as const;
 export const pageUrl = (key: keyof typeof clusters, lang: Locale) => `/${lang}/${clusters[key][lang]}/`;
+export const eventsArchiveSegments = { it: 'archivio', en: 'archive' } as const;
+export const eventsArchiveUrl = (lang: Locale) => `${pageUrl('events', lang)}${eventsArchiveSegments[lang]}/`;
 
 export const itinerarySlugs = {
   saintPhilip: { it: 'sui-passi-di-san-filippo', en: 'in-saint-philips-footsteps' },

@@ -9,6 +9,7 @@ export const saintPhilipMainEvent = {
 } as const;
 export const nativityEvent = {
   startDate: '2026-12-24T20:00:00+01:00',
+  lastDay: '2026-12-25', // The final scene starts at midnight; its end time is not published.
   image: 'nativitySanfilippo7586',
   organizer: 'Associazione Amici del Presepe',
 } as const;

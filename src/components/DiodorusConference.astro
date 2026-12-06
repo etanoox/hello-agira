@@ -5,6 +5,7 @@ import SiteFooter from './SiteFooter.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { conference, conferenceCopy, conferenceGraph, conferenceSpeakers } from '../data/diodorus-conference';
+import { eventHasEnded } from '../lib/event-dates';
 import { imageFile } from '../lib/image-metadata';
 import { pageUrl, sightUrl, type Locale } from '../lib/i18n';
 import { serializeSchema } from '../lib/schema';
@@ -13,6 +14,7 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const l = (it: string, en: string) => lang === 'it' ? it : en;
 const c = conferenceCopy(lang);
+const concluded = eventHasEnded(conference.start.slice(0, 10));
 const paths = { it: pageUrl('diodorusConference', 'it'), en: pageUrl('diodorusConference', 'en') };
 const graph = Astro.site?.protocol === 'https:' ? conferenceGraph(Astro.site, lang) : undefined;
 const [beforeBook, afterBook] = c.description.split(c.book);
@@ -31,7 +33,7 @@ const programme = [
         <div class="festival-hero-grid">
           <div class="route-page-copy">
             <h1 id="conference-title">{c.name}</h1>
-            <p><time datetime={conference.start}>{c.date}</time><br/><a href={sightUrl('salvatore', lang)}>{c.venue}</a><br/>{c.admission}</p>
+            <p>{concluded && <><strong>{l('Evento concluso', 'Past event')}</strong><br/></>}<time datetime={conference.start}>{c.date}</time><br/><a href={sightUrl('salvatore', lang)}>{c.venue}</a><br/>{c.admission}</p>
             <p>{beforeBook}<em>{c.book}</em>{afterBook} {c.body}</p>
             <a class="button button-yellow" href="#programma">{l('Vedi il programma', 'View the programme')}<Icon name="arrow"/></a>
           </div>

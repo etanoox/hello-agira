@@ -1,12 +1,17 @@
 ---
+import EventsArchive from '../../../components/EventsArchive.astro';
 import ItineraryDetail from '../../../components/ItineraryDetail.astro';
 import PeopleLanding from '../../../components/PeopleLanding.astro';
 import SightDetail from '../../../components/SightDetail.astro';
 import { getItineraries } from '../../../data/itineraries';
 import { getSightPages } from '../../../data/sight-pages';
-import { locales, clusters, itinerarySlugs, sightSlugs, peopleSegments } from '../../../lib/i18n';
+import { locales, clusters, eventsArchiveSegments, itinerarySlugs, sightSlugs, peopleSegments } from '../../../lib/i18n';
 export function getStaticPaths() {
   return locales.flatMap(lang => [
+    {
+      params: { lang, collection: clusters.events[lang], entry: eventsArchiveSegments[lang] },
+      props: { kind: 'eventsArchive' as const, lang },
+    },
     {
       params: { lang, collection: clusters.history[lang], entry: peopleSegments[lang] },
       props: { kind: 'people' as const, lang },
@@ -23,4 +28,4 @@ export function getStaticPaths() {
 }
 const props = Astro.props;
 ---
-{props.kind === 'people' ? <PeopleLanding lang={props.lang}/> : props.kind === 'sight' ? <SightDetail lang={props.lang} place={props.place}/> : <ItineraryDetail lang={props.lang} route={props.route}/>}
+{props.kind === 'eventsArchive' ? <EventsArchive lang={props.lang}/> : props.kind === 'people' ? <PeopleLanding lang={props.lang}/> : props.kind === 'sight' ? <SightDetail lang={props.lang} place={props.place}/> : <ItineraryDetail lang={props.lang} route={props.route}/>}
