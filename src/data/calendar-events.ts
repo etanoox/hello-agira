@@ -7,6 +7,7 @@ import { conference, conferenceCopy } from './diodorus-conference';
 import { nessunDormaChristmas } from './nessun-dorma-christmas';
 import photos from './photos.json';
 import { nativityEvent, saintPhilipMainEvent } from './religious-events';
+import { getRoccheChristmas, roccheChristmas } from './rocche-christmas';
 
 export interface CalendarEvent {
   id: string;
@@ -32,6 +33,7 @@ export function getEventCalendar(lang: Locale) {
   const l = (it: string, en: string) => lang === 'it' ? it : en;
   const diodorus = conferenceCopy(lang);
   const aging = seminarCopy(lang);
+  const rocche = getRoccheChristmas(lang);
   const events: CalendarEvent[] = [
     {
       id: 'events-cassatella', date: cassatellaEvent.startDate.slice(0, 10), through: cassatellaEvent.endDate, image: 'pastry',
@@ -58,6 +60,15 @@ export function getEventCalendar(lang: Locale) {
       category: aging.category, title: aging.name,
       href: pageUrl('agingSeminar', lang), action: l('Scopri il seminario', 'Explore the seminar'),
       badge: { label: aging.date, top: l('SABATO', 'SATURDAY'), number: '28', month: l('NOVEMBRE', 'NOVEMBER'), year: '2026' },
+    },
+    {
+      id: 'events-rocche-christmas', date: roccheChristmas.startDate.slice(0, 10),
+      schedule: { start: roccheChristmas.startDate, label: rocche.date, venue: rocche.venue, admission: rocche.admission },
+      image: roccheChristmas.image, poster: true, credit: photos[roccheChristmas.image].credit[lang],
+      category: rocche.category, title: rocche.name, paragraphs: [rocche.intro],
+      href: pageUrl('roccheChristmas', lang), archiveHref: pageUrl('roccheChristmas', lang) + '#edizione-2026',
+      action: l('Scopri Natale al Quartiere Rocche', 'Explore Christmas in the Rocche Quarter'),
+      badge: { label: rocche.date, top: l('SABATO', 'SATURDAY'), number: '19', month: l('DICEMBRE', 'DECEMBER'), year: '2026' },
     },
     {
       id: 'presepe-vivente', date: nativityEvent.startDate.slice(0, 10), through: nativityEvent.lastDay, image: 'nativity2026HelloPoster', poster: true,

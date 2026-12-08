@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { eventHasEnded, splitCalendar } from '../src/lib/event-dates.ts';
 import { imageMetadata, imageFile } from '../src/lib/image-metadata.ts';
 import { people } from '../src/data/people.ts';
-import { eventsArchiveUrl, pageUrl, personUrl } from '../src/lib/i18n.ts';
+import { eventsArchiveUrl, pageUrl, personUrl, sightUrl } from '../src/lib/i18n.ts';
 const directory = 'dist';
 for (const name of fs.readdirSync(path.join(directory, 'images'))) {
   const file = path.join(directory, 'images', name);
@@ -14,6 +14,7 @@ const read = file => fs.readFileSync(path.join(directory,file),'utf8');
 const htmlPages = ['it/index.html','en/index.html','it/itinerari/index.html','en/itineraries/index.html','it/cosa-vedere/index.html','en/things-to-see/index.html','it/mangiare/index.html','en/food-and-drink/index.html','it/dormire/index.html','en/where-to-stay/index.html','it/storia/index.html','en/history/index.html','it/eventi/index.html','en/events/index.html','it/sagra-cassatella/index.html','en/cassatella-festival/index.html'];
 const detailPairs = [
   { it: '/it/eventi/archivio/', en: '/en/events/archive/' },
+  { it: '/it/natale-quartiere-rocche/', en: '/en/christmas-in-the-rocche-quarter/' },
   { it: '/it/storia/personaggi/', en: '/en/history/people/' },
   ...people.map(person => ({ it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') })),
   { it: '/it/un-pane-per-la-vita/', en: '/en/un-pane-per-la-vita/' },
@@ -166,6 +167,26 @@ assert.deepEqual(afterMidnight.tentative.map(event => event.id), ['tentative']);
 assert.equal(eventHasEnded('2026-12-25T05:00:00+01:00', new Date('2026-12-25T03:59:59Z')), false);
 assert.equal(eventHasEnded('2026-12-25T05:00:00+01:00', new Date('2026-12-25T04:00:00Z')), true);
 console.log('PASS: Event archive IT/EN, existing detail links, tentative dates, and event endings in Europe/Rome.');
+
+const roccheEventIds = [];
+for (const lang of ['it', 'en']) {
+  const eventUrl = pageUrl('roccheChristmas', lang);
+  const districtUrl = sightUrl('rocche', lang);
+  const html = htmlAt(eventUrl);
+  const events = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json)['@graph'] ?? []).filter(item => item['@type'] === 'Event');
+  assert.equal(events.length, 1, `${lang}: one Rocche Christmas event`);
+  const event = events[0];
+  assert.equal(event.startDate, '2026-12-19', `${lang}: exact date without an invented time`);
+  assert.equal(event.isAccessibleForFree, true);
+  assert.equal(event.organizer.name, 'Associazione Quartiere Rocche di Agira');
+  assert.equal(new URL(event.location.url).pathname, districtUrl);
+  assert.ok(html.includes(`href="${districtUrl}"`) && htmlAt(districtUrl).includes(`href="${eventUrl}"`), `${lang}: event and quarter link to each other`);
+  verifyEventListing(lang, 'roccheChristmas', event.startDate, '#edizione-2026');
+  roccheEventIds.push(event['@id']);
+}
+assert.equal(roccheEventIds[0], roccheEventIds[1], 'Both languages identify the same 2026 Rocche Christmas edition');
+console.log('PASS: Rocche Christmas event IT/EN, date, free admission, organiser, calendar, archive and district links.');
 
 for (const file of ['it/cosa-vedere/aron-memoria-ebraica/index.html', 'en/things-to-see/aron-jewish-heritage/index.html']) {
   const html = read(file);

@@ -9,6 +9,7 @@ export const GET: APIRoute = ({ site }) => {
     { it: pageUrl('agingSeminar', 'it'), en: pageUrl('agingSeminar', 'en') },
     { it: pageUrl('diodorusConference', 'it'), en: pageUrl('diodorusConference', 'en') },
     { it: pageUrl('breadForLife', 'it'), en: pageUrl('breadForLife', 'en') },
+    { it: pageUrl('roccheChristmas', 'it'), en: pageUrl('roccheChristmas', 'en') },
     { it: pageUrl('nessunDormaChristmas', 'it'), en: pageUrl('nessunDormaChristmas', 'en') },
     { it: pageUrl('motorExpo', 'it'), en: pageUrl('motorExpo', 'en') },
     { it: pageUrl('legal', 'it'), en: pageUrl('legal', 'en') },

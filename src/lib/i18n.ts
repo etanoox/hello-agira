@@ -24,6 +24,7 @@ export const clusters = {
   agingSeminar: { it: 'invecchiare-non-significa-arrendersi', en: 'growing-older-seminar' },
   diodorusConference: { it: 'convegno-diodoro-siculo', en: 'diodorus-siculus-conference' },
   breadForLife: { it: 'un-pane-per-la-vita', en: 'un-pane-per-la-vita' },
+  roccheChristmas: { it: 'natale-quartiere-rocche', en: 'christmas-in-the-rocche-quarter' },
   nessunDormaChristmas: { it: 'natale-nessun-dorma', en: 'christmas-at-nessun-dorma' },
   motorExpo: { it: 'motor-expo-agira', en: 'motor-expo-agira' },
   legal: { it: 'note-legali', en: 'legal-notice' },

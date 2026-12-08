@@ -1,4 +1,4 @@
-import type { Locale } from '../lib/i18n';
+import { pageUrl, type Locale } from '../lib/i18n';
 import type { SightPage } from './sight-pages';
 
 export function getRocchePage(lang: Locale): SightPage {
@@ -39,9 +39,9 @@ export function getRocchePage(lang: Locale): SightPage {
       ] },
       { title: l("Due appuntamenti per vivere le Rocche.", "Two events to experience the Rocche."), paragraphs: [
         l("Passaggiando lungo la nostra storia è la manifestazione principale dell’Associazione Quartiere Rocche e si svolge solitamente il 1° agosto. È un’occasione per scoprire il quartiere attraverso le iniziative dedicate alla sua storia e alla sua memoria.", "Passaggiando lungo la nostra storia is the Associazione Quartiere Rocche’s main event, usually held on 1 August. It offers an opportunity to discover the neighbourhood through activities celebrating its history and memories."),
-        l("Natale al quartiere Rocche si svolge intorno al 12 e 13 dicembre. Nei catoja si aprono i presepi allestiti per l’occasione ed è possibile gustare street food della tradizione.", "Natale al quartiere Rocche takes place around 12–13 December. Nativity displays open in the catoja, and visitors can enjoy traditional street food."),
+        l("A dicembre, Natale al Quartiere Rocche apre ai visitatori i presepi allestiti negli ambienti storici dei vicoli e propone degustazioni di prodotti locali.", "In December, Christmas in the Rocche Quarter opens nativity displays in historic spaces along the lanes and offers tastings of local food."),
         l("Durante entrambi gli appuntamenti è aperta anche la casa museo. Le date e i programmi delle singole edizioni vanno verificati con l’associazione.", "The house museum also opens during both events. Check each edition’s dates and programme with the association."),
-      ] },
+      ], link: { label: l('Natale al Quartiere Rocche · Edizione del 19 dicembre 2026', 'Christmas in the Rocche Quarter · 19 December 2026 edition'), href: pageUrl('roccheChristmas', lang) } },
     ],
     highlights: [
       { title: l('I percorsi', 'The routes'), text: l('Segui con lo sguardo il modo in cui vicoli, curve e scale collegano i diversi livelli del quartiere.', 'Notice how lanes, turns and steps connect the different levels of the quarter.') },

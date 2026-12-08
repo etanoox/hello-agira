@@ -3776,6 +3776,29 @@
       "en": "Unofficial event graphic by Hello Agira."
     }
   },
+  "roccheChristmas2026Poster": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      480,
+      800,
+      1122
+    ],
+    "alt": {
+      "it": "Locandina di Natale al Quartiere Rocche, XII edizione, sabato 19 dicembre 2026 ad Agira, con una fotografia in bianco e nero del quartiere.",
+      "en": "Poster for the 12th Christmas event in Agira’s Rocche Quarter on Saturday 19 December 2026, featuring a black-and-white photograph of the quarter."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Grafica non ufficiale a cura di Hello Agira · Foto: Filippo Anello.",
+      "en": "Unofficial graphic by Hello Agira · Photograph: Filippo Anello."
+    }
+  },
   "breadForLifeAssociation": {
     "width": 2048,
     "height": 1536,
