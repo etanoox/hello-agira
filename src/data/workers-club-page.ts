@@ -88,7 +88,19 @@ export function getWorkersClubPage(lang: Locale): SightPage {
       { title: l('Visite e accesso', 'Visits and access'), text: l('Contatta il Circolo per concordare una visita o chiedere informazioni sui documenti storici.', 'Contact the club to arrange a visit or ask about historical documents.') },
       { title: l('Incontri aperti al pubblico', 'Events open to the public'), text: l('Verifica nel programma di ciascuna iniziativa se è aperta anche a chi non è socio.', 'Check the details of each event to see whether non-members can attend.') },
     ],
-    gallery: [],
+    gallery: [
+      { key: 'workersClubAnello6480', title: l('La facciata vista dalla strada', 'The façade from the street') },
+      { key: 'workersClubAnello6433', title: l('Il salone del Circolo', 'The club’s main hall') },
+      { key: 'workersClubAnello6436', title: l('Il salone visto di lato', 'A side view of the hall') },
+      { key: 'workersClubAnello6438', title: l('Il soffitto decorato', 'The decorated ceiling') },
+      { key: 'workersClubAnello6443', title: l('Il salone verso i portoni', 'The hall facing the doors') },
+      { key: 'workersClubAnello6476', title: l('Giornali e riviste', 'Newspapers and magazines') },
+      { key: 'workersClubAnello6450', title: l('La sala con i tavoli verdi', 'The room with green tables') },
+      { key: 'workersClubAnello6459', title: l('La sala verso le porte a vetri', 'The room facing the glazed doors') },
+      { key: 'workersClubAnello6463', title: l('Il pavimento a scacchi', 'The chequered floor') },
+      { key: 'workersClubAnello6455', title: l('La sala del biliardo', 'The billiards room') },
+      { key: 'workersClubAnello6458', title: l('Stecche e segnapunti', 'Billiard cues and scoreboard') },
+    ],
     sources: [],
   };
 }
