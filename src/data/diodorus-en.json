@@ -1,0 +1,482 @@
+{
+  "intro": [
+    {
+      "kind": "p",
+      "text": "More than two thousand years ago, a man from the hills of central Sicily set himself an extraordinary task. In a single work he would bring together the histories of the peoples of the known world, from their earliest traditions to his own lifetime."
+    },
+    {
+      "kind": "p",
+      "text": "His name was Diodorus Siculus. His curiosity took him far beyond his native Agyrion, to the Egypt of the pharaohs, the lands of Asia and the great powers of the ancient Mediterranean. His Library of History remains one of our richest sources for the ancient world."
+    }
+  ],
+  "sections": {
+    "biography": {
+      "title": "The life of Diodorus",
+      "blocks": [
+        {
+          "kind": "h3",
+          "text": "From Sicily to Rome"
+        },
+        {
+          "kind": "p",
+          "text": "Diodorus came from Agyrion, the town we know today as Agira. He lived in the first century BC, a contemporary of Julius Caesar, through the civil wars and political upheavals that brought the Roman Republic to an end."
+        },
+        {
+          "kind": "p",
+          "text": "Sicily had long been under Roman rule, yet Greek remained central to the island’s cultural life. Diodorus grew up in a place where languages and traditions met. We know little about his formal education. Most of the clues to his life come from remarks scattered through his own work."
+        },
+        {
+          "kind": "p",
+          "text": "In the opening pages, he tells us where he came from and recalls how contact with Romans in Sicily helped him learn Latin. That knowledge would prove invaluable when he came to study Roman records."
+        },
+        {
+          "kind": "h3",
+          "text": "Travelling in search of evidence"
+        },
+        {
+          "kind": "p",
+          "text": "Diodorus says he travelled widely in Europe and Asia, enduring hardship and danger to see for himself the places he intended to describe. He also visited Egypt, whose monuments, religious traditions and long recorded history had fascinated generations of Greek writers."
+        },
+        {
+          "kind": "p",
+          "text": "He spent considerable time in Rome. As the city extended its influence across the Mediterranean, it became a particularly good place to find accounts of distant peoples and events. There he could consult records and earlier histories on a scale few places could offer."
+        },
+        {
+          "kind": "p",
+          "text": "The precise dates of his birth and death remain uncertain. Of the work to which he devoted much of his life, he left a far fuller account."
+        }
+      ]
+    },
+    "library": {
+      "title": "The Library of History",
+      "blocks": [
+        {
+          "kind": "stats",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "The world in forty books"
+        },
+        {
+          "kind": "p",
+          "text": "How could one writer bring together events unfolding centuries and continents apart? Diodorus called his work the Bibliothēkē historikē, or Library of History. He wrote in Greek and says the undertaking took thirty years."
+        },
+        {
+          "kind": "p",
+          "text": "His aim was to let readers follow the fortunes of different communities within a single narrative. History, he believed, offered a way to learn from other people’s experience, to see the consequences of their choices and to recognise examples worth following."
+        },
+        {
+          "kind": "h3",
+          "text": "How the books fit together"
+        },
+        {
+          "kind": "p",
+          "text": "Books I–III explore the early traditions of peoples beyond the Greek world, including those of Egypt, Asia and Africa."
+        },
+        {
+          "kind": "p",
+          "text": "Books IV–VI turn mainly to Greek myths, heroes and the age before the Trojan War."
+        },
+        {
+          "kind": "p",
+          "text": "Books VII–XVII follow events from the Trojan War to the death of Alexander the Great."
+        },
+        {
+          "kind": "p",
+          "text": "Books XVIII–XL take the story from Alexander’s successors to the beginning of Julius Caesar’s campaigns in Gaul."
+        },
+        {
+          "kind": "h3",
+          "text": "What survives?"
+        },
+        {
+          "kind": "p",
+          "text": "Fifteen of the forty books have survived substantially intact. We know the other twenty-five through fragments, quotations and extracts preserved by later writers and scholars."
+        },
+        {
+          "kind": "books",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "Echoes of lost works"
+        },
+        {
+          "kind": "p",
+          "text": "Much of what we know about ancient Sicily, the wars between Greeks and Carthaginians and the career of Alexander the Great owes something to the survival of these books. Diodorus could read historians whose works have since disappeared. At times, his account is our only way of hearing the stories they told."
+        }
+      ]
+    },
+    "method": {
+      "title": "How an ancient historian worked",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "How do you reconstruct an event that took place hundreds of years before you were born? What weight should you give to a story passed down through generations? Diodorus faced these questions throughout his work."
+        },
+        {
+          "kind": "h3",
+          "text": "Reading across sources"
+        },
+        {
+          "kind": "p",
+          "text": "He drew on historians, geographers and writers who had recorded the traditions of different peoples. He had to reconcile chronologies, weigh conflicting accounts and decide how events in one region fitted into a wider story."
+        },
+        {
+          "kind": "p",
+          "text": "In the nineteenth and early twentieth centuries, scholars often read Diodorus chiefly to recover the earlier writers he used. More recent work pays closer attention to his own choices as a storyteller and to what he believed history could teach."
+        },
+        {
+          "kind": "h3",
+          "text": "Why did the Nile flood?"
+        },
+        {
+          "kind": "p",
+          "text": "In Egypt, the river rose dramatically in summer, just when rain was scarce. Where did all that water come from?"
+        },
+        {
+          "kind": "p",
+          "text": "In Book I, Diodorus considers several explanations. He examines their weaknesses before deciding that Agatharchides of Cnidus came closest to the truth. Heavy seasonal rains in the Ethiopian highlands fed the waters that flowed into the Nile, causing the river to rise."
+        },
+        {
+          "kind": "p",
+          "text": "For a few pages we can follow Diodorus at work, testing rival accounts and explaining why he finds one more convincing than the others."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, I.41"
+        }
+      ]
+    },
+    "myths": {
+      "title": "Between history and myth",
+      "blocks": [
+        {
+          "kind": "h3",
+          "text": "Stories of beginnings"
+        },
+        {
+          "kind": "p",
+          "text": "The first books introduce us to ancient kings, gods, heroes and extraordinary events. For many ancient communities, myths offered a way to explain natural phenomena, remember ancestors and give meaning to familiar places. Diodorus gathered accounts of how different peoples understood their beginnings."
+        },
+        {
+          "kind": "h3",
+          "text": "Egypt and the preservation of knowledge"
+        },
+        {
+          "kind": "p",
+          "text": "Egypt occupies a special place in the Library. Diodorus writes about its rulers, monuments and religious practices. He describes priests observing the heavens and preserving records across generations."
+        },
+        {
+          "kind": "p",
+          "text": "He also recounts traditions about prominent Greeks who were said to have travelled to Egypt to study. These stories tell us how highly the ancient Mediterranean world regarded Egyptian learning."
+        },
+        {
+          "kind": "h3",
+          "text": "When people became gods"
+        },
+        {
+          "kind": "p",
+          "text": "Some stories in the Library reflect an approach known as euhemerism. The idea is that memories of remarkable people sometimes lie behind the figures worshipped as gods."
+        },
+        {
+          "kind": "p",
+          "text": "A ruler, lawgiver or inventor might transform a community’s life. Over generations, the honours paid to such a benefactor might grow into divine worship. Keep that idea in mind when you reach the story of Heracles in Agira."
+        },
+        {
+          "kind": "h3",
+          "text": "The Amazons of Libya"
+        },
+        {
+          "kind": "p",
+          "text": "Diodorus tells of African Amazons who lived near Lake Tritonis. Ancient Greek writers used the name Libya for a much wider part of Africa than the modern country."
+        },
+        {
+          "kind": "illustration",
+          "text": "Myrina"
+        },
+        {
+          "kind": "p",
+          "text": "In his account, women governed and fought, while men took primary responsibility for the home. Queen Myrina led expeditions across Africa and Asia, encountering many peoples along the way."
+        },
+        {
+          "kind": "p",
+          "text": "Where Lake Tritonis lay, and whether the story preserves memories of changes to the North African landscape, remain open questions."
+        },
+        {
+          "kind": "h3",
+          "text": "The Atlantians and Plato’s Atlantis"
+        },
+        {
+          "kind": "p",
+          "text": "The Amazons encounter a people called the Atlantians. Diodorus records their genealogies and stories about early rulers. Their first king, Uranus, was credited with knowledge of astronomy and with bringing scattered communities together in a walled city."
+        },
+        {
+          "kind": "p",
+          "text": "The name may bring to mind the island of Atlantis in Plato’s Timaeus and Critias. The two authors draw on different traditions and tell their stories for different purposes. Similarities between them offer grounds for comparison, but cannot establish that Plato’s island civilisation existed."
+        },
+        {
+          "kind": "p",
+          "text": "Historians, archaeologists, geographers and earth scientists continue to explore how communities remember changes in the landscape and how those memories find their way into stories."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, III.52–61"
+        }
+      ]
+    },
+    "agyrium": {
+      "title": "When Diodorus writes about Agira",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "What did Agira look like more than two thousand years ago? Which gods did its people worship? What would you have seen in its public squares?"
+        },
+        {
+          "kind": "p",
+          "text": "One of the town’s most famous sons gives us a glimpse. Across a history that spans much of the ancient world, Diodorus returns several times to the hill town where he was born."
+        },
+        {
+          "kind": "h3",
+          "text": "05.1 — Agyrion, his home town"
+        },
+        {
+          "kind": "p",
+          "text": "Long before it became Agira, the town was known in Greek as Agyrion and in Latin as Agyrium. From its hilltop in central Sicily it overlooked valleys, farmland and routes connecting communities across the island."
+        },
+        {
+          "kind": "p",
+          "text": "Its early history is rooted in the Sicel communities of the interior. Over time, contacts with the Greek cities of Sicily drew Agyrion into the political, economic and cultural changes reshaping the island."
+        },
+        {
+          "kind": "p",
+          "text": "By the time Diodorus was born, Rome ruled Sicily. Some of his most vivid accounts of Agyrion take us back several centuries earlier."
+        },
+        {
+          "kind": "h3",
+          "text": "05.2 — A theatre second only to Syracuse"
+        },
+        {
+          "kind": "p",
+          "text": "In the fourth century BC, the arrival of Timoleon, a commander from Corinth, changed the fortunes of many Sicilian towns. Diodorus tells us that Timoleon ended the rule of Apolloniades at Agyrion."
+        },
+        {
+          "kind": "p",
+          "text": "Ten thousand settlers, he says, were assigned to Agyrion because of the extent and quality of its land. As agriculture flourished and the population grew, the town invested in public buildings."
+        },
+        {
+          "kind": "p",
+          "text": "Its theatre, in Diodorus’s judgement, was the finest in Sicily after that of Syracuse. He also describes temples, a council house, a marketplace, imposing towers and striking pyramid-shaped tombs."
+        },
+        {
+          "kind": "h4",
+          "text": "Where was the theatre?"
+        },
+        {
+          "kind": "p",
+          "text": "The natural slope below the churches of San Pietro and Sant’Agostino has led scholars to suggest this area as a possible site. Its exact position remains uncertain. Diodorus tells us how highly he rated the theatre, but gives no figure for its seating capacity."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, XVI.82–83"
+        },
+        {
+          "kind": "h3",
+          "text": "05.3 — The town that stood up to Carthage"
+        },
+        {
+          "kind": "p",
+          "text": "In the early fourth century BC, conflict between the Greek cities and Carthage reached deep into Sicily. Agyrion was ruled by Agyris, whose authority extended over many fortified settlements nearby."
+        },
+        {
+          "kind": "p",
+          "text": "Diodorus ranks his forces second only to those of Dionysius of Syracuse among the Sicilian tyrants of the day. He reports considerable wealth on the acropolis and at least twenty thousand citizens. The figure conveys the importance he attached to Agyrion. It cannot tell us the total population in the way a modern census would."
+        },
+        {
+          "kind": "h4",
+          "text": "The campaign of 392 BC"
+        },
+        {
+          "kind": "p",
+          "text": "As the Carthaginian commander Mago advanced through the interior, several communities sided with him. Agyrion resisted his overtures."
+        },
+        {
+          "kind": "p",
+          "text": "Dionysius of Syracuse secured the support of Agyris, who provided men and supplies. The people of Agyrion knew the roads, fields and valleys around their town. That familiarity with the terrain helped them disrupt Carthaginian supplies."
+        },
+        {
+          "kind": "p",
+          "text": "For a few pages, a town often overlooked in ancient accounts takes a central role in the struggle for Sicily."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, XIV.95–96"
+        },
+        {
+          "kind": "h3",
+          "text": "05.4 — In the footsteps of Heracles"
+        },
+        {
+          "kind": "p",
+          "text": "One of the most memorable stories set in Agira follows Heracles, the Greek hero the Romans called Hercules. On his way back from the tenth of his twelve labours, he crossed Sicily driving the cattle of Geryon."
+        },
+        {
+          "kind": "illustration",
+          "text": "Heracles"
+        },
+        {
+          "kind": "h4",
+          "text": "The tracks in the rock"
+        },
+        {
+          "kind": "p",
+          "text": "On a rocky road near Agyrion, the cattle left hoofprints as deep as if they had stepped in wax. The hero’s own feet left marks too. Heracles understood the strange event as a sign that he was already beginning to share in immortality."
+        },
+        {
+          "kind": "p",
+          "text": "Until then, Diodorus says, Heracles had refused sacrifices. Here in Agyrion, for the first time, he accepted the honours usually reserved for the gods of Olympus. In this telling, Agira marks a turning point on the hero’s path to divinity."
+        },
+        {
+          "kind": "h4",
+          "text": "The lake of Heracles"
+        },
+        {
+          "kind": "p",
+          "text": "In gratitude, Heracles is said to have created a lake outside the town, four stadia in circumference, and given it his name. He also dedicated a sacred enclosure to Geryon, whose cattle had brought him to Sicily."
+        },
+        {
+          "kind": "p",
+          "text": "Whether a feature of the ancient landscape inspired the story of the lake remains unknown."
+        },
+        {
+          "kind": "h4",
+          "text": "Iolaus and the ritual of growing one’s hair"
+        },
+        {
+          "kind": "p",
+          "text": "Heracles also dedicated a sanctuary to Iolaus, his nephew and companion, and called for sacrifices in his honour each year."
+        },
+        {
+          "kind": "p",
+          "text": "Diodorus records a striking local custom. In honour of Iolaus, the people of Agyrion let their hair grow from birth until ceremonies had brought favourable signs. He says the practice continued in his own day."
+        },
+        {
+          "kind": "p",
+          "text": "For a moment, the story of a travelling hero brings us close to the everyday lives of families in ancient Agira."
+        },
+        {
+          "kind": "h4",
+          "text": "Hercules in Agira today"
+        },
+        {
+          "kind": "p",
+          "text": "You can still encounter Hercules in the streets of Agira. The fountain dedicated to him offers a place to pause and recall the story that Diodorus set on a rocky road outside his home town."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, IV.24"
+        },
+        {
+          "kind": "h3",
+          "text": "05.5 — The stone of Agyrion"
+        },
+        {
+          "kind": "p",
+          "text": "When the people of ancient Engyon decided to build a great temple to the Mother Goddesses, they faced a practical problem. Their land lacked suitable building stone. They turned to their neighbours in Agyrion."
+        },
+        {
+          "kind": "illustration",
+          "text": "Stone"
+        },
+        {
+          "kind": "p",
+          "text": "The blocks had to travel nearly a hundred stadia along a route Diodorus describes as exceptionally rough. In a few lines about a temple elsewhere, he gives us a glimpse of the labour, transport and trade that connected the communities of inland Sicily."
+        },
+        {
+          "kind": "cite",
+          "text": "Library of History, IV.80.5"
+        },
+        {
+          "kind": "h3",
+          "text": "05.6 — Where archaeology meets Diodorus"
+        },
+        {
+          "kind": "p",
+          "text": "What remains of the town Diodorus describes? Coins small enough to hold in the palm of a hand tell us something about how Agyrion chose to present itself."
+        },
+        {
+          "kind": "h4",
+          "text": "Heracles on the coins of Agyrion"
+        },
+        {
+          "kind": "p",
+          "text": "A bronze coin struck in Agyrion in the second half of the fourth century BC shows Heracles with his lion skin. Read alongside Diodorus’s account of local worship, the image offers independent evidence of the hero’s place in the town’s public life."
+        },
+        {
+          "kind": "h4",
+          "text": "Zeus Eleutherios"
+        },
+        {
+          "kind": "p",
+          "text": "Another bronze from the same mint bears the head of Zeus Eleutherios, a title associated with freedom. The coin dates from a period of political change across Sicily."
+        },
+        {
+          "kind": "p",
+          "text": "Both coins are now in the Archaeological Museum of the University of Münster in Germany."
+        },
+        {
+          "kind": "coins",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "05.7 — Why did Diodorus write about Agira?"
+        },
+        {
+          "kind": "p",
+          "text": "Why give so much space to a Sicilian hill town in a history of the world? In 2026, Jessica Leigh McKenzie of Macquarie University in Australia devoted a study to this question in The Classical Quarterly."
+        },
+        {
+          "kind": "p",
+          "text": "She draws together three portraits of Agyrion in the Library. We see a prosperous farming community, a town of political and architectural distinction, and a place where religious traditions mattered deeply."
+        },
+        {
+          "kind": "p",
+          "text": "McKenzie suggests that Diodorus also had the Sicily of his own lifetime in mind. By showing what a flourishing community could contribute to its neighbours, he may have been asking readers to consider how Rome treated the people it governed."
+        },
+        {
+          "kind": "p",
+          "text": "On this reading, the passages about Agyrion give us a sense of a writer’s attachment to his home town and his concerns for its future."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "blocks": []
+    }
+  },
+  "faq": [
+    {
+      "question": "Who was Diodorus Siculus?",
+      "answer": "A Greek-speaking historian from Sicily who lived in the first century BC. His Library of History brought together accounts of peoples across the ancient world."
+    },
+    {
+      "question": "Where was Diodorus Siculus born?",
+      "answer": "In Agyrion, now Agira, in the province of Enna in central Sicily. He names his home town in the first book of his history."
+    },
+    {
+      "question": "How many books survive?",
+      "answer": "Fifteen survive substantially intact, Books I–V and XI–XX. Fragments and quotations preserve parts of the others."
+    },
+    {
+      "question": "Did Agira have a Greek theatre?",
+      "answer": "Yes. Diodorus ranked it second only to the theatre of Syracuse for beauty. Its precise location remains uncertain."
+    },
+    {
+      "question": "What connects Hercules with Agira?",
+      "answer": "According to Diodorus, Heracles first accepted divine honours here while driving Geryon’s cattle through Sicily. The hero also appears on coins minted in Agyrion."
+    }
+  ],
+  "tagline": "The man from Agira who set out to tell the history of the world."
+}

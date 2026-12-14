@@ -4386,6 +4386,72 @@
       "en": "Source: the Agira Ecomuseum’s official Facebook page."
     }
   },
+  "diodorusMyrina": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      576,
+      1536
+    ],
+    "alt": {
+      "it": "Mirina indica la via a due Amazzoni, in un’illustrazione ispirata a un gruppo scultoreo.",
+      "en": "Queen Myrina points the way beside two Amazons in a sculpture-inspired illustration."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "diodorusHeracles": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      576,
+      1536
+    ],
+    "alt": {
+      "it": "Eracle con la pelle di leone cammina accanto ai buoi di Gerione su una strada rocciosa.",
+      "en": "Heracles in a lion skin walks beside Geryon’s cattle on a rocky path."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
+  "diodorusStone": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      576,
+      1536
+    ],
+    "alt": {
+      "it": "Due uomini accompagnano un carro trainato da buoi che trasporta un blocco di pietra in salita.",
+      "en": "Two men guide an ox-drawn cart carrying a large stone block uphill."
+    },
+    "author": null,
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Illustrazione di Hello Agira.",
+      "en": "Illustration by Hello Agira."
+    }
+  },
   "diodorusImaginedBust": {
     "width": 647,
     "height": 451,

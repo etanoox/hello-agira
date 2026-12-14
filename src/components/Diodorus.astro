@@ -1,0 +1,117 @@
+---
+import { pageUrl, type Locale } from '../lib/i18n';
+import Photo from './Photo.astro';
+import english from '../data/diodorus-en.json';
+import italian from '../data/diodorus-it.json';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const copy = it ? italian : english;
+const sections = Object.entries(copy.sections);
+const number = (n: number) => String(n).padStart(2,'0');
+const video = 'https://www.youtube.com/watch?v=XRuPmABkPy8';
+const illustrations = {
+  Myrina: 'diodorusMyrina',
+  Heracles: 'diodorusHeracles',
+  Stone: 'diodorusStone',
+} as const;
+const books = Array.from({length:40},(_,i)=>i+1);
+const survives = (n:number) => n<=5 || (n>=11 && n<=20);
+const study = 'https://doi.org/10.1017/S0009838826102006';
+const sources = [['1A','I, 4'],['1B','I, 41'],['3D','III, 52–61'],['4B','IV, 24'],['4D','IV, 80'],['14E','XIV, 95–96'],['16D','XVI, 82–83']];
+---
+<div class="reader">
+  <div id="contents" class="container history-reading-grid opening">
+    <nav aria-label={it?'Indice':'Contents'}>
+      <p class="eyebrow">{it?'In questa pagina':'On this page'}</p>
+      {sections.map(([id,s],i)=><a href={'#'+id}><b>{number(i+1)}</b>{s.title}</a>)}
+    </nav>
+    <div>{copy.intro.map(b=><p>{b.text}</p>)}</div>
+  </div>
+  {sections.map(([id,s],i)=>(
+    <section class="history-reading" id={id} aria-labelledby={id+'-title'}>
+      <div class="container history-reading-grid">
+        <aside><a class="eyebrow" href="#contents">{number(i+1)} / {number(sections.length)} · {it?'Indice':'Contents'} ↑</a>
+          {id==='agyrium' && <nav aria-label="Agyrion">{s.blocks.filter(b=>b.kind==='h3').map((b,j)=><a href={'#agyrion-'+(j+1)}>{b.text}</a>)}</nav>}
+        </aside>
+        <div>
+          <h2 id={id+'-title'}>{s.title}</h2>
+          {s.blocks.map(b=>(
+            b.kind==='h3' ? <h3 id={id==='agyrium'?'agyrion-'+b.text.slice(3,4):undefined}>{b.text}</h3> :
+            b.kind==='h4' ? <h4>{b.text}</h4> :
+            b.kind==='cite' ? <cite>{b.text}</cite> :
+            b.kind==='stats' ? <p class="eyebrow">{it?'40 libri · 30 anni di lavoro':'40 books · 30 years of work'}</p> :
+            b.kind==='books' ? <details open class="panel">
+              <summary>{it?'I 40 libri':'The 40 books'}</summary>
+              <p>{it?'15 conservati (I–V e XI–XX) · 25 frammentari':'15 surviving (I–V and XI–XX) · 25 fragmentary'}</p>
+              <div class="books" aria-hidden="true">{books.map(n=><span class:list={{intact:survives(n)}}>{n}</span>)}</div>
+            </details> :
+            b.kind==='coins' ? <div class="panel">
+              <strong>{it?'Bronzi di Agyrion':'Bronzes from Agyrion'} · Münster</strong>
+              <a href="https://archaeologie.uni-muenster.de/ikmk/object?id=ID3510">{it?'Eracle · circa 338–317 a.C.':'Heracles · c. 338–317 BC'} · M 8203 ↗</a>
+              <a href="https://archaeologie.uni-muenster.de/ikmk/object?id=ID3517">Zeus Eleutherios · 332–317 {it?'a.C.':'BC'} · M 8209 ↗</a>
+            </div> :
+            b.kind==='illustration' ? <figure>
+              <Photo name={illustrations[b.text as keyof typeof illustrations]} lang={lang} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 60vw, 640px"/>
+              <figcaption>{it?'Illustrazione di Hello Agira':'Illustration by Hello Agira'}</figcaption>
+            </figure> : <p>{b.text}</p>
+          ))}
+          {id==='agyrium' && <div class="panel">Jessica Leigh McKenzie · The Classical Quarterly · 2026
+            <a href={study} lang="en">Diodorus Siculus and his Home Town of Agyrium in the Bibliothêkê ↗</a></div>}
+          {id==='agyrium' && <p id="conference">
+            {it?'Il 21 novembre 2026, nella Chiesa del SS. Salvatore di Agira, la Fondazione Franzone ha dedicato un ':'On 21 November 2026, the Fondazione Franzone held a '}
+            <a href={pageUrl('diodorusConference',lang)}>{it?'convegno su Diodoro':'conference on Diodorus'}</a>
+            {it?' ai suoi racconti sull’Egitto, le Amazzoni e gli Atlantidi.':' at SS. Salvatore in Agira, exploring his accounts of Egypt, the Amazons and the Atlantians.'}
+          </p>}
+          {id==='faq' && <>
+            {copy.faq.map(q=><details><summary>{q.question}</summary><p>{q.answer}</p></details>)}
+            <details class="panel"><summary>{it?'Fonti e approfondimenti':'Sources and further reading'}</summary>
+              <h4>{it?'Biblioteca storica':'Library of History'}</h4>
+              {sources.map(([path,label])=><a href={'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/'+path+'%2A.html'}>{it?'Libro':'Book'} {label} ↗</a>)}
+              <h4>{it?'Studi e collezioni':'Research and collections'}</h4>
+              <a href={study}>Jessica Leigh McKenzie · The Classical Quarterly (2026)</a>
+              <a href="https://www.antoniorandazzo.it/provinciaenna/files/Mito_e_Archeologia_degli_Erei_Museo_Diffuso.pdf">Mito e archeologia degli Erei (PDF)</a>
+              <a href="https://archaeologischesmuseum.uni-muenster.de/gottheiten-auf-sizilien-ii">Münster · Gottheiten auf Sizilien II</a>
+              <a href="https://www.iranicaonline.org/articles/diodorus-siculus/">Encyclopaedia Iranica · Diodorus Siculus</a>
+              <a href={video}>Fondazione Franzone · ViU News (2026)</a>
+            </details>
+          </>}
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  figure{max-width:40rem;margin:1.75rem 0}
+  figure :global(img){display:block;width:100%;height:auto;border-radius:1.25rem}
+  figcaption{font-size:.82rem;margin-top:.4rem;color:var(--muted)}
+  #conference{scroll-margin-top:7rem}
+  .reader {background:var(--stone);overflow-wrap:anywhere}
+  .reader :is(section,h3,.opening){scroll-margin-top:7rem}
+  .opening{padding-block:3rem}
+  .reader section{padding-block:3rem}
+  .history-reading-grid>div{min-width:0;max-width:46rem}
+  .reader h2{font-size:clamp(2.35rem,5vw,4.7rem);margin-bottom:2rem;text-wrap:balance}
+  h3,h4{margin:2.5rem 0 1rem;line-height:1.13;text-wrap:balance}
+  h3{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em}
+  h4{font-size:1.35rem}
+  a:not(.button){color:var(--forest);text-decoration:underline;text-underline-offset:.2em}
+  nav a{display:flex;gap:.9rem;border-bottom:1px solid #163b3326;padding:.8rem 0;font-weight:600}
+  .reader nav a{text-decoration:none}
+  .reader a:hover{text-decoration:underline}
+  b{font-variant-numeric:tabular-nums}
+  cite,.panel,details{display:block;max-width:40rem;margin:1.3rem 0;line-height:1.6}
+  cite{color:var(--forest)}
+  details{padding-block:.8rem;border-bottom:1px solid #163b3330}
+  summary{cursor:pointer;font-size:1.14rem;font-weight:700}
+  summary+p{margin-top:.7rem}
+  .panel{background:#fff9;padding:clamp(1rem,3vw,2rem);border-radius:1.4rem}
+  .panel a:not(.button){display:block;margin-top:.85rem}
+  .panel p{margin:1rem 0}
+  .books{display:grid;grid-template-columns:repeat(10,1fr);gap:.25rem}
+  .books span{text-align:center;border:1px solid #163b3344;border-radius:.35rem;padding-block:.4rem;font-variant-numeric:tabular-nums}
+  .intact{background:var(--forest);color:white;font-weight:700}
+  @media(max-width:550px){.books{grid-template-columns:repeat(5,1fr)}}
+  @media(min-width:950px) and (min-height:780px){aside{position:sticky;top:7rem}}
+</style>

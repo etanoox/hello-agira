@@ -1,4 +1,7 @@
 ---
+import Diodorus from './Diodorus.astro';
+import english from '../data/diodorus-en.json';
+import italian from '../data/diodorus-it.json';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
@@ -12,6 +15,7 @@ import { imageReference, serializeSchema } from '../lib/schema';
 interface Props { lang: Locale; person: PersonProfile }
 const { lang, person } = Astro.props;
 const it = lang === 'it';
+const article = person.slugs.it === 'diodoro-siculo' ? (it ? italian : english) : null;
 const alternatePaths = { it: personUrl(person.slugs.it, 'it'), en: personUrl(person.slugs.en, 'en') };
 const historyPath = pageUrl('history', lang);
 const hubPath = peopleUrl(lang);
@@ -40,7 +44,7 @@ const schema = site && {
   ],
 };
 ---
-<Base lang={lang} title={`${person.name[lang]} | ${peopleName[lang]} | Hello Agira`} description={person.summary[lang]} socialPhoto={person.image} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
+<Base lang={lang} title={article ? (it ? "Diodoro Siculo: vita, opere e storia di Agira | Hello Agira" : "Diodorus Siculus: his life, work and Agira | Hello Agira") : `${person.name[lang]} | ${peopleName[lang]} | Hello Agira`} description={person.summary[lang]} socialPhoto={person.image} canonicalPath={alternatePaths[lang]} alternatePaths={alternatePaths}>
   {schema && <script type="application/ld+json" set:html={serializeSchema(schema)}/>}
   <SiteHeader lang={lang} alternatePaths={alternatePaths}/>
   <main id="main" tabindex="-1">
@@ -52,7 +56,7 @@ const schema = site && {
           </nav>
           <p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p>
           <h1 id="person-title">{person.name[lang]}</h1>
-          <p>{person.summary[lang]}</p>
+          <p>{article?.tagline ?? person.summary[lang]}</p>
           <a class="button button-yellow" href={`#${person.sections[0].id}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>
         </div>
         <figure class="route-page-photo profile-photo">
@@ -62,7 +66,7 @@ const schema = site && {
       </div>
     </section>
 
-    {person.sections.map((section, i) => (
+    {article ? <Diodorus lang={lang}/> : person.sections.map((section, i) => (
       <section class="history-reading profile-section" id={section.id} aria-labelledby={`${section.id}-title`}>
         <div class="container history-reading-grid">
           <p class="eyebrow" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>

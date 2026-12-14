@@ -1,0 +1,762 @@
+{
+  "intro": [
+    {
+      "kind": "p",
+      "text": "Oltre duemila anni fa, un uomo nato nel cuore della Sicilia intraprese un’impresa straordinaria. Decise di raccogliere in un’unica opera la storia dei popoli del mondo conosciuto, dalle origini più remote fino alla propria epoca."
+    },
+    {
+      "kind": "p",
+      "text": "Si chiamava Diodoro Siculo."
+    },
+    {
+      "kind": "p",
+      "text": "Dalla sua città natale, l’antica Agyrion, il suo sguardo si spinse fino all’Egitto dei faraoni, alle terre dell’Asia, alle civiltà del Mediterraneo e alle grandi potenze dell’antichità."
+    },
+    {
+      "kind": "p",
+      "text": "La sua opera, la Biblioteca storica, rappresenta ancora oggi una delle testimonianze più preziose per la conoscenza del mondo antico."
+    }
+  ],
+  "sections": {
+    "biography": {
+      "title": "La vita di Diodoro",
+      "blocks": [
+        {
+          "kind": "h3",
+          "text": "Dalla Sicilia al mondo antico"
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro nacque ad Agyrion, l’odierna Agira, e visse nel I secolo a.C., durante uno dei periodi più turbolenti della storia di Roma."
+        },
+        {
+          "kind": "p",
+          "text": "Era l’epoca di Giulio Cesare, delle guerre civili e delle profonde trasformazioni politiche che avrebbero condotto alla fine della Repubblica e alla nascita dell’Impero."
+        },
+        {
+          "kind": "p",
+          "text": "La Sicilia, ormai da tempo sotto il dominio romano, conservava una forte identità culturale greca. In questo ambiente, nel quale convivevano lingue, tradizioni e comunità differenti, si formò lo storico agirino."
+        },
+        {
+          "kind": "p",
+          "text": "Le informazioni sulla sua vita sono relativamente poche. Gran parte di ciò che conosciamo proviene dalle osservazioni autobiografiche che Diodoro inserì nella propria opera."
+        },
+        {
+          "kind": "p",
+          "text": "È lui stesso, nelle pagine iniziali della Biblioteca storica, a ricordare le proprie origini siciliane e a spiegare come la frequentazione dei Romani presenti sull’isola gli avesse permesso di acquisire familiarità con la loro lingua."
+        },
+        {
+          "kind": "p",
+          "text": "Una conoscenza che si sarebbe rivelata particolarmente utile per consultare le testimonianze relative alla storia di Roma."
+        },
+        {
+          "kind": "h3",
+          "text": "I viaggi e la ricerca"
+        },
+        {
+          "kind": "p",
+          "text": "Per realizzare il proprio progetto, Diodoro racconta di aver affrontato lunghi viaggi attraverso diverse regioni dell’Europa e dell’Asia, sostenendo fatiche e pericoli per conoscere direttamente i luoghi che avrebbe descritto."
+        },
+        {
+          "kind": "p",
+          "text": "Visitò anche l’Egitto, una terra che esercitava un fascino straordinario sugli studiosi dell’antichità per la sua storia millenaria, i monumenti e le tradizioni religiose."
+        },
+        {
+          "kind": "p",
+          "text": "Trascorse inoltre un importante periodo a Roma, dove ebbe la possibilità di accedere a una grande quantità di documenti e opere storiografiche."
+        },
+        {
+          "kind": "p",
+          "text": "Proprio Roma, ormai al centro di un vastissimo territorio, offriva condizioni particolarmente favorevoli a chi desiderava ricostruire le vicende di popoli lontani."
+        },
+        {
+          "kind": "p",
+          "text": "Rimangono sconosciuti molti aspetti della sua vita privata, gli anni esatti della nascita e della morte e le circostanze nelle quali concluse la propria esistenza."
+        },
+        {
+          "kind": "p",
+          "text": "Ciò che conosciamo con maggiore chiarezza è il progetto al quale dedicò gran parte della sua vita."
+        }
+      ]
+    },
+    "library": {
+      "title": "La Biblioteca storica",
+      "blocks": [
+        {
+          "kind": "stats",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "Un’intera storia del mondo in quaranta libri"
+        },
+        {
+          "kind": "p",
+          "text": "Immaginare di raccogliere la storia dell’umanità in una sola opera, in un’epoca priva dei moderni strumenti di comunicazione e ricerca, permette di comprendere l’ambizione del progetto di Diodoro."
+        },
+        {
+          "kind": "p",
+          "text": "La sua Biblioteca storica, in greco Bibliothḗkē historikḗ, era composta da quaranta libri."
+        },
+        {
+          "kind": "p",
+          "text": "Lo storico racconta di aver dedicato trent’anni alla realizzazione dell’opera, raccogliendo informazioni, confrontando testimonianze e organizzando avvenimenti appartenenti a epoche e regioni differenti."
+        },
+        {
+          "kind": "p",
+          "text": "Il suo obiettivo era offrire al lettore una visione complessiva della storia, mettendo in relazione le vicende delle diverse comunità umane."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo Diodoro, conoscere il passato permetteva agli uomini di imparare dalle esperienze altrui, comprendere le conseguenze delle proprie azioni e riconoscere gli esempi di comportamento meritevoli di essere ricordati."
+        },
+        {
+          "kind": "h3",
+          "text": "Come era organizzata l’opera"
+        },
+        {
+          "kind": "p",
+          "text": "Libri I–III · Le antiche civiltà extra-greche, l’Egitto, l’Asia, l’Africa e le loro tradizioni."
+        },
+        {
+          "kind": "p",
+          "text": "Libri IV–VI · Le tradizioni mitologiche greche, gli eroi e le vicende precedenti alla guerra di Troia."
+        },
+        {
+          "kind": "p",
+          "text": "Libri VII–XVII · Dalla guerra di Troia alla morte di Alessandro Magno."
+        },
+        {
+          "kind": "p",
+          "text": "Libri XVIII–XL · Dai successori di Alessandro fino all’inizio delle campagne di Giulio Cesare in Gallia."
+        },
+        {
+          "kind": "h3",
+          "text": "Quanto è arrivato fino a noi?"
+        },
+        {
+          "kind": "p",
+          "text": "Dei quaranta libri originari, quindici sono giunti fino a noi in forma sostanzialmente completa. Gli altri sono conosciuti attraverso frammenti, estratti e citazioni conservati da autori ed eruditi delle epoche successive."
+        },
+        {
+          "kind": "p",
+          "text": "Sono conservati i libri dal primo al quinto e dall’undicesimo al ventesimo."
+        },
+        {
+          "kind": "p",
+          "text": "Una parte considerevole della storia della Sicilia antica, delle guerre tra Greci e Cartaginesi e delle vicende di Alessandro Magno è oggi conosciuta anche grazie alla sopravvivenza di queste pagine."
+        },
+        {
+          "kind": "books",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "La memoria di opere scomparse"
+        },
+        {
+          "kind": "p",
+          "text": "Tra le ragioni che rendono la Biblioteca storica così preziosa vi è la presenza di informazioni provenienti da opere che il tempo ha cancellato."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro ebbe accesso a una quantità di testi della storiografia antica molto superiore a quella oggi disponibile. Attraverso il suo lavoro sono sopravvissuti racconti, tradizioni e informazioni che altrimenti rischierebbero di essere definitivamente perduti."
+        }
+      ]
+    },
+    "method": {
+      "title": "Come lavorava uno storico dell’antichità",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Come si poteva ricostruire un avvenimento accaduto centinaia di anni prima? Come distinguere una testimonianza attendibile da un racconto tramandato attraverso le generazioni?"
+        },
+        {
+          "kind": "p",
+          "text": "Sono domande che accompagnano il lavoro degli storici ancora oggi e che Diodoro dovette affrontare durante la composizione della sua opera."
+        },
+        {
+          "kind": "h3",
+          "text": "La ricerca delle fonti"
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro consultò numerosi autori precedenti, tra i quali storici, geografi e studiosi delle tradizioni dei diversi popoli."
+        },
+        {
+          "kind": "p",
+          "text": "La vastità del suo progetto richiedeva di raccogliere materiali molto differenti, confrontare cronologie, selezionare informazioni e inserirle all’interno di un racconto unitario."
+        },
+        {
+          "kind": "p",
+          "text": "Per molto tempo, soprattutto tra Ottocento e primo Novecento, il suo lavoro fu valutato prevalentemente in funzione delle opere precedenti che aveva utilizzato."
+        },
+        {
+          "kind": "p",
+          "text": "Gli studi contemporanei hanno progressivamente restituito maggiore attenzione alle sue scelte narrative, alle interpretazioni personali e alla concezione della storia che attraversa la Biblioteca storica."
+        },
+        {
+          "kind": "p",
+          "text": "Un esempio particolarmente significativo si trova nelle pagine dedicate all’Egitto."
+        },
+        {
+          "kind": "h3",
+          "text": "Il mistero delle piene del Nilo"
+        },
+        {
+          "kind": "p",
+          "text": "Per gli uomini dell’antichità, le periodiche inondazioni del Nilo rappresentavano uno dei grandi fenomeni naturali da spiegare."
+        },
+        {
+          "kind": "p",
+          "text": "Come poteva un fiume aumentare così considerevolmente la propria portata durante la stagione estiva, quando in Egitto le precipitazioni erano estremamente scarse?"
+        },
+        {
+          "kind": "p",
+          "text": "Nel primo libro della Biblioteca storica, Diodoro esamina diverse spiegazioni proposte dagli studiosi che lo avevano preceduto."
+        },
+        {
+          "kind": "p",
+          "text": "Dopo averne discusso i limiti, individua nella teoria di Agatarchide di Cnido quella più vicina alla verità."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo questa interpretazione, le abbondanti piogge stagionali sulle montagne dell’Etiopia alimentavano le acque che raggiungevano il Nilo, provocandone l’aumento della portata."
+        },
+        {
+          "kind": "p",
+          "text": "Il passaggio offre uno sguardo interessante sul metodo dello storico agirino e sulla sua capacità di confrontare spiegazioni concorrenti, valutarne la plausibilità e formulare un proprio giudizio."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, I, 41"
+        }
+      ]
+    },
+    "myths": {
+      "title": "Tra storia e mito",
+      "blocks": [
+        {
+          "kind": "h3",
+          "text": "Raccontare le origini dell’umanità"
+        },
+        {
+          "kind": "p",
+          "text": "Nelle prime pagine della Biblioteca storica, il lettore incontra un mondo popolato da antichi sovrani, divinità, eroi, civiltà remote e avvenimenti straordinari."
+        },
+        {
+          "kind": "p",
+          "text": "Per gli uomini dell’antichità, il confine tra storia e mito era profondamente diverso da quello al quale siamo abituati oggi."
+        },
+        {
+          "kind": "p",
+          "text": "Le tradizioni mitologiche permettevano alle comunità di raccontare le proprie origini, spiegare fenomeni naturali, conservare la memoria dei propri antenati e attribuire un significato ai luoghi nei quali vivevano."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro raccolse molte di queste tradizioni, consegnandoci un patrimonio culturale di straordinaria varietà."
+        },
+        {
+          "kind": "h3",
+          "text": "L’Egitto e le antiche conoscenze"
+        },
+        {
+          "kind": "p",
+          "text": "Grande spazio viene dedicato alla civiltà egizia, alla storia dei suoi sovrani, alle pratiche religiose, ai monumenti e alle conoscenze scientifiche."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro descrive un mondo nel quale sacerdoti e studiosi custodivano tradizioni antichissime, osservavano i fenomeni celesti e conservavano informazioni attraverso le generazioni."
+        },
+        {
+          "kind": "p",
+          "text": "Nelle sue pagine trovano posto anche i racconti dei viaggi che importanti personaggi della cultura greca avrebbero compiuto in Egitto per approfondire le proprie conoscenze."
+        },
+        {
+          "kind": "p",
+          "text": "Queste testimonianze permettono di comprendere il prestigio che la civiltà egizia esercitava nell’immaginario culturale del Mediterraneo antico."
+        },
+        {
+          "kind": "h3",
+          "text": "Quando gli uomini diventavano divinità"
+        },
+        {
+          "kind": "p",
+          "text": "Alcuni racconti conservati da Diodoro riflettono una particolare interpretazione dell’origine delle divinità, conosciuta come evemerismo."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo questa prospettiva, alla base di alcune figure divine poteva esserci il ricordo di uomini che avevano compiuto imprese straordinarie o introdotto innovazioni fondamentali per le proprie comunità."
+        },
+        {
+          "kind": "p",
+          "text": "Sovrani, legislatori e benefattori avrebbero ricevuto, nel corso del tempo, onori sempre più importanti, fino a essere venerati come divinità."
+        },
+        {
+          "kind": "p",
+          "text": "È una prospettiva particolarmente interessante anche per comprendere il racconto di Eracle e il suo legame con Agira."
+        },
+        {
+          "kind": "h3",
+          "text": "Le Amazzoni della Libia"
+        },
+        {
+          "kind": "p",
+          "text": "Tra le narrazioni più affascinanti della Biblioteca storica vi è quella dedicata alle Amazzoni africane."
+        },
+        {
+          "kind": "illustration",
+          "text": "Myrina"
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro conserva una tradizione che colloca queste donne guerriere nella Libia antica, termine con il quale i Greci indicavano territori africani molto più vasti dell’attuale Stato libico."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo il racconto, vivevano presso il lago Tritonide, in una società nella quale le donne assumevano responsabilità politiche e militari, mentre agli uomini erano affidate prevalentemente le attività domestiche."
+        },
+        {
+          "kind": "p",
+          "text": "La loro regina, Mirina, avrebbe guidato spedizioni attraverso vasti territori dell’Africa e dell’Asia, entrando in contatto con numerose popolazioni."
+        },
+        {
+          "kind": "p",
+          "text": "La localizzazione del lago Tritonide e l’eventuale rapporto tra queste tradizioni e le antiche trasformazioni ambientali dell’Africa settentrionale rimangono argomenti di discussione."
+        },
+        {
+          "kind": "h3",
+          "text": "Gli Atlantidi e il racconto di Atlantide"
+        },
+        {
+          "kind": "p",
+          "text": "Nelle pagine dedicate alle Amazzoni compare anche un popolo chiamato Atlantidi."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro ne racconta le tradizioni, le genealogie e le vicende degli antichi sovrani, tra i quali Urano, al quale vengono attribuite importanti conoscenze astronomiche e opere di civilizzazione."
+        },
+        {
+          "kind": "p",
+          "text": "Il nome richiama immediatamente la celebre Atlantide descritta da Platone nei dialoghi Timeo e Crizia."
+        },
+        {
+          "kind": "p",
+          "text": "Le due narrazioni appartengono tuttavia a tradizioni differenti e rispondono a finalità diverse. La loro somiglianza offre interessanti possibilità di confronto, senza dimostrare l’esistenza storica della civiltà descritta da Platone."
+        },
+        {
+          "kind": "p",
+          "text": "Ancora oggi storici, archeologi, geografi e studiosi delle scienze della Terra si interrogano sul rapporto tra questi racconti, la memoria dei popoli e le trasformazioni del paesaggio antico."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, III, 52–61"
+        }
+      ]
+    },
+    "agyrium": {
+      "title": "Quando Diodoro racconta Agira",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Come appariva Agira oltre duemila anni fa? Quali divinità veneravano i suoi abitanti? Quali monumenti caratterizzavano la città?"
+        },
+        {
+          "kind": "p",
+          "text": "A raccontarcelo è uno dei suoi cittadini più illustri."
+        },
+        {
+          "kind": "p",
+          "text": "Tra le migliaia di avvenimenti raccolti nella Biblioteca storica, Diodoro dedica uno spazio particolarmente significativo alla propria terra d’origine."
+        },
+        {
+          "kind": "p",
+          "text": "Attraverso le sue parole possiamo ricostruire alcuni aspetti della storia, della vita religiosa e dello sviluppo monumentale dell’antica Agyrion."
+        },
+        {
+          "kind": "h3",
+          "text": "05.1 — Agyrion, la città natale"
+        },
+        {
+          "kind": "p",
+          "text": "Molto prima che il suo nome diventasse Agira, la città era conosciuta nel mondo antico come Agyrion e, successivamente, con il nome latino di Agyrium."
+        },
+        {
+          "kind": "p",
+          "text": "Sorta su una posizione elevata nel cuore della Sicilia, dominava un territorio attraversato da importanti vie di comunicazione e caratterizzato da ampie vallate e terreni agricoli."
+        },
+        {
+          "kind": "p",
+          "text": "Le sue origini affondano nella storia delle comunità sicule che abitavano l’interno dell’isola."
+        },
+        {
+          "kind": "p",
+          "text": "Nel corso dei secoli, la città entrò in relazione con le popolazioni greche della Sicilia, partecipando alle trasformazioni politiche, economiche e culturali che interessarono l’intero territorio."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro nacque quando Agyrion faceva ormai parte del dominio romano. Nelle sue pagine, tuttavia, rivivono avvenimenti appartenenti a epoche molto precedenti."
+        },
+        {
+          "kind": "h3",
+          "text": "05.2 — Un teatro secondo solo a Siracusa"
+        },
+        {
+          "kind": "p",
+          "text": "Una delle testimonianze più sorprendenti sull’antica Agira riguarda il suo teatro."
+        },
+        {
+          "kind": "p",
+          "text": "Nel IV secolo a.C., la Sicilia attraversò una fase di profonde trasformazioni legate all’arrivo di Timoleonte, il condottiero proveniente da Corinto."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro racconta che Timoleonte pose fine alla tirannide di Apolloniade ad Agyrion e promosse un importante processo di ripopolamento."
+        },
+        {
+          "kind": "p",
+          "text": "Alla città vennero destinati, secondo lo storico, diecimila nuovi coloni, anche in considerazione dell’estensione e della fertilità del suo territorio."
+        },
+        {
+          "kind": "p",
+          "text": "La crescita della popolazione e la prosperità agricola favorirono lo sviluppo urbano."
+        },
+        {
+          "kind": "p",
+          "text": "Fu in questo contesto che Agyrion si arricchì di edifici pubblici e monumenti, tra i quali un teatro che Diodoro considerava il più bello della Sicilia dopo quello di Siracusa."
+        },
+        {
+          "kind": "p",
+          "text": "Lo storico ricorda inoltre la presenza di templi, di un edificio destinato alle riunioni del consiglio cittadino, di una piazza pubblica, di torri monumentali e persino di monumenti funerari caratterizzati da una particolare forma piramidale."
+        },
+        {
+          "kind": "p",
+          "text": "Una descrizione che restituisce l’immagine di una città dalla notevole vitalità economica e culturale."
+        },
+        {
+          "kind": "h4",
+          "text": "Dove si trovava il teatro?"
+        },
+        {
+          "kind": "p",
+          "text": "La posizione esatta dell’antico teatro rimane ancora una questione aperta."
+        },
+        {
+          "kind": "p",
+          "text": "Tra le ipotesi avanzate dagli studiosi figura l’area sottostante le chiese di San Pietro e Sant’Agostino, dove la conformazione naturale del terreno avrebbe potuto favorire la realizzazione di una struttura teatrale."
+        },
+        {
+          "kind": "p",
+          "text": "La testimonianza di Diodoro continua a rappresentare il principale punto di riferimento per conoscere questo importante monumento dell’Agira antica."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, XVI, 82–83"
+        },
+        {
+          "kind": "h3",
+          "text": "05.3 — La città che resistette a Cartagine"
+        },
+        {
+          "kind": "p",
+          "text": "Agli inizi del IV secolo a.C., la Sicilia era attraversata dai conflitti tra le città greche e la potenza cartaginese."
+        },
+        {
+          "kind": "p",
+          "text": "In questo scenario, Agyrion occupava una posizione di particolare importanza."
+        },
+        {
+          "kind": "p",
+          "text": "La città era governata da Agyris, un tiranno al quale Diodoro attribuisce un potere considerevole, esteso anche a numerosi centri fortificati del territorio circostante."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo lo storico, soltanto Dionisio di Siracusa disponeva, tra i tiranni siciliani dell’epoca, di una forza militare superiore alla sua."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro riferisce inoltre che Agyrion contava almeno ventimila cittadini e che sulla sua acropoli erano custodite ingenti ricchezze."
+        },
+        {
+          "kind": "p",
+          "text": "È una cifra che deve essere letta nel contesto della storiografia antica, ma che testimonia il rilievo attribuito alla città nel racconto dello storico."
+        },
+        {
+          "kind": "h4",
+          "text": "La campagna del 392 a.C."
+        },
+        {
+          "kind": "p",
+          "text": "Nel 392 a.C., il comandante cartaginese Magone avanzò attraverso l’interno della Sicilia, ottenendo l’appoggio di diverse comunità."
+        },
+        {
+          "kind": "p",
+          "text": "Agyrion resistette alle sue richieste di alleanza."
+        },
+        {
+          "kind": "p",
+          "text": "Dionisio di Siracusa raggiunse il territorio e ottenne la collaborazione di Agyris, che mise a disposizione dell’esercito alleato uomini e risorse."
+        },
+        {
+          "kind": "p",
+          "text": "La conoscenza delle campagne, delle strade e della conformazione del territorio da parte degli Agirini contribuì alle difficoltà incontrate dall’esercito cartaginese."
+        },
+        {
+          "kind": "p",
+          "text": "Il racconto di Diodoro offre così una rara testimonianza del ruolo assunto dall’antica Agira negli equilibri politici della Sicilia."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, XIV, 95–96"
+        },
+        {
+          "kind": "h3",
+          "text": "05.4 — Sulle orme di Eracle"
+        },
+        {
+          "kind": "p",
+          "text": "Tra le pagine più affascinanti dedicate ad Agira vi sono quelle che raccontano il passaggio di Eracle, l’eroe della mitologia greca conosciuto dai Romani come Ercole."
+        },
+        {
+          "kind": "illustration",
+          "text": "Heracles"
+        },
+        {
+          "kind": "p",
+          "text": "Secondo la tradizione tramandata da Diodoro, durante il viaggio di ritorno dalla decima delle sue celebri dodici fatiche, Eracle attraversò la Sicilia conducendo con sé i buoi di Gerione."
+        },
+        {
+          "kind": "p",
+          "text": "Giunto nei pressi di Agyrion, sarebbe accaduto qualcosa di straordinario."
+        },
+        {
+          "kind": "h4",
+          "text": "Le impronte sulla roccia"
+        },
+        {
+          "kind": "p",
+          "text": "Lungo una strada formata interamente da roccia, gli zoccoli degli animali avrebbero lasciato profonde impronte, come se la pietra fosse stata morbida quanto la cera."
+        },
+        {
+          "kind": "p",
+          "text": "Lo stesso fenomeno si sarebbe verificato al passaggio dell’eroe."
+        },
+        {
+          "kind": "p",
+          "text": "Eracle interpretò il prodigio come un segno della propria futura immortalità."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo Diodoro, fino a quel momento l’eroe aveva rifiutato i sacrifici che gli uomini desideravano offrirgli. Proprio ad Agyrion avrebbe accettato per la prima volta gli onori riservati alle divinità olimpiche."
+        },
+        {
+          "kind": "p",
+          "text": "Nel racconto mitologico, la città assume così un ruolo particolare nel cammino di Eracle verso la divinizzazione."
+        },
+        {
+          "kind": "h4",
+          "text": "Il lago di Eracle"
+        },
+        {
+          "kind": "p",
+          "text": "Per manifestare la propria gratitudine agli abitanti, Eracle avrebbe realizzato davanti alla città un lago dalla circonferenza di quattro stadi, al quale avrebbe dato il proprio nome."
+        },
+        {
+          "kind": "p",
+          "text": "Avrebbe inoltre consacrato un luogo sacro a Gerione, ricordando il protagonista della fatica che lo aveva condotto fino in Sicilia."
+        },
+        {
+          "kind": "p",
+          "text": "Il racconto del lago appartiene alla tradizione mitologica conservata da Diodoro. La sua eventuale corrispondenza con elementi reali del paesaggio antico rimane da accertare."
+        },
+        {
+          "kind": "h4",
+          "text": "Iolao e il rito dei capelli"
+        },
+        {
+          "kind": "p",
+          "text": "Un’altra figura particolarmente importante nella tradizione religiosa di Agyrion era Iolao, nipote e inseparabile compagno di Eracle."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro racconta che l’eroe gli avrebbe dedicato un importante recinto sacro, stabilendo che ogni anno venissero celebrati sacrifici in suo onore."
+        },
+        {
+          "kind": "p",
+          "text": "Lo storico conserva anche il ricordo di una curiosa usanza locale."
+        },
+        {
+          "kind": "p",
+          "text": "Gli abitanti di Agyrion lasciavano crescere i capelli fin dalla nascita in onore di Iolao, fino al compimento di particolari cerimonie religiose attraverso le quali cercavano di ottenere il favore della divinità."
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro riferisce che queste tradizioni erano ancora osservate ai suoi tempi."
+        },
+        {
+          "kind": "p",
+          "text": "Una testimonianza preziosa, capace di avvicinarci alle credenze e alla vita quotidiana degli abitanti dell’antica città."
+        },
+        {
+          "kind": "h4",
+          "text": "Ercole nell’Agira di oggi"
+        },
+        {
+          "kind": "p",
+          "text": "A distanza di oltre duemila anni, la figura di Ercole continua a far parte dell’identità culturale di Agira."
+        },
+        {
+          "kind": "p",
+          "text": "La fontana a lui dedicata rappresenta uno dei luoghi attraverso i quali è possibile riscoprire il legame tra la città contemporanea e le tradizioni mitologiche tramandate dal suo storico più celebre."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, IV, 24"
+        },
+        {
+          "kind": "h3",
+          "text": "05.5 — Le pietre di Agyrion"
+        },
+        {
+          "kind": "p",
+          "text": "Tra i numerosi racconti della Biblioteca storica si nasconde anche una testimonianza delle relazioni economiche tra Agyrion e le altre comunità della Sicilia interna."
+        },
+        {
+          "kind": "illustration",
+          "text": "Stone"
+        },
+        {
+          "kind": "p",
+          "text": "Diodoro racconta che gli abitanti dell’antica Engyon decisero di costruire un grande tempio dedicato alle Dee Madri."
+        },
+        {
+          "kind": "p",
+          "text": "La realizzazione dell’edificio richiedeva materiali adatti alle sue dimensioni e alla sua importanza. Poiché il territorio di Engyon non disponeva della pietra necessaria, gli abitanti si rivolsero alla vicina Agyrion."
+        },
+        {
+          "kind": "p",
+          "text": "I blocchi vennero trasportati lungo un percorso che lo storico descrive come particolarmente accidentato, per una distanza di quasi cento stadi."
+        },
+        {
+          "kind": "p",
+          "text": "Questo breve episodio apre una finestra sulle attività produttive, sui rapporti commerciali e sulle capacità organizzative delle comunità che abitavano l’entroterra siciliano nell’antichità."
+        },
+        {
+          "kind": "cite",
+          "text": "Biblioteca storica, IV, 80, 5"
+        },
+        {
+          "kind": "h3",
+          "text": "05.6 — Quando l’archeologia incontra Diodoro"
+        },
+        {
+          "kind": "p",
+          "text": "Che cosa rimane oggi dell’Agyrion descritta da Diodoro?"
+        },
+        {
+          "kind": "p",
+          "text": "Accanto alle fonti letterarie, l’archeologia e la numismatica offrono importanti strumenti per ricostruire il passato della città."
+        },
+        {
+          "kind": "p",
+          "text": "Le monete antiche, in particolare, conservano informazioni sulle autorità che le emisero, sui rapporti politici tra le comunità e sulle figure religiose nelle quali una popolazione si riconosceva."
+        },
+        {
+          "kind": "h4",
+          "text": "Eracle sulle monete di Agyrion"
+        },
+        {
+          "kind": "p",
+          "text": "Tra gli esemplari conservati nelle collezioni museali europee figura una moneta in bronzo coniata ad Agyrion nella seconda metà del IV secolo a.C., sulla quale compare Eracle con la pelle di leone."
+        },
+        {
+          "kind": "p",
+          "text": "La presenza dell’eroe nella monetazione locale assume un significato particolare se confrontata con le tradizioni religiose descritte da Diodoro."
+        },
+        {
+          "kind": "p",
+          "text": "Le immagini impresse sul bronzo ci mostrano quanto la figura di Eracle fosse presente nella rappresentazione pubblica della città."
+        },
+        {
+          "kind": "h4",
+          "text": "Zeus Eleutherios"
+        },
+        {
+          "kind": "p",
+          "text": "Un altro esemplare attribuito alla zecca di Agyrion raffigura Zeus Eleutherios, il cui appellativo richiama il concetto di libertà."
+        },
+        {
+          "kind": "p",
+          "text": "Si tratta di una testimonianza che si inserisce nel contesto delle trasformazioni politiche della Sicilia della seconda metà del IV secolo a.C."
+        },
+        {
+          "kind": "p",
+          "text": "Entrambi gli esemplari sono oggi conservati presso il Museo archeologico dell’Università di Münster, in Germania."
+        },
+        {
+          "kind": "coins",
+          "text": ""
+        },
+        {
+          "kind": "h3",
+          "text": "05.7 — Perché Diodoro raccontava la sua città?"
+        },
+        {
+          "kind": "p",
+          "text": "Per quale motivo, all’interno di un’opera dedicata alla storia del mondo, Diodoro riservò tanta attenzione alla propria città natale?"
+        },
+        {
+          "kind": "p",
+          "text": "La domanda continua a interessare gli studiosi contemporanei."
+        },
+        {
+          "kind": "p",
+          "text": "Nel 2026 Jessica Leigh McKenzie, ricercatrice della Macquarie University in Australia, ha dedicato uno studio specifico alla presenza di Agyrion nella Biblioteca storica."
+        },
+        {
+          "kind": "p",
+          "text": "La ricerca, pubblicata sulla rivista scientifica The Classical Quarterly della Cambridge University Press, analizza il modo in cui Diodoro presenta la prosperità agricola, l’importanza politica e il prestigio religioso della propria città."
+        },
+        {
+          "kind": "p",
+          "text": "Secondo l’interpretazione della studiosa, questa attenzione potrebbe essere legata anche alle condizioni della Sicilia durante il dominio romano."
+        },
+        {
+          "kind": "p",
+          "text": "Attraverso la descrizione di una terra fertile, ricca di tradizioni e capace di contribuire alla prosperità delle comunità vicine, Diodoro avrebbe espresso una riflessione sulle responsabilità di chi governa e sulla necessità di amministrare i territori conquistati con giustizia e moderazione."
+        },
+        {
+          "kind": "p",
+          "text": "Nelle pagine dedicate ad Agyrion si potrebbe così riconoscere anche la voce di un uomo profondamente legato alla propria terra e preoccupato per il suo futuro."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "blocks": []
+    }
+  },
+  "faq": [
+    {
+      "question": "Chi era Diodoro Siculo?",
+      "answer": "Diodoro Siculo era uno storico siciliano di lingua greca vissuto nel I secolo a.C. È conosciuto soprattutto per aver scritto la Biblioteca storica, una vasta opera dedicata alla storia universale."
+    },
+    {
+      "question": "Dove nacque Diodoro Siculo?",
+      "answer": "Diodoro nacque ad Agyrion, l’attuale Agira, in provincia di Enna, nel cuore della Sicilia. È lo stesso autore a ricordare la propria città natale nel primo libro della sua opera."
+    },
+    {
+      "question": "Quanti libri di Diodoro sono arrivati fino a noi?",
+      "answer": "Sono conservati in forma sostanzialmente completa quindici libri, dal primo al quinto e dall’undicesimo al ventesimo. Degli altri rimangono frammenti, estratti e citazioni."
+    },
+    {
+      "question": "Esisteva un teatro greco ad Agira?",
+      "answer": "Sì. Diodoro ricorda un teatro che considerava il più bello della Sicilia dopo quello di Siracusa. La sua esatta collocazione rimane oggetto di studio."
+    },
+    {
+      "question": "Qual è il rapporto tra Ercole e Agira?",
+      "answer": "Secondo la tradizione mitologica tramandata da Diodoro, Eracle attraversò Agyrion durante il viaggio con i buoi di Gerione e proprio qui accettò per la prima volta gli onori divini. La figura dell’eroe compare anche nella monetazione dell’antica città."
+    }
+  ],
+  "tagline": "L’uomo di Agira che volle raccontare la storia del mondo."
+}
