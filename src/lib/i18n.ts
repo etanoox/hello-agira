@@ -59,6 +59,7 @@ export const itineraryUrl = (id: ItineraryId, lang: Locale) => `${pageUrl('route
 
 export const sightSlugs = {
   workersClub: { it: 'circolo-degli-operai', en: 'workers-club' },
+  argyrium: { it: 'circolo-sociale-argyrium', en: 'argyrium-social-club' },
   materialCultureMuseum: { it: 'museo-della-cultura-materiale', en: 'museum-of-material-culture' },
   zuccaro: { it: 'palazzo-baronale-zuccaro', en: 'palazzo-baronale-zuccaro' },
   saintPhilipCave: { it: 'grotta-di-san-filippo', en: 'cave-of-san-filippo' },

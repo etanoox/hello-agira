@@ -1,4 +1,5 @@
 import { getMaterialCultureMuseumPage } from './material-culture-museum-page';
+import { getArgyriumPage } from './argyrium-page';
 import { getWorkersClubPage } from './workers-club-page';
 import { getZuccaroPage } from './zuccaro-page';
 import { getSaintPhilipCavePage } from './saint-philip-cave-page';
@@ -119,5 +120,5 @@ export function getSightPages(lang: Locale): SightPage[] {
     sources: [
       {title:'Agira città d’arte — Rita Loredana Foti e Salvatore Longo Minnolo',url:'https://www.agira.org/Sintesi-storiche/agira-citta-darte.html'},
     ],
-  }, getAbbeyPage(lang), getSaintAnthonyPage(lang), getAronPage(lang), getCanadianCemeteryPage(lang), getManmanoGussioPage(lang), getRocchePage(lang), getSalvatorePage(lang), getSantaMariaMaggiorePage(lang), getSantaMargheritaPage(lang), getSaintPhilipCavePage(lang), getZuccaroPage(lang), getMaterialCultureMuseumPage(lang), getWorkersClubPage(lang)];
+  }, getAbbeyPage(lang), getSaintAnthonyPage(lang), getAronPage(lang), getCanadianCemeteryPage(lang), getManmanoGussioPage(lang), getRocchePage(lang), getSalvatorePage(lang), getSantaMariaMaggiorePage(lang), getSantaMargheritaPage(lang), getSaintPhilipCavePage(lang), getZuccaroPage(lang), getMaterialCultureMuseumPage(lang), getWorkersClubPage(lang), getArgyriumPage(lang)];
 }

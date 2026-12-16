@@ -4896,5 +4896,122 @@
       "it": "Fotografia di Filippo Anello.",
       "en": "Photo by Filippo Anello."
     }
+  },
+  "argyriumAnello6486": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2048
+    ],
+    "alt": {
+      "it": "Il salone del Circolo Sociale Argyrium con le volte bianche e i giornali sul tavolo.",
+      "en": "The vaulted hall of the Circolo Sociale Argyrium with newspapers on the table."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
+  },
+  "argyriumAnello6488": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1800
+    ],
+    "alt": {
+      "it": "La luce entra dalle porte ad arco e illumina il pavimento a scacchi.",
+      "en": "Light from the arched doorways falls across the chequered floor."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
+  },
+  "argyriumAnello6492": {
+    "width": 1200,
+    "height": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "alt": {
+      "it": "Lo stendardo tricolore con il nastro azzurro accanto alla bacheca dei soci.",
+      "en": "The Italian tricolour with its blue ribbon beside the members’ noticeboard."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
+  },
+  "argyriumAnello6495": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1800
+    ],
+    "alt": {
+      "it": "Una radio e un orologio tra le due porte a vetri del salone.",
+      "en": "A radio and a clock between the two glazed doors of the hall."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
+  },
+  "argyriumAnello6505": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1800
+    ],
+    "alt": {
+      "it": "Il portone e lo stendardo si riflettono sul tavolo dei giornali.",
+      "en": "The entrance and banner reflected on the newspaper table."
+    },
+    "author": "Filippo Anello",
+    "authorUrl": null,
+    "source": null,
+    "license": null,
+    "licenseUrl": null,
+    "date": null,
+    "credit": {
+      "it": "Fotografia di Filippo Anello.",
+      "en": "Photo by Filippo Anello."
+    }
   }
 }
