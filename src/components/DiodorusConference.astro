@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from './SiteHeader.astro';
+import EventPhotoSection from './EventPhotoSection.astro';
+import PhotoGallery from './PhotoGallery.astro';
 import SiteFooter from './SiteFooter.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
@@ -13,6 +15,17 @@ import { serializeSchema } from '../lib/schema';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const l = (it: string, en: string) => lang === 'it' ? it : en;
+const gallery = [
+  { key: 'diodorusConferenceAnello6323', title: l("I relatori davanti al pubblico", "The speakers facing the audience") },
+  { key: 'diodorusConferenceAnello7899', title: l("Il convegno visto dalla navata", "The conference viewed from the nave") },
+  { key: 'diodorusConferenceAnello6363', title: l("I relatori durante un applauso", "The speakers during a round of applause") },
+  { key: 'diodorusConferenceAnello6353', title: l("Un intervento davanti alla platea", "A speaker addressing the audience") },
+  { key: 'diodorusConferenceAnello6419', title: l("Un relatore parla al microfono", "A panellist speaks into a microphone") },
+  { key: 'diodorusConferenceAnello6343', title: l("Un relatore in piedi con il microfono", "A speaker standing with a microphone") },
+  { key: 'diodorusConferenceAnello6373', title: l("Una relatrice al microfono", "A panellist speaking into a microphone") },
+  { key: 'diodorusConferenceAnello6350', title: l("La proiezione dedicata all’antico Egitto", "The projected slide on ancient Egypt") },
+  { key: 'diodorusConferenceAnello6382', title: l("Il pubblico accanto al banner della Fondazione Franzone", "The audience beside the Franzone Foundation banner") },
+] as const;
 const c = conferenceCopy(lang);
 const concluded = eventHasEnded(conference.start.slice(0, 10));
 const paths = { it: pageUrl('diodorusConference', 'it'), en: pageUrl('diodorusConference', 'en') };
@@ -74,6 +87,10 @@ const programme = [
         </ul>
       </div>
     </section>
+    <EventPhotoSection lang={lang} titleId="conference-photos-title" items={[...gallery]}
+      eyebrow={l('IL CONVEGNO IN IMMAGINI', 'THE CONFERENCE IN PICTURES')}
+      title={l('Le foto del convegno.', 'Conference photographs.')}
+      intro={l('I relatori e il pubblico nella chiesa del SS. Salvatore negli scatti di Filippo Anello.', 'Filippo Anello’s photographs of the speakers and audience at the Church of the Most Holy Saviour.')}/>
     <section class="itinerary-next" aria-label={l('Continua a esplorare', 'Keep exploring')}>
       <div class="container itinerary-next-inner">
         <div><p class="eyebrow">{l('IL VIAGGIO CONTINUA', 'KEEP EXPLORING')}</p><h2>{l('Altri appuntamenti ad Agira.', 'More events in Agira.')}</h2></div>
@@ -81,6 +98,7 @@ const programme = [
       </div>
     </section>
   </main>
+  <PhotoGallery lang={lang} items={[...gallery]}/>
   <SiteFooter lang={lang} currentPage="events" alternatePaths={paths}/>
   {graph && <script type="application/ld+json" set:html={serializeSchema(graph)}/>}
 </Base>
