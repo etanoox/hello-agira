@@ -62,6 +62,16 @@ const study = 'https://doi.org/10.1017/S0009838826102006';
             <a href={pageUrl('diodorusConference',lang)}>{it?'convegno su Diodoro':'conference on Diodorus'}</a>
             {it?' ai suoi racconti sull’Egitto, le Amazzoni e gli Atlantidi.':' at SS. Salvatore in Agira, exploring his accounts of Egypt, the Amazons and the Atlantians.'}
           </p>}
+          {id==='agyrium' && <div class="conference-photos">
+            <figure>
+              <Photo name="diodorusConferenceAnello6323" lang={lang} sizes="(max-width: 700px) 90vw, 360px"/>
+              <figcaption>{it?'I relatori davanti al pubblico':'The speakers facing the audience'} · Filippo Anello</figcaption>
+            </figure>
+            <figure>
+              <Photo name="diodorusConferenceAnello6353" lang={lang} sizes="(max-width: 700px) 90vw, 360px"/>
+              <figcaption>{it?'Un intervento durante il convegno':'A speaker addressing the conference'} · Filippo Anello</figcaption>
+            </figure>
+          </div>}
           {id==='faq' && <>
             {copy.faq.map(q=><details><summary>{q.question}</summary><p>{q.answer}</p></details>)}
           </>}
@@ -71,6 +81,10 @@ const study = 'https://doi.org/10.1017/S0009838826102006';
   ))}
 </div>
 <style>
+  .conference-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.75rem}
+  .conference-photos figure{margin:0}
+  @media(max-width:700px){.conference-photos{grid-template-columns:1fr}}
+
   figure{max-width:40rem;margin:1.75rem 0}
   figure :global(img){display:block;width:100%;height:auto;border-radius:1.25rem}
   figcaption{font-size:.82rem;margin-top:.4rem;color:var(--muted)}
