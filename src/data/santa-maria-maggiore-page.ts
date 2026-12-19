@@ -1,10 +1,21 @@
 import type { Locale } from '../lib/i18n';
 import type { SightPage } from './sight-pages';
+import englishAudio from './santa-maria-maggiore-audio-en.json';
+import italianAudio from './santa-maria-maggiore-audio-it.json';
 
 export function getSantaMariaMaggiorePage(lang: Locale): SightPage {
   const l = (it: string, en: string) => lang === 'it' ? it : en;
+  const audio = lang === 'it' ? italianAudio : englishAudio;
+  const seconds = Math.round(audio.chapters.reduce((total, chapter) => total + chapter.durationSeconds, 0));
   return {
     id: 'santaMariaMaggiore',
+    audio: {
+      language: lang,
+      title: l('Santa Maria Maggiore, raccontata.', 'Santa Maria Maggiore, narrated.'),
+      introduction: l('Ascolta la storia della collegiata e scopri le due navate, la Madonna della Catena e la croce bifronte. Ogni traccia ha una trascrizione.', 'Explore the history of the church, its nave and side aisle, Our Lady of the Chain and the double-sided cross. Each track includes a transcript.'),
+      chapters: audio.chapters,
+      credit: l('Audioguida gratuita realizzata e curata da Giuseppe Ricceri per Hello Agira.', 'Free audio guide created and curated by Giuseppe Ricceri for Hello Agira.'),
+    },
     name: l('La Collegiata di Santa Maria Maggiore', 'The Collegiate Church of Santa Maria Maggiore'),
     category: l('Due navate, secoli di storia', 'Two naves, centuries of history'),
     title: l('Collegiata di Santa Maria Maggiore ad Agira: storia e visita | Hello Agira', 'Santa Maria Maggiore Collegiate Church in Agira: history and visiting | Hello Agira'),
@@ -15,6 +26,8 @@ export function getSantaMariaMaggiorePage(lang: Locale): SightPage {
     mapQuery: 'Chiesa di Santa Maria Maggiore, Agira, Sicilia',
     visitorNote: l('Santa Maria Maggiore è un luogo di culto. Verifica in anticipo gli orari e le modalità di apertura e rispetta le eventuali celebrazioni in corso.', 'Santa Maria Maggiore is a place of worship. Check opening hours and access arrangements in advance, and respect any services taking place.'),
     facts: [
+      { label: l('Audioguida', 'Audio guide'), value: l('Italiano · 6 tracce', 'English · 6 tracks') },
+      { label: l('Durata dell’ascolto', 'Listening time'), value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` },
       { label: l('Origini', 'Origins'), value: l('Medievali · tradizione normanna', 'Medieval · traditionally Norman') },
       { label: l('Collegiata dal', 'Collegiate status since'), value: '1689' },
       { label: l('Interno', 'Interior'), value: l('Due navate asimmetriche', 'Two asymmetrical naves') },
