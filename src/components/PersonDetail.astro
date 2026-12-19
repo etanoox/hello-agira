@@ -1,4 +1,7 @@
 ---
+import PlaceAudioGuide from './PlaceAudioGuide.astro';
+import diodorusAudio from '../data/diodorus-audio-it.json';
+import '../styles/sight-detail.css';
 import Diodorus from './Diodorus.astro';
 import english from '../data/diodorus-en.json';
 import italian from '../data/diodorus-it.json';
@@ -57,7 +60,10 @@ const schema = site && {
           <p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p>
           <h1 id="person-title">{person.name[lang]}</h1>
           <p>{article?.tagline ?? person.summary[lang]}</p>
-          <a class="button button-yellow" href={`#${person.sections[0].id}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>
+          {article && it ? <div class="audio-actions">
+            <a class="button button-yellow" href="#audioguida">Ascolta l’audioguida<Icon name="arrow"/></a>
+            <a href="#biography">Leggi la biografia ↓</a>
+          </div> : <a class="button button-yellow" href={`#${person.sections[0].id}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>}
         </div>
         <figure class="route-page-photo profile-photo">
           <Photo name={person.image} lang={lang} priority sizes="(max-width: 700px) 90vw, 45vw"/>
@@ -66,6 +72,9 @@ const schema = site && {
       </div>
     </section>
 
+    {article && it && <div class="container profile-audio">
+      <PlaceAudioGuide lang={lang} guide={diodorusAudio} collapsed eyebrow="ASCOLTA LA STORIA"/>
+    </div>}
     {article ? <Diodorus lang={lang}/> : person.sections.map((section, i) => (
       <section class="history-reading profile-section" id={section.id} aria-labelledby={`${section.id}-title`}>
         <div class="container history-reading-grid">
@@ -110,6 +119,15 @@ const schema = site && {
   <SiteFooter lang={lang} alternatePaths={alternatePaths} internalLinksOnly={person.internalLinksOnly}/>
 </Base>
 <style>
+  .audio-actions {display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:2rem}
+  .audio-actions .button {margin-top:0}
+  .audio-actions a:last-child {color:inherit;text-decoration:underline;text-underline-offset:.25em}
+  .profile-audio {max-width:54rem;padding-block:2.5rem 1rem}
+  .profile-audio :global(.place-audio) {margin:0;padding:0;border:0;scroll-margin-top:7rem}
+  .profile-audio :global(h2) {font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.05em;line-height:1.1}
+  .profile-audio :global(p) {margin-block:.75rem}
+  .profile-audio :global(summary) {cursor:pointer;color:var(--forest);font-weight:600;margin-top:1rem}
+
   .profile-breadcrumb { display: flex; flex-wrap: wrap; gap: .4rem; }
   .profile-breadcrumb a { text-decoration: underline; text-underline-offset: .25em; }
   .route-page-copy h1 { font-size: clamp(2.65rem, 6vw, 6rem); overflow-wrap: anywhere; }
