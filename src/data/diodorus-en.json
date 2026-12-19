@@ -6,7 +6,7 @@
     },
     {
       "kind": "p",
-      "text": "His name was Diodorus Siculus. His curiosity took him far beyond his native Agyrion, to the Egypt of the pharaohs, the lands of Asia and the great powers of the ancient Mediterranean. His Library of History remains one of our richest sources for the ancient world."
+      "text": "His name was Diodorus Siculus. His curiosity took him far beyond his native Agyrion, to the Egypt of the pharaohs, the lands of Asia and the great powers of the ancient Mediterranean. His Bibliotheca historica remains one of our richest sources for the ancient world."
     }
   ],
   "sections": {
@@ -48,7 +48,7 @@
       ]
     },
     "library": {
-      "title": "The Library of History",
+      "title": "The Bibliotheca historica",
       "blocks": [
         {
           "kind": "stats",
@@ -60,7 +60,7 @@
         },
         {
           "kind": "p",
-          "text": "How could one writer bring together events unfolding centuries and continents apart? Diodorus called his work the Bibliothēkē historikē, or Library of History. He wrote in Greek and says the undertaking took thirty years."
+          "text": "How could one writer bring together events unfolding centuries and continents apart? His work is known by its Latin title, Bibliotheca historica. He wrote in Greek and says the undertaking took thirty years."
         },
         {
           "kind": "p",
@@ -145,7 +145,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, I.41"
+          "text": "Bibliotheca historica, I.41"
         }
       ]
     },
@@ -166,7 +166,7 @@
         },
         {
           "kind": "p",
-          "text": "Egypt occupies a special place in the Library. Diodorus writes about its rulers, monuments and religious practices. He describes priests observing the heavens and preserving records across generations."
+          "text": "Egypt occupies a special place in the Bibliotheca historica. Diodorus writes about its rulers, monuments and religious practices. He describes priests observing the heavens and preserving records across generations."
         },
         {
           "kind": "p",
@@ -178,7 +178,7 @@
         },
         {
           "kind": "p",
-          "text": "Some stories in the Library reflect an approach known as euhemerism. The idea is that memories of remarkable people sometimes lie behind the figures worshipped as gods."
+          "text": "Some stories in the Bibliotheca historica reflect an approach known as euhemerism. The idea is that memories of remarkable people sometimes lie behind the figures worshipped as gods."
         },
         {
           "kind": "p",
@@ -222,7 +222,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, III.52–61"
+          "text": "Bibliotheca historica, III.52–61"
         }
       ]
     },
@@ -279,7 +279,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, XVI.82–83"
+          "text": "Bibliotheca historica, XVI.82–83"
         },
         {
           "kind": "h3",
@@ -311,7 +311,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, XIV.95–96"
+          "text": "Bibliotheca historica, XIV.95–96"
         },
         {
           "kind": "h3",
@@ -375,7 +375,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, IV.24"
+          "text": "Bibliotheca historica, IV.24"
         },
         {
           "kind": "h3",
@@ -395,7 +395,7 @@
         },
         {
           "kind": "cite",
-          "text": "Library of History, IV.80.5"
+          "text": "Bibliotheca historica, IV.80.5"
         },
         {
           "kind": "h3",
@@ -439,7 +439,7 @@
         },
         {
           "kind": "p",
-          "text": "She draws together three portraits of Agyrion in the Library. We see a prosperous farming community, a town of political and architectural distinction, and a place where religious traditions mattered deeply."
+          "text": "She draws together three portraits of Agyrion in the Bibliotheca historica. We see a prosperous farming community, a town of political and architectural distinction, and a place where religious traditions mattered deeply."
         },
         {
           "kind": "p",
@@ -459,7 +459,7 @@
   "faq": [
     {
       "question": "Who was Diodorus Siculus?",
-      "answer": "A Greek-speaking historian from Sicily who lived in the first century BC. His Library of History brought together accounts of peoples across the ancient world."
+      "answer": "A Greek-speaking historian from Sicily who lived in the first century BC. His Bibliotheca historica brought together accounts of peoples across the ancient world."
     },
     {
       "question": "Where was Diodorus Siculus born?",

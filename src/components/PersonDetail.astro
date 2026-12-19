@@ -1,6 +1,7 @@
 ---
 import PlaceAudioGuide from './PlaceAudioGuide.astro';
-import diodorusAudio from '../data/diodorus-audio-it.json';
+import englishAudio from '../data/diodorus-audio-en.json';
+import italianAudio from '../data/diodorus-audio-it.json';
 import '../styles/sight-detail.css';
 import Diodorus from './Diodorus.astro';
 import english from '../data/diodorus-en.json';
@@ -60,9 +61,9 @@ const schema = site && {
           <p class="eyebrow">{person.role[lang]} · {person.period[lang]}</p>
           <h1 id="person-title">{person.name[lang]}</h1>
           <p>{article?.tagline ?? person.summary[lang]}</p>
-          {article && it ? <div class="audio-actions">
-            <a class="button button-yellow" href="#audioguida">Ascolta l’audioguida<Icon name="arrow"/></a>
-            <a href="#biography">Leggi la biografia ↓</a>
+          {article ? <div class="audio-actions">
+            <a class="button button-yellow" href="#audioguida">{it ? 'Ascolta l’audioguida' : 'Listen to the audio guide'}<Icon name="arrow"/></a>
+            <a href="#biography">{it ? 'Leggi la biografia' : 'Read the biography'} ↓</a>
           </div> : <a class="button button-yellow" href={`#${person.sections[0].id}`}>{it ? 'Leggi la biografia' : 'Read the biography'}<Icon name="arrow"/></a>}
         </div>
         <figure class="route-page-photo profile-photo">
@@ -72,8 +73,8 @@ const schema = site && {
       </div>
     </section>
 
-    {article && it && <div class="container profile-audio">
-      <PlaceAudioGuide lang={lang} guide={diodorusAudio} collapsed eyebrow="ASCOLTA LA STORIA"/>
+    {article && <div class="container profile-audio">
+      <PlaceAudioGuide lang={lang} guide={it ? italianAudio : englishAudio} collapsed eyebrow={it ? 'ASCOLTA LA STORIA' : 'LISTEN TO THE STORY'}/>
     </div>}
     {article ? <Diodorus lang={lang}/> : person.sections.map((section, i) => (
       <section class="history-reading profile-section" id={section.id} aria-labelledby={`${section.id}-title`}>

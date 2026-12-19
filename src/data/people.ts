@@ -36,7 +36,7 @@ export const people: PersonProfile[] = [{
   role: { it: 'Storico di lingua greca', en: 'Greek-language historian' },
   summary: {
     it: 'Originario dell’antica Agyrion, Diodoro Siculo scrisse la Biblioteca storica, una storia del mondo antico in quaranta libri. Nelle sue pagine trovano spazio anche i miti e le vicende della città da cui proveniva.',
-    en: 'A native of ancient Agyrion, Diodorus Siculus wrote the Library of History, a history of the ancient world in forty books. Its pages also preserve myths and accounts of events from his home town.',
+    en: 'A native of ancient Agyrion, Diodorus Siculus wrote the Bibliotheca historica, a history of the ancient world in forty books. Its pages also preserve myths and accounts of events from his home town.',
   },
   image: 'diodorusImaginedBust',
   caption: { it: 'Ritratto di fantasia', en: 'Imagined portrait' },
@@ -47,7 +47,7 @@ export const people: PersonProfile[] = [{
       paragraphs: [
         {
           it: 'Di Diodoro conosciamo meglio il progetto di scrittura che la vita. Nel proemio della Biblioteca storica si presenta come originario di Agyrion, in Sicilia, l’odierna Agira. Racconta che il contatto con i Romani nell’isola gli aveva dato familiarità con il latino e che a Roma aveva potuto consultare documenti utili al suo lavoro.',
-          en: 'We know more about Diodorus’s writing project than about his life. In the preface to the Library of History he introduces himself as a native of Agyrion in Sicily, today’s Agira. He says that contact with Romans on the island made him familiar with Latin, and that in Rome he was able to consult records for his work.',
+          en: 'We know more about Diodorus’s writing project than about his life. In the preface to the Bibliotheca historica he introduces himself as a native of Agyrion in Sicily, today’s Agira. He says that contact with Romans on the island made him familiar with Latin, and that in Rome he was able to consult records for his work.',
         },
         {
           it: 'Nello stesso libro ricorda un soggiorno in Egitto e afferma di aver dedicato trent’anni all’opera. Sono notizie che ci arrivano dalla sua testimonianza; gli anni esatti della nascita e della morte non sono noti.',
@@ -58,11 +58,11 @@ export const people: PersonProfile[] = [{
     },
     {
       id: 'library',
-      title: { it: 'La Biblioteca storica, in quaranta libri', en: 'The Library of History, in forty books' },
+      title: { it: 'La Biblioteca storica, in quaranta libri', en: 'The Bibliotheca historica, in forty books' },
       paragraphs: [
         {
           it: 'L’idea di Diodoro era riunire in un unico racconto vicende che si svolgevano in luoghi e tempi diversi. Scritta in greco, la Biblioteca storica cominciava dalle origini e dai racconti mitici e arrivava all’età di Giulio Cesare. Accanto alla Grecia e a Roma compaiono l’Egitto, la Sicilia e altri popoli del mondo antico.',
-          en: 'Diodorus set out to bring events from different places and times into a single account. Written in Greek, the Library of History began with origins and myths and reached the age of Julius Caesar. Alongside Greece and Rome, it covers Egypt, Sicily and other peoples of the ancient world.',
+          en: 'Diodorus set out to bring events from different places and times into a single account. Written in Greek, the Bibliotheca historica began with origins and myths and reached the age of Julius Caesar. Alongside Greece and Rome, it covers Egypt, Sicily and other peoples of the ancient world.',
         },
         {
           it: 'Dei quaranta libri sono giunti per intero i primi cinque e quelli dall’XI al XX. Dagli altri restano frammenti. Il testo è prezioso anche perché rielabora opere di autori precedenti, molte delle quali non ci sono pervenute. Confrontarlo con altre testimonianze aiuta a capire dove le versioni concordano e dove divergono.',
