@@ -1,20 +1,33 @@
 import type { Locale } from '../lib/i18n';
 import type { SightPage } from './sight-pages';
+import englishAudio from './saint-philip-cave-audio-en.json';
+import italianAudio from './saint-philip-cave-audio-it.json';
 
 export function getSaintPhilipCavePage(lang: Locale): SightPage {
   const l = (it: string, en: string) => lang === 'it' ? it : en;
+  const audio = lang === 'it' ? italianAudio : englishAudio;
+  const seconds = Math.round(audio.chapters.reduce((total, chapter) => total + chapter.durationSeconds, 0));
   return {
     id: 'saintPhilipCave',
+    audio: {
+      language: lang,
+      title: l('Una grotta, molte storie.', 'One cave, many stories.'),
+      introduction: l('Dalle nicchie funerarie ai sette mercoledì di San Filippo, ascolta la storia della grotta in sette tracce con trascrizione.', 'From the burial niches to the seven Wednesdays of Saint Philip, explore the cave in seven audio tracks, each with a transcript.'),
+      chapters: audio.chapters,
+      credit: l('Audioguida gratuita realizzata e curata da Giuseppe Ricceri per Hello Agira.', 'Free audio guide created and curated by Giuseppe Ricceri for Hello Agira.'),
+    },
     name: l("La Grotta di San Filippo", "The Cave of San Filippo"),
     category: l("Tra la roccia e la memoria", "Between rock and memory"),
     title: l("Grotta di San Filippo ad Agira: storia e visita | Hello Agira", "Cave of San Filippo in Agira: history and visiting | Hello Agira"),
-    description: l("Scopri la Grotta di San Filippo in via Grotte ad Agira: un antico ipogeo funerario, la tradizione del santo e le informazioni per la visita.", "Discover the Cave of San Filippo on Via Grotte in Agira: an ancient underground burial chamber, traditions of the saint and visiting advice."),
+    description: l('Ascolta l’audioguida gratuita della Grotta di San Filippo ad Agira. Scopri le antiche sepolture, la pittura murale e le tradizioni di via Grotte.', 'Listen to the free audio guide to the Cave of San Filippo in Agira. Discover its burial niches, wall painting and the traditions of Via Grotte.'),
     introduction: l("Un antico ambiente scavato nella roccia, dove la memoria del luogo incontra i racconti e la devozione per il patrono di Agira.", "An ancient chamber carved into the rock, where the memory of the place meets stories and devotion to Agira’s patron saint."),
     location: l("Via Grotte · Agira", "Via Grotte · Agira"),
     visitorNote: l("Prima di raggiungerla, verifica le modalità di apertura e la possibilità di accedere all’interno. Rispetta gli ambienti e gli eventuali momenti di preghiera.", "Before visiting, check opening arrangements and whether access inside is possible. Respect the surroundings and any moments of prayer."),
     image: 'saintPhilipCaveAnello',
     mapQuery: '37.6559555,14.5178434',
     facts: [
+      { label: l('Audioguida', 'Audio guide'), value: l('Italiano · 7 tracce', 'English · 7 tracks') },
+      { label: l('Durata dell’ascolto', 'Listening time'), value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` },
       { label: l("Dove", "Location"), value: l("Via Grotte", "Via Grotte") },
       { label: l("Lettura archeologica", "Archaeological interpretation"), value: l("Ipogeo funerario tardoromano", "Late Roman underground burial chamber") },
       { label: l("Tradizione", "Tradition"), value: l("Prima dimora di San Filippo", "Saint Philip’s first dwelling") },
@@ -25,7 +38,7 @@ export function getSaintPhilipCavePage(lang: Locale): SightPage {
         l("La lettura archeologica suggerisce una storia ancora precedente. L’ambiente viene infatti interpretato come un ipogeo funerario di età tardoromana, che nel tempo ha conosciuto usi diversi ed è diventato un luogo di devozione.", "The archaeological interpretation suggests an earlier history. The chamber is understood as a late Roman underground burial place, which served different purposes over time and became a place of devotion."),
         l("La grotta conserva elementi riconducibili alla sua funzione funeraria. Tra questi vi sono gli arcosoli: nicchie sormontate da un arco, destinate ad accogliere sepolture.", "The cave retains features associated with its funerary purpose, including arcosolia: arched recesses intended for burials."),
         l("Il materiale storico locale ricorda anche un successivo utilizzo dell’ambiente come stalla, durante il quale le antiche nicchie sarebbero state impiegate come mangiatoie.", "Local historical accounts also describe a later use as a stable, when the ancient recesses are said to have served as feeding troughs."),
-        l("Queste tracce raccontano le trasformazioni del luogo: uno spazio che, attraverso i secoli, ha assunto significati e funzioni differenti.", "These traces reveal the transformations of a space that has acquired different meanings and functions over the centuries."),
+        l('Secondo la studiosa Daniela Patti, la grotta di San Filippo è l’unico ambiente ancora visibile di un complesso rupestre. Le case circostanti hanno inglobato gli altri ambienti scavati nella roccia.', 'According to researcher Daniela Patti, the cave is the only chamber still visible in a group of spaces cut into the rock. The surrounding houses have absorbed the other chambers.'),
       ] },
       { title: l("La dimora di San Filippo nella tradizione.", "Saint Philip’s dwelling in tradition."), paragraphs: [
         l("Secondo la tradizione, Filippo avrebbe abitato qui dedicandosi alla preghiera e alla sua missione religiosa. Nei racconti locali compare anche Eusebio, suo compagno.", "According to tradition, Philip lived here, devoting himself to prayer and his religious mission. Local accounts also mention his companion Eusebius."),
@@ -40,7 +53,7 @@ export function getSaintPhilipCavePage(lang: Locale): SightPage {
       { title: l("L’interno e l’immagine sulla parete.", "The interior and the image on the wall."), paragraphs: [
         l("Le descrizioni del luogo ricordano un ingresso stretto, affiancato dalle cavità funerarie, e uno spazio che si amplia verso il fondo, dove si trova un altare ligneo dipinto.", "Descriptions mention a narrow entrance flanked by burial recesses and a space that widens towards the back, where a painted wooden altar stands."),
         l("Sulla parete a destra dell’altare sono segnalate tracce di una pittura murale, tradizionalmente identificata con San Filippo. Il materiale locale riferisce che alcuni devoti vi riconoscevano invece un’impronta lasciata dal santo durante uno scontro con il demonio.", "Traces of a wall painting, traditionally identified as Saint Philip, are recorded on the wall to the right of the altar. Local accounts report that some worshippers instead recognised an imprint left by the saint during a struggle with the devil."),
-        l("La pittura e la sua interpretazione devozionale costituiscono aspetti diversi della storia della grotta. La datazione dell’immagine resta da chiarire.", "The painting and its devotional interpretation are different aspects of the cave’s history. The date of the image remains uncertain."),
+        l('In un dattiloscritto inedito su Agira, Sinopoli di Giunta propose di datare la pittura all’epoca bizantina. Lo stato di conservazione dell’immagine rende difficile verificarne la datazione, che rimane incerta.', 'In an unpublished study of Agira, Sinopoli di Giunta suggested that the painting might date to the Byzantine period. Its poor condition makes it difficult to test this hypothesis, and the date remains uncertain.'),
       ] },
       { title: l("Un luogo della devozione agirina.", "A place of devotion in Agira."), paragraphs: [
         l("Le testimonianze sul culto ricordano nella grotta la pratica dei sette mercoledì dedicati a San Filippo, in preparazione alla festa del 12 maggio.", "Accounts of worship recall the observance in the cave of the seven Wednesdays dedicated to Saint Philip in preparation for the feast on 12 May."),
