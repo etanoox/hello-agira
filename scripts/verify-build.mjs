@@ -652,3 +652,15 @@ for (const [lang, slug, venue, admission] of [
   assert.equal(events[0].organizer.name, 'Fondazione Franzone');
 }
 console.log('PASS: Diodorus conference IT/EN, calendar cards, venue, admission, programme, poster and Event markup.');
+
+for (const lang of ['it', 'en']) {
+  const html = htmlAt(sightUrl('materialCultureMuseum', lang));
+  assert.ok(html.includes('data-audio-guide'), lang + ': museum audio guide');
+  assert.equal((html.match(/<a\b[^>]*\sdata-audio-chapter(?:\s|>)/g) || []).length, 8, lang + ': museum chapters');
+  assert.equal((html.match(/<details\b[^>]*id="audioguida-transcript-/g) || []).length, 8, lang + ': museum transcripts');
+  for (let i = 0; i < 8; i++) {
+    const src = '/audio/museo-cultura-materiale/' + lang + '/0' + i + '.mp3';
+    assert.ok(html.includes('href="' + src + '"') && fs.statSync(path.join(directory, src)).size > 0, src);
+  }
+}
+console.log('PASS: Museum IT/EN, 16 audio tracks and transcripts.');

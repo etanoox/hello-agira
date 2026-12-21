@@ -1,13 +1,23 @@
 import type { Locale } from '../lib/i18n';
 import type { SightPage } from './sight-pages';
+import englishAudio from './material-culture-museum-audio-en.json';
+import italianAudio from './material-culture-museum-audio-it.json';
 
 const facebook = 'https://www.facebook.com/EcomuseoAgira';
 
 export function getMaterialCultureMuseumPage(lang: Locale): SightPage {
   const l = (it: string, en: string) => lang === 'it' ? it : en;
-
+  const audio = lang === 'it' ? italianAudio : englishAudio;
+  const seconds = Math.round(audio.chapters.reduce((total, chapter) => total + chapter.durationSeconds, 0));
   return {
     id: 'materialCultureMuseum',
+    audio: {
+      language: lang,
+      title: l('Le mani e i mestieri di Agira', 'The Hands and Crafts of Agira'),
+      introduction: l('Segui il filo di un ricamo, osserva gli attrezzi del calzolaio e scopri Agira in miniatura in otto tracce con trascrizione.', 'Follow a thread of embroidery, explore the shoemaker’s tools and discover Agira in miniature in eight tracks with transcripts.'),
+      chapters: audio.chapters,
+      credit: l('Audioguida gratuita realizzata e curata da Giuseppe Ricceri per Hello Agira.', 'Free audio guide created and curated by Giuseppe Ricceri for Hello Agira.'),
+    },
     name: l('Il Museo della Cultura Materiale', 'The Museum of Material Culture'),
     category: l('Musei e memoria locale', 'Museums and local heritage'),
     title: l('Museo della Cultura Materiale ad Agira | Hello Agira', 'Museum of Material Culture in Agira | Hello Agira'),
@@ -19,6 +29,8 @@ export function getMaterialCultureMuseumPage(lang: Locale): SightPage {
     visitorNote: l('Prima di partire, verifica direttamente con l’Ecomuseo giorni, orari e modalità di visita.', 'Before setting off, check opening days, hours and visiting arrangements directly with the museum.'),
     visitorContacts: [{ label: l('Pagina ufficiale dell’Ecomuseo su Facebook', 'The museum’s official Facebook page'), href: facebook }],
     facts: [
+      { label: l('Audioguida', 'Audio guide'), value: l('Italiano · 8 tracce', 'English · 8 tracks') },
+      { label: l('Durata dell’ascolto', 'Listening time'), value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` },
       { label: l('Indirizzo', 'Address'), value: 'Via Quieto 2, Agira' },
       { label: l('Quartiere', 'Quarter'), value: 'Santa Maria' },
       { label: l('Da vedere', 'Look out for'), value: l('Antichi mestieri, ambienti contadini e Agira in miniatura', 'Traditional crafts, rural interiors and Agira in miniature') },
