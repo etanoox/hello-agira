@@ -13,6 +13,7 @@ for (const name of fs.readdirSync(path.join(directory, 'images'))) {
 const read = file => fs.readFileSync(path.join(directory,file),'utf8');
 const htmlPages = ['it/index.html','en/index.html','it/itinerari/index.html','en/itineraries/index.html','it/cosa-vedere/index.html','en/things-to-see/index.html','it/mangiare/index.html','en/food-and-drink/index.html','it/dormire/index.html','en/where-to-stay/index.html','it/storia/index.html','en/history/index.html','it/eventi/index.html','en/events/index.html','it/sagra-cassatella/index.html','en/cassatella-festival/index.html'];
 const detailPairs = [
+  { it: pageUrl('audio','it'), en: pageUrl('audio','en') },
   { it: '/it/eventi/archivio/', en: '/en/events/archive/' },
   { it: '/it/natale-quartiere-rocche/', en: '/en/christmas-in-the-rocche-quarter/' },
   { it: '/it/storia/personaggi/', en: '/en/history/people/' },
@@ -664,3 +665,15 @@ for (const lang of ['it', 'en']) {
   }
 }
 console.log('PASS: Museum IT/EN, 16 audio tracks and transcripts.');
+
+for (const lang of ['it', 'en']) {
+  const catalogue = htmlAt(pageUrl('audio', lang));
+  const links = [...catalogue.matchAll(/<template [^>]*data-guide [^>]*data-url="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(links.length >= 13 && new Set(links).size === links.length, lang + ': unique audio guides');
+  assert.equal((catalogue.match(/<article data-group=/g) || []).length, links.length);
+  for (const link of links) {
+    const [url, id] = link.split('#');
+    assert.ok(htmlAt(url).includes('id="' + id + '"'), link);
+  }
+}
+console.log('PASS: IT/EN audio guide collections and player links.');

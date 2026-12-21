@@ -1,4 +1,4 @@
-document.querySelectorAll<HTMLElement>('[data-audio-guide]').forEach(root => {
+export function bindAudioGuide(root: HTMLElement) {
   const player = root.querySelector<HTMLAudioElement>('[data-audio-player]')!;
   const chapters = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-audio-chapter]'));
   const full = root.querySelector<HTMLAnchorElement>('[data-audio-full]');
@@ -56,5 +56,7 @@ document.querySelectorAll<HTMLElement>('[data-audio-guide]').forEach(root => {
   });
   root.querySelector<HTMLElement>('[data-audio-tools]')!.hidden=false;
   update();
-});
-export {};
+  return play;
+}
+
+document.querySelectorAll<HTMLElement>('[data-audio-guide]').forEach(bindAudioGuide);

@@ -32,6 +32,7 @@ export const clusters = {
   nativity: { it: 'presepe-vivente', en: 'living-nativity' },
   cassatella: { it: 'cassatella-di-agira', en: 'cassatella-di-agira' },
   services: { it: 'servizi-utili', en: 'useful-services' },
+  audio: { it: 'audioguide', en: 'audio-guides' },
   sights: { it: 'cosa-vedere', en: 'things-to-see' },
   eat: { it: 'mangiare', en: 'food-and-drink' },
   stay: { it: 'dormire', en: 'where-to-stay' },

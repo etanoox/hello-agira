@@ -1,0 +1,232 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import PlaceAudioGuide from './PlaceAudioGuide.astro';
+import { getSightPages, type PlaceAudioGuide as Guide } from '../data/sight-pages';
+import { diodorusSlugs } from '../data/people';
+import italian from '../data/diodorus-audio-it.json';
+import english from '../data/diodorus-audio-en.json';
+import { pageUrl, personUrl, sightUrl, type Locale } from '../lib/i18n';
+import { serializeSchema } from '../lib/schema';
+import type { ImageKey } from '../lib/image-metadata';
+import '../styles/sight-detail.css';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const l = (it: string, en: string) => lang === 'it' ? it : en;
+const paths = { it: pageUrl('audio','it'), en: pageUrl('audio','en') };
+const title = l('Audioguide gratuite di Agira','Free audio guides to Agira');
+const description = l('Scopri Agira in cuffia, dal castello alle antiche botteghe. Audioguide gratuite in italiano e inglese, con capitoli e trascrizioni.', 'Explore Agira from the castle to the old workshops. Free audio guides in English and Italian, with chapters and transcripts.');
+const groups = {
+  churches: l('Chiese e spiritualità','Churches and faith'),
+  history: l('Storia e memoria','History and memory'),
+  palaces: l('Palazzi','Palaces'), museums: l('Musei','Museums'), people: l('Personaggi','People')
+};
+type Entry = { name: string; url: string; image: ImageKey; audio: Guide; group: keyof typeof groups };
+const entries: Entry[] = [];
+for (const place of getSightPages(lang)) {
+  if (!place.audio) continue;
+  const group = ['abbey','saintAnthony','santaMargherita','salvatore','santaMariaMaggiore','saintPhilipCave'].includes(place.id)
+    ? 'churches' : ['zuccaro','manmanoGussio'].includes(place.id) ? 'palaces'
+    : place.id === 'materialCultureMuseum' ? 'museums' : 'history';
+  entries.push({name:place.name, url:sightUrl(place.id,lang), image:place.image, audio:place.audio, group});
+}
+entries.push({name:l('Diodoro Siculo','Diodorus Siculus'), url:personUrl(diodorusSlugs[lang],lang),
+  image:'diodorusImaginedBust', group:'people', audio:lang === 'it' ? italian : english});
+entries.sort((a,b)=>(b.audio.publishedOn ?? '').localeCompare(a.audio.publishedOn ?? ''));
+const [latest, first] = entries;
+const seconds = (audio: Guide) => Math.round(audio.chapters.reduce((sum,c)=>sum+(c.durationSeconds ?? 0),0));
+const duration = (audio: Guide) => {
+  const n = seconds(audio);
+  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' · '+audio.chapters.length+l(' capitoli',' chapters');
+};
+const site = Astro.site;
+const schema = site?.protocol === 'https:' && {
+  '@context':'https://schema.org', '@type':'CollectionPage', '@id':new URL(paths[lang]+'#page',site).href,
+  mainEntity: { '@type':'ItemList', itemListElement:entries.map(({name,url,audio},i)=>({
+    '@type':'ListItem', position:i+1, item:{'@type':'AudioObject', name, inLanguage:lang,
+      url:new URL(url+'#audioguida',site).href, duration:'PT'+seconds(audio)+'S', isAccessibleForFree:true}
+  }))}
+};
+---
+<Base lang={lang} title={title+' | Hello Agira'} description={description} socialPhoto="agiraSunsetTown" canonicalPath={paths[lang]} alternatePaths={paths}>
+  <SiteHeader lang={lang} currentPage="audio"/>
+  <main id="main" tabindex="-1">
+    <section class="opening">
+      <Photo name="agiraSunsetTown" lang={lang} sizes="100vw" priority/>
+      <div class="container">
+        <p class="eyebrow">{title}</p>
+        <h1>{l('Agira da','Listen to')}<br/><span>{l('ascoltare.','Agira.')}</span></h1>
+        <p>{l('Tra le pietre del castello e le botteghe di un tempo, scopri le storie di Agira. In cuffia, per le vie del paese o da casa.', 'From the castle walls to the workshops of days gone by, discover the stories of Agira as you walk through town or listen from home.')}</p>
+        <div class="button-row">
+          <a class="button button-yellow" data-pick data-play="1" href={first.url+'#audioguida'}>{l('Ascolta','Play')} · <span>{first.name}</span></a>
+          <a class="text-link" href="#collection">{l('La raccolta','Browse the collection')} ↓</a>
+        </div>
+      </div>
+      <small>© Giuseppe Ricceri</small>
+    </section>
+    <div class="facts">{entries.length} {l('audioguide · Italiano e inglese · Nessuna app da installare','audio guides · English and Italian · No app required')}</div>
+    <div class="container">
+      <section data-feature>
+        <Photo name={latest.image} lang={lang}/>
+        <div>
+          <p class="eyebrow">{l('Ultima audioguida pubblicata','Latest audio guide')}</p>
+          <h2>{latest.name}</h2>
+          <p>{latest.audio.introduction}</p>
+          <p>{duration(latest.audio)}</p>
+          <div class="button-row">
+            <a class="button button-green" data-play="0" href={latest.url+'#audioguida'}>▶︎ {l('Ascolta','Listen')}</a>
+            <a class="text-link" href={latest.url}>{l('Approfondisci','Read more')}<Icon/></a>
+          </div>
+        </div>
+      </section>
+      <section id="collection">
+        <h2>{l('La raccolta','The collection')}</h2>
+        <div class="filters" hidden>
+          {Object.entries({all:l('Tutte','All'), ...groups}).map(([key,label])=>
+            <button data-filter={key} aria-pressed={key==='all'}>{label}</button>)}
+        </div>
+        <div class="cards">
+          {entries.map(({name,image,url,audio,group},index)=>
+            <article data-group={group} hidden={index===0}>
+              <a class="cover" href={url+'#audioguida'} data-play={index} aria-label={l('Ascolta ','Play ')+name}>
+                <Photo name={image} lang={lang} sizes="(max-width:700px) 95vw, 33vw"/>
+                <span aria-hidden="true">▶︎</span>
+              </a>
+              <p class="eyebrow">{groups[group]}</p>
+              <h3><a href={url}>{name}<Icon name="diagonal"/></a></h3>
+              <p>{duration(audio)}</p>
+            </article>)}
+        </div>
+      </section>
+      <a class="text-link" href={pageUrl('routes',lang)}>{l('A piedi per Agira. Scopri gli itinerari','Explore Agira on foot. Browse itineraries')}<Icon/></a>
+    </div>
+    {entries.map(({audio,name,url},index)=>
+      <template data-guide data-name={name} data-url={url+'#audioguida'}>
+        <PlaceAudioGuide lang={lang} id={'listen-'+index} collapsed compact guide={{...audio,credit:undefined,full:undefined,
+          chapters: audio.chapters.map(c=>({...c,transcript:[]}))}}/>
+      </template>)}
+    <aside hidden id="dock" aria-label={l('Lettore audio','Audio player')}>
+      <div class="container">
+        <div class="now"><a href="#collection"></a><button aria-label={l('Chiudi lettore','Close player')}><Icon name="close"/></button></div>
+        <div data-slot></div>
+      </div>
+    </aside>
+  </main>
+  <SiteFooter lang={lang} currentPage="audio"/>
+  {schema && <script type="application/ld+json" set:html={serializeSchema(schema)}/>}
+</Base>
+<script>
+  import { bindAudioGuide } from '../scripts/place-audio';
+  const guides = [...document.querySelectorAll<HTMLTemplateElement>('template[data-guide]')];
+  const pick = document.querySelector<HTMLAnchorElement>('[data-pick]')!;
+  let choice = 1+Math.floor(Math.random()*(guides.length-1));
+  try {
+    const key = 'hello-agira-audio-pick';
+    const last = Number(sessionStorage.getItem(key));
+    if (last>0) choice = last%(guides.length-1)+1;
+    sessionStorage.setItem(key,String(choice));
+  } catch { /* Rotation is still available without storage. */ }
+  pick.dataset.play = String(choice);
+  pick.href = guides[choice].dataset.url!;
+  pick.querySelector('span')!.textContent = guides[choice].dataset.name!;
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const feature = document.querySelector<HTMLElement>('[data-feature]')!;
+  const buttons = filters.querySelectorAll<HTMLElement>('[data-filter]');
+  filters.hidden = false;
+  buttons.forEach(button=>button.onclick=()=>{
+    const top = filters.getBoundingClientRect().top;
+    const key = button.dataset.filter;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    feature.hidden = key!=='all';
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((card,i)=>{
+      card.hidden = key==='all' ? i===0 : card.dataset.group!==key;
+    });
+    window.scrollBy({top:filters.getBoundingClientRect().top-top,behavior:'instant'});
+  });
+  const dock = document.querySelector<HTMLElement>('#dock')!;
+  const slot = dock.querySelector<HTMLElement>('[data-slot]')!;
+  const label = dock.querySelector('a')!;
+  let opener: HTMLElement;
+  function stop(){
+    slot.querySelector('audio')?.pause();
+    slot.replaceChildren();
+    dock.hidden = true;
+  }
+  dock.querySelector('button')!.onclick=()=>{stop();opener.focus({preventScroll:true});};
+  document.querySelectorAll<HTMLAnchorElement>('[data-play]').forEach(link=>link.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    stop();
+    opener = link;
+    const guide = guides[Number(link.dataset.play)];
+    label.href = guide.dataset.url!;
+    label.textContent = guide.dataset.name!;
+    slot.append(guide.content.cloneNode(true));
+    dock.hidden = false;
+    const play = bindAudioGuide(slot.querySelector<HTMLElement>('[data-audio-guide]')!);
+    void play(0);
+  });
+</script>
+<style>
+  [hidden]{display:none!important}
+  main{padding-bottom:5rem}
+  .opening{position:relative;isolation:isolate;color:white;background:var(--forest-dark);padding:clamp(10rem,14vw,15rem) 0 6rem}
+  .opening :global(img),.opening::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .opening::before{content:'';background:linear-gradient(#021c1bd9,transparent 35%),linear-gradient(90deg,#021f20e6,transparent 90%);z-index:-1}
+  .opening span:not(.button span),.opening .eyebrow{color:var(--grain)}
+  h1{font-size:clamp(3.5rem,9vw,9rem);line-height:.92;letter-spacing:-.06em;margin:1.75rem 0}
+  .opening h1+p{color:white;max-width:27rem;font-size:1.15rem;margin-bottom:2rem}
+  .opening small{position:absolute;bottom:1rem;right:2rem;text-shadow:0 1px 5px #000}
+  .opening .button{gap:.5rem}
+  .opening .text-link{color:white;align-self:center}
+  .facts{background:#e8eadf;text-align:center;padding:1.25rem;font-weight:600}
+  h2{font-size:clamp(2.4rem,4.6vw,5rem);line-height:1;letter-spacing:-.05em}
+  [data-feature]{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:5vw 0;border-bottom:1px solid var(--line)}
+  [data-feature] div>*+*{margin-top:1.3rem}
+  [data-feature] .button-row>*{margin-top:0;align-self:center}
+  [data-feature] :global(img),.cover :global(img){width:100%;object-fit:cover;aspect-ratio:1.45}
+  [data-feature] :global(img){aspect-ratio:1.15}
+  #collection{padding:4rem 0 3rem}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0}
+  .filters button{background:transparent;color:var(--forest);border:1px solid #afbeb6;border-radius:2rem;padding:.65rem 1rem;font:600 .94rem var(--body)}
+  .filters button[aria-pressed=true]{background:var(--forest);color:white}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 2rem;margin-top:2rem}
+  article{padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
+  .cover{position:relative;display:block}
+  .cover span{position:absolute;left:1rem;bottom:1rem;display:grid;place-items:center;width:3.3rem;height:3.3rem;background:var(--grain);color:var(--forest-dark);border-radius:50%}
+  .cover:hover span{background:white}
+  article .eyebrow{margin:1rem 0 .6rem;color:var(--muted)}
+  h3 a,.now{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  h3{font-size:clamp(1.6rem,2.1vw,2.3rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:.75rem}
+  h3+p{font-size:.95rem;color:var(--muted)}
+  #dock{position:fixed;inset:auto 0 0;background:var(--forest-dark);color:white;z-index:25;max-height:70svh;overflow:auto;padding:.45rem 0 calc(.65rem + env(safe-area-inset-bottom))}
+  .now a{font-weight:700;text-decoration:underline}
+  .now button{display:grid;place-items:center;width:44px;height:44px;background:none;border:none;color:white}
+  #dock :global(.place-audio),#dock :global(.place-audio-player){margin:0;padding:0;border:0;background:none}
+  #dock :global(.place-audio-player){display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+  #dock :global(audio){flex:1 1 270px;margin:0;height:44px}
+  #dock :global(p){color:white;font-size:.9rem;flex:1 1 200px}
+  #dock :global(p:empty){display:none}
+  #dock :global(summary){cursor:pointer;font-size:.95rem;padding:.5rem 0}
+  #dock :global(ol){background:var(--stone);color:var(--ink);padding:0 1rem;margin:0}
+  :global(body:has(#dock:not([hidden]))){padding-bottom:16rem}
+  @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){
+    .opening{padding:11rem 0 4rem}
+    .opening::before{background:linear-gradient(#021c1bc9,#021c1b66 22%,#021c1bbf 45%,#021c1bf5)}
+    h1{font-size:15vw}
+    .opening h1+p{font-size:1rem}
+    .opening .button-row{gap:.45rem}
+    .facts{font-size:.87rem}
+    [data-feature],.cards{grid-template-columns:1fr;gap:1.5rem}
+    [data-feature],#collection{padding:2rem 0}
+    .filters button{font-size:.85rem;padding:.65rem}
+    #dock :global(.place-audio-tools){gap:5px}
+    #dock :global(.place-audio-tools button){padding:.55rem}
+    #dock :global([data-audio-start]){display:none}
+  }
+</style>

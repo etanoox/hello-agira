@@ -21,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     { it: '/it/', en: '/en/' },
     { it: pageUrl('services', 'it'), en: pageUrl('services', 'en') },
     { it: pageUrl('routes', 'it'), en: pageUrl('routes', 'en') },
+    { it: pageUrl('audio', 'it'), en: pageUrl('audio', 'en') },
     { it: pageUrl('sights', 'it'), en: pageUrl('sights', 'en') },
     { it: pageUrl('eat', 'it'), en: pageUrl('eat', 'en') },
     { it: pageUrl('stay', 'it'), en: pageUrl('stay', 'en') },

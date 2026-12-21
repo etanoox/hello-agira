@@ -1,9 +1,9 @@
 ---
 const audioFiles = import.meta.glob('/public/audio/**/*', { query: '?url', import: 'default' });
 import type { PlaceAudioGuide, AudioTrack } from '../data/sight-pages';
-import type { Locale } from '../lib/i18n';
-interface Props { guide: PlaceAudioGuide; lang: Locale; id?: string; collapsed?: boolean; eyebrow?: string }
-const { guide, lang, id = 'audioguida', collapsed = false, eyebrow } = Astro.props;
+import { pageUrl, type Locale } from '../lib/i18n';
+interface Props { guide: PlaceAudioGuide; lang: Locale; id?: string; collapsed?: boolean; eyebrow?: string; compact?: boolean }
+const { guide, lang, id = 'audioguida', collapsed = false, compact = false, eyebrow } = Astro.props;
 const ChapterList = collapsed ? 'details' : Fragment;
 const l = (it: string,en: string) => lang === 'it' ? it : en;
 if (!guide.chapters.length) throw new Error('An audio guide needs at least one chapter. Omit audio when unavailable.');
@@ -16,8 +16,8 @@ for (const track of [...guide.chapters, ...(guide.full ? [guide.full] : [])]) {
 if (guide.chapters.some(chapter=>!chapter.title.trim())) throw new Error('Audio chapters need a title.');
 const format = (track: AudioTrack) => track.durationSeconds === undefined ? '' : `${Math.floor(track.durationSeconds/60)}:${String(Math.floor(track.durationSeconds%60)).padStart(2,'0')}`;
 ---
-<section id={id} class="place-audio" data-audio-guide data-lang={lang} aria-labelledby={`${id}-title`}>
-  <div class="place-audio-heading"><p class="eyebrow">{eyebrow ?? l('ASCOLTA IL LUOGO', 'LISTEN TO THIS PLACE')}</p><h2 id={`${id}-title`}>{guide.title}</h2><p>{guide.introduction}</p><span class="place-audio-language">{(guide.language ?? lang) === 'en' ? l('Audio in inglese', 'Audio in English') : l('Audio in italiano', 'Audio in Italian')} · {guide.chapters.length} {l('capitoli', 'chapters')}{collapsed && guide.chapters.every(c=>c.durationSeconds) && ' · '+format({src:'',durationSeconds:guide.chapters.reduce((sum,c)=>sum+(c.durationSeconds ?? 0),0)})}</span></div>
+<section id={id} class="place-audio" data-audio-guide data-lang={lang} aria-label={compact ? guide.title : undefined} aria-labelledby={compact ? undefined : `${id}-title`}>
+  {!compact && <div class="place-audio-heading"><p class="eyebrow">{eyebrow ?? l('ASCOLTA IL LUOGO', 'LISTEN TO THIS PLACE')}</p><h2 id={`${id}-title`}>{guide.title}</h2><p>{guide.introduction}</p><span class="place-audio-language">{(guide.language ?? lang) === 'en' ? l('Audio in inglese', 'Audio in English') : l('Audio in italiano', 'Audio in Italian')} · {guide.chapters.length} {l('capitoli', 'chapters')}{collapsed && guide.chapters.every(c=>c.durationSeconds) && ' · '+format({src:'',durationSeconds:guide.chapters.reduce((sum,c)=>sum+(c.durationSeconds ?? 0),0)})}</span></div>}
   <div class="place-audio-player">
     <p data-current-track>{guide.chapters[0].title}</p>
     <audio controls preload="none" src={guide.chapters[0].src} aria-label={guide.title} data-audio-player>
@@ -33,11 +33,12 @@ const format = (track: AudioTrack) => track.durationSeconds === undefined ? '' :
     <p class="place-audio-status" data-audio-status role="status" aria-live="polite"></p>
   </div>
   <ChapterList>
-  {collapsed && <summary>{l('Capitoli e trascrizioni','Chapters and transcripts')} ({guide.chapters.length})</summary>}
+  {collapsed && <summary>{compact ? l('Capitoli','Chapters') : l('Capitoli e trascrizioni','Chapters and transcripts')} ({guide.chapters.length})</summary>}
   <ol class="place-audio-chapters" aria-label={l('Capitoli audio', 'Audio chapters')}>
     {guide.chapters.map((chapter,index)=><li><span class="place-chapter-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><div><h3>{chapter.title}</h3>{chapter.transcript.some(text=>text.trim()) && <details lang={guide.language ?? lang} id={`${id}-transcript-${index}`}><summary>{l('Leggi la trascrizione', 'Read the transcript')}</summary>{chapter.transcript.map(text=><p>{text}</p>)}</details>}</div><a href={chapter.src} data-audio-chapter data-title={chapter.title} aria-label={`${l('Ascolta', 'Listen to')}: ${chapter.title}`}><span aria-hidden="true">▷</span> {l('Ascolta', 'Listen')} {format(chapter)}</a></li>)}
   </ol>
   </ChapterList>
   {guide.credit && <p class="place-audio-credit">{guide.credit}</p>}
+  {!compact && <a class="text-link" href={pageUrl('audio', lang)}>{lang === 'it' ? 'Tutte le audioguide' : 'All audio guides'} →</a>}
   <script>import '../scripts/place-audio';</script>
 </section>

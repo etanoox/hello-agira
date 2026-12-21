@@ -12,6 +12,7 @@ export function getMaterialCultureMuseumPage(lang: Locale): SightPage {
   return {
     id: 'materialCultureMuseum',
     audio: {
+      publishedOn: '2026-12-21',
       language: lang,
       title: l('Le mani e i mestieri di Agira', 'The Hands and Crafts of Agira'),
       introduction: l('Segui il filo di un ricamo, osserva gli attrezzi del calzolaio e scopri Agira in miniatura in otto tracce con trascrizione.', 'Follow a thread of embroidery, explore the shoemaker’s tools and discover Agira in miniature in eight tracks with transcripts.'),

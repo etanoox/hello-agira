@@ -28,6 +28,8 @@ export interface AudioChapter extends AudioTrack {
   transcript: string[];
 }
 export interface PlaceAudioGuide {
+  /** ISO date of first release, used to feature the newest guide. */
+  publishedOn?: string;
   language?: Locale;
   title: string;
   introduction: string;
