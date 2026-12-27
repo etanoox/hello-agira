@@ -9,7 +9,8 @@ import Icon from './Icon.astro';
 import { conference, conferenceCopy, conferenceGraph, conferenceSpeakers } from '../data/diodorus-conference';
 import { eventHasEnded } from '../lib/event-dates';
 import { imageFile } from '../lib/image-metadata';
-import { pageUrl, sightUrl, type Locale } from '../lib/i18n';
+import { diodorusSlugs } from '../data/people';
+import { pageUrl, personUrl, sightUrl, type Locale } from '../lib/i18n';
 import { serializeSchema } from '../lib/schema';
 
 interface Props { lang: Locale }
@@ -48,7 +49,8 @@ const programme = [
             <h1 id="conference-title">{c.name}</h1>
             <p>{concluded && <><strong>{l('Evento concluso', 'Past event')}</strong><br/></>}<time datetime={conference.start}>{c.date}</time><br/><a href={sightUrl('salvatore', lang)}>{c.venue}</a><br/>{c.admission}</p>
             <p>{beforeBook}<em>{c.book}</em>{afterBook} {c.body}</p>
-            <a class="button button-yellow" href="#programma">{l('Vedi il programma', 'View the programme')}<Icon name="arrow"/></a>
+            <a class="button button-yellow" href={personUrl(diodorusSlugs[lang], lang)}>{l('Diodoro Siculo: vita e opere', 'Diodorus Siculus: life and works')}<Icon name="arrow"/></a>
+            <p><a href="#programma">{l('Vedi il programma del convegno', 'View the conference programme')}</a></p>
           </div>
           <figure class="route-page-photo festival-hero-photo conference-poster">
             <a class="photo-link" href={imageFile(conference.image, 1080)} aria-label={l('Apri la locandina a grandezza intera', 'Open the full-size event poster')}>
