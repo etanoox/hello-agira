@@ -59,6 +59,7 @@ export type ItineraryId = keyof typeof itinerarySlugs;
 export const itineraryUrl = (id: ItineraryId, lang: Locale) => `${pageUrl('routes', lang)}${itinerarySlugs[id][lang]}/`;
 
 export const sightSlugs = {
+  vallone: { it: 'vallone-di-piano-della-corte', en: 'vallone-di-piano-della-corte' },
   workersClub: { it: 'circolo-degli-operai', en: 'workers-club' },
   argyrium: { it: 'circolo-sociale-argyrium', en: 'argyrium-social-club' },
   materialCultureMuseum: { it: 'museo-della-cultura-materiale', en: 'museum-of-material-culture' },

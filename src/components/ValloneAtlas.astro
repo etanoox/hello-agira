@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../lib/i18n';
+const {lang} = Astro.props as {lang: Locale};
+const l = (it:string,en:string)=> lang==='it'?it:en;
+const groups = [l('Tutte','All'),l('Alberi','Trees'),l('Erbe e fiori','Wild plants'),l('Uccelli','Birds'),l('Anfibi e rettili','Amphibians and reptiles'),l('Mammiferi','Mammals')];
+const species = [
+ [1,'Pioppo nero','Black poplar','Populus nigra'],
+ [1,'Salice bianco','White willow','Salix alba'],
+ [2,'Sparto steppico','Esparto grass','Lygeum spartum'],
+ [3,'Grillaio','Lesser kestrel','Falco naumanni'],
+ [3,'Occhione','Eurasian stone-curlew','Burhinus oedicnemus'],
+ [4,'Discoglosso dipinto','Painted frog','Discoglossus pictus'],
+ [4,'Testuggine palustre siciliana','Sicilian pond turtle','Emys trinacris'],
+ [5,'Martora','European pine marten','Martes martes']
+] as const;
+const habitats = ['',l('Bosco lungo il torrente','Streamside woodland'),l('Versanti argillosi','Clay slopes'),l('Spazi aperti','Open country'),l('Ambienti acquatici','Aquatic habitats'),l('Bosco','Woodland')];
+---
+<section id="atlante" aria-labelledby="atlas-title">
+  <p class="eyebrow">{l('NATURA · AGIRA','NATURE · AGIRA')}</p>
+  <h2 id="atlas-title">{l('Atlante del Vallone','Valley field guide')}</h2>
+  <p>{l('Otto specie segnalate dal CUTGANA. Le foto su Wikimedia Commons illustrano le specie e possono provenire da altre località.', 'Eight species recorded by CUTGANA. Wikimedia Commons photographs show the species and may come from other locations.')}</p>
+  <div class="filters" hidden>{groups.map((g,i)=><button type="button" aria-pressed={i===0?'true':'false'} data-filter={i}>{g}</button>)}</div>
+  <output aria-live="polite"></output>
+  <ul>{species.map(([group,it,en,latin])=><li data-habitat={group}>
+    <small>{habitats[group]}</small><h3>{l(it,en)}</h3><i lang="la">{latin}</i>
+    <a target="_blank" rel="noopener noreferrer" href={'https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(latin)} aria-label={l('Foto di ','Photos of ')+l(it,en)}>{l('Vedi foto','View photos')} ↗</a>
+  </li>)}</ul>
+</section>
+<style>
+#atlante{margin-block:3rem;padding:clamp(1rem,3vw,2rem);background:#eff3ea;color:#113e33;border-radius:1.5rem}
+h2{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.1;margin:.6rem 0 1rem}
+p{line-height:1.55}.filters:not([hidden]){display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0 .6rem}
+button{color:inherit;border:1px solid #79988a;border-radius:2rem;padding:.65rem .85rem;font:inherit;font-size:.9rem;background:white;cursor:pointer}
+button[aria-pressed=true]{background:#113e33;color:white}
+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;list-style:none;padding:0;margin:1rem 0 0}
+li{background:white;border-radius:1rem;padding:1.1rem;overflow-wrap:anywhere}
+li[hidden]{display:none}small,output{font-size:.85rem}h3{margin:.5rem 0;font-size:1.25rem;line-height:1.1}a{display:block;color:inherit;text-decoration:underline;margin-top:1rem}
+</style>
+<script>
+const atlas=document.querySelector<HTMLElement>('#atlante');
+if(atlas){
+ const buttons=atlas.querySelectorAll('button');
+ const cards=atlas.querySelectorAll<HTMLElement>('[data-habitat]');
+ atlas.querySelector<HTMLElement>('.filters')!.hidden=false;
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   const filter=button.dataset.filter;
+   let count=0;
+   cards.forEach(card=>{
+     card.hidden=filter!=='0' && filter!==card.dataset.habitat;
+     if(!card.hidden) count++;
+   });
+   atlas.querySelector('output')!.value=count+' / '+cards.length;
+ }));
+}
+</script>

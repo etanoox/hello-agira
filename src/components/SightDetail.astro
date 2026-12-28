@@ -1,4 +1,5 @@
 ---
+import ValloneAtlas from './ValloneAtlas.astro';
 import Base from '../layouts/Base.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -50,13 +51,14 @@ const structured=ready ? {
         <nav class="place-breadcrumb" aria-label={l('Percorso di navigazione','Breadcrumb')}><a href={pageUrl('sights',lang)}>{l('Cosa vedere','Things to see')}</a><span aria-hidden="true"> / </span><span aria-current="page">{place.name}</span></nav>
         <p class="eyebrow">{place.category}</p><h1 id="place-title">{place.name}<span>.</span></h1>
         <div class="place-hero-bottom"><p><Icon name="pin"/>{place.location}</p><a href={fullImage(place.image)} data-gallery-open={place.image} aria-haspopup="dialog" aria-label={place.coverCaption ? `${l('Guarda la foto','View photo')}: ${place.coverCaption}` : l('Apri la fotografia del luogo','Open the place photograph')}><Icon name="plus"/>{l('Guarda la foto','View photo')}</a></div>
-        {place.coverCaption && credit(place.image) && <p class="place-hero-credit">{credit(place.image)}</p>}
+         {place.id==='vallone' && <p class="place-hero-credit">{place.coverCaption}{credit(place.image) ? ' · '+credit(place.image) : ''}</p>}
+        {place.id!=='vallone' && place.coverCaption && credit(place.image) && <p class="place-hero-credit">{credit(place.image)}</p>}
       </div>
     </section>
     <div class="container place-layout">
       <div class="place-main">
         <section class="place-introduction" aria-label={l('Presentazione','Introduction')}><p class="eyebrow">{l('01 / IL LUOGO','01 / THE PLACE')}</p><p class="place-lead">{place.introduction}</p>
-          <div class="place-actions">{place.audio && <a class="button button-green" href="#audioguida">{l('Ascolta l’audioguida','Listen to the audio guide')}<Icon name="arrow"/></a>}<a class="button button-yellow" href={directions} target="_blank" rel="noopener noreferrer">{l('Ottieni indicazioni','Get directions')}<Icon name="diagonal"/></a><a class="text-link" href="#storia">{l('Scopri la storia','Discover the history')}<Icon name="arrow"/></a></div>
+          <div class="place-actions">{place.audio && <a class="button button-green" href="#audioguida">{l('Ascolta l’audioguida','Listen to the audio guide')}<Icon name="arrow"/></a>}<a class="button button-yellow" href={directions} target="_blank" rel="noopener noreferrer">{place.id==='vallone' ? l('Ritrovo in via Zebugg','Meet on Via Zebugg') : l('Ottieni indicazioni','Get directions')}<Icon name="diagonal"/></a><a class="text-link" href="#storia">{place.id==='vallone' ? l('Esplora la riserva','Explore the reserve') : l('Scopri la storia','Discover the history')}<Icon name="arrow"/></a></div>
         </section>
         {place.audio && <PlaceAudioGuide guide={place.audio} lang={lang}/>}
         {place.virtualTour && <section id="tour-360" class="place-story" aria-labelledby="place-tour-heading">
@@ -83,6 +85,7 @@ const structured=ready ? {
             <a class="text-link" href={pageUrl('saintFestival', lang)}>{l('Scopri le feste di San Filippo', 'Discover Saint Philip’s festivals')}<Icon name="arrow"/></a>
           </div>}
         </section>
+        {place.id === 'vallone' && <ValloneAtlas lang={lang}/>}
         <section class="place-highlights" aria-labelledby="look-heading"><p class="eyebrow">{l('FERMATI A GUARDARE','TAKE A CLOSER LOOK')}</p><h2 id="look-heading">{l('I dettagli fanno il luogo.','Details make the place.')}</h2><ol>{place.highlights.map((item,i)=><li><span aria-hidden="true">0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol></section>
       </div>
       <aside class="place-sidebar" aria-label={l('Informazioni per la visita','Visitor information')}>
@@ -95,7 +98,7 @@ const structured=ready ? {
              {place.visitorContacts.map(contact=><a class="text-link" href={contact.href}><span>{contact.label}</span><Icon name="diagonal"/></a>)}
            </div> : null}
          </section>
-        <section class="place-map-card" aria-labelledby="place-map-heading"><h2 id="place-map-heading">{l('Dove si trova','Where to find it')}</h2><p>{place.location}</p>
+        <section class="place-map-card" aria-labelledby="place-map-heading"><h2 id="place-map-heading">{place.id==='vallone' ? l('Punto di ritrovo','Meeting point') : l('Dove si trova','Where to find it')}</h2><p>{place.id==='vallone' ? l('Via Zebugg, Agira · Conferma il punto esatto con il CUTGANA.','Via Zebugg, Agira · Confirm the exact spot with CUTGANA.') : place.location}</p>
           <PlaceMapFrame lang={lang} name={place.name} src={mapEmbed}/>
           <a class="text-link" href={mapUrl} target="_blank" rel="noopener noreferrer">{l('Apri in Google Maps','Open in Google Maps')}<Icon name="diagonal"/></a>
         </section>

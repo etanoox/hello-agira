@@ -22,6 +22,7 @@ const title = l('Audioguide gratuite di Agira','Free audio guides to Agira');
 const description = l('Scopri Agira in cuffia, dal castello alle antiche botteghe. Audioguide gratuite in italiano e inglese, con capitoli e trascrizioni.', 'Explore Agira from the castle to the old workshops. Free audio guides in English and Italian, with chapters and transcripts.');
 const groups = {
   churches: l('Chiese e spiritualità','Churches and faith'),
+  nature: l('Natura e paesaggio','Nature and landscape'),
   history: l('Storia e memoria','History and memory'),
   palaces: l('Palazzi','Palaces'), museums: l('Musei','Museums'), people: l('Personaggi','People')
 };
@@ -31,7 +32,7 @@ for (const place of getSightPages(lang)) {
   if (!place.audio) continue;
   const group = ['abbey','saintAnthony','santaMargherita','salvatore','santaMariaMaggiore','saintPhilipCave'].includes(place.id)
     ? 'churches' : ['zuccaro','manmanoGussio'].includes(place.id) ? 'palaces'
-    : place.id === 'materialCultureMuseum' ? 'museums' : 'history';
+    : place.id === 'materialCultureMuseum' ? 'museums' : place.id === 'vallone' ? 'nature' : 'history';
   entries.push({name:place.name, url:sightUrl(place.id,lang), image:place.image, audio:place.audio, group});
 }
 entries.push({name:l('Diodoro Siculo','Diodorus Siculus'), url:personUrl(diodorusSlugs[lang],lang),

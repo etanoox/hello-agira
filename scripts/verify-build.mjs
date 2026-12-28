@@ -676,10 +676,21 @@ for (const lang of ['it', 'en']) {
     assert.ok(html.includes('href="' + src + '"') && fs.statSync(path.join(directory, src)).size > 0, src);
   }
   for (const name of ['Enzo Torcetta', 'Rino Granata', 'Bartolo Timpanaro']) assert.ok(html.includes(name), lang + ': ' + name);
+  const valleyUrl = sightUrl('vallone', lang);
+  const valley = htmlAt(valleyUrl);
+  assert.ok(htmlAt(pageUrl('sights', lang)).includes('href="' + valleyUrl + '"'));
+  assert.ok(valley.includes('id="atlante"') && valley.includes('data-audio-guide'));
+  assert.equal((valley.match(/id="audioguida-transcript-/g) || []).length, 7);
+  for (let i = 0; i < 7; i++) {
+    const src = '/audio/vallone-di-piano-della-corte/' + lang + '/0' + i + '.mp3';
+    assert.ok(valley.includes('href="' + src + '"') && fs.statSync(path.join(directory, src)).size > 0, src);
+  }
   const catalogue = htmlAt(pageUrl('audio', lang));
+  assert.ok(catalogue.includes('data-group="nature"'));
   const links = [...catalogue.matchAll(/<template [^>]*data-guide [^>]*data-url="([^"]+)"/g)].map(m => m[1]);
-  assert.ok(links.length >= 14 && new Set(links).size === links.length, lang + ': unique audio guides');
+  assert.ok(links.length >= 15 && new Set(links).size === links.length, lang + ': unique audio guides');
   assert.equal((catalogue.match(/<article data-group=/g) || []).length, links.length);
+  assert.ok(links.includes(valleyUrl + '#audioguida'));
   assert.ok(links.includes(sightUrl('workersClub', lang) + '#audioguida'), lang + ': workers club in catalogue');
   for (const link of links) {
     const [url, id] = link.split('#');
