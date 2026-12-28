@@ -1,6 +1,9 @@
 import { sightUrl, type Locale } from '../lib/i18n';
 import type { SightPage } from './sight-pages';
 
+import englishAudio from './workers-club-audio-en.json';
+import italianAudio from './workers-club-audio-it.json';
+
 const officialSite = 'https://www.circolooperaiagira.it/operai/';
 const streetAddress = 'Via Vittorio Emanuele 338/340';
 
@@ -10,6 +13,17 @@ export function getWorkersClubPage(lang: Locale): SightPage {
 
   return {
     id: 'workersClub',
+    audio: {
+      publishedOn: '2026-12-28',
+      language: lang,
+      title: l('Il Circolo degli Operai di Agira', 'The Workers’ Club of Agira'),
+      introduction: l(
+        'Che cosa scrisse Garibaldi agli operai di Agira? Dalla lettera di Caprera alle elezioni del 2026, ascolta la storia del Circolo in sei tracce.',
+        'What did Garibaldi write to the workers of Agira? Follow the club’s story in six tracks, from his letter from Caprera to the elections of 2026.',
+      ),
+      chapters: (lang === 'it' ? italianAudio : englishAudio).chapters,
+      credit: l('Audioguida gratuita realizzata e curata da Giuseppe Ricceri per Hello Agira.', 'Free audio guide created and curated by Giuseppe Ricceri for Hello Agira.'),
+    },
     name,
     category: l('Storia del lavoro e vita associativa', 'Labour history and community life'),
     title: l('Circolo degli Operai di Agira: storia e sede | Hello Agira', 'Circolo degli Operai: Agira’s historic workers’ club | Hello Agira'),
@@ -22,8 +36,8 @@ export function getWorkersClubPage(lang: Locale): SightPage {
       'Founded in 1865 as a mutual aid society, Agira’s workers’ club tells the story of labour, solidarity and community life in the town.',
     ),
     storyIntroduction: l(
-      'Una lettera arrivata da Caprera, le targhe consegnate ai soci dopo quarantacinque anni di iscrizione, una sala cinematografica da tenere aperta. Sono episodi di epoche diverse che raccontano il ruolo del Circolo nella vita di Agira, dalla nascita della società operaia agli incontri culturali di oggi.',
-      'A letter from Caprera, plaques for members of forty-five years and a cinema to keep open. These episodes from different eras tell the story of the club’s place in the life of Agira, from the founding of the workers’ society to today’s cultural gatherings.',
+      'Una lettera arrivata da Caprera, le targhe consegnate ai soci dopo quarantacinque anni di iscrizione, le elezioni del dicembre 2026. Sono episodi di epoche diverse che raccontano il ruolo del Circolo nella vita di Agira, dalla nascita della società operaia agli incontri culturali di oggi.',
+      'A letter from Caprera, plaques for members of forty-five years and the December 2026 elections. These episodes from different eras tell the story of the club’s place in the life of Agira, from the founding of the workers’ society to today’s cultural gatherings.',
     ),
     image: 'workersClubFacade',
     coverCaption: l('La facciata del Circolo degli Operai', 'The façade of the Circolo degli Operai'),
@@ -44,6 +58,7 @@ export function getWorkersClubPage(lang: Locale): SightPage {
     ),
     visitorContacts: [{ label: l('Sito ufficiale del Circolo', 'Official club website'), href: officialSite }],
     facts: [
+      { label: l('Audioguida', 'Audio guide'), value: l('Italiano · 6 tracce', 'English · 6 tracks') },
       { label: l('Indirizzo', 'Address'), value: `${streetAddress}, Agira` },
       { label: l('Fondazione', 'Founded'), value: l('19 febbraio 1865', '19 February 1865') },
       { label: l('Origine', 'Origins'), value: l('Società operaia di mutuo soccorso', 'Workers’ mutual aid society') },
@@ -68,7 +83,7 @@ export function getWorkersClubPage(lang: Locale): SightPage {
       ] },
       { title: l('5. Gli eventi e gli incontri culturali', '5. Events and cultural gatherings'), paragraphs: [
         l('Nel marzo 2022 il Circolo ha ospitato una tappa di DOC – Rassegna del cinema itinerante, con cortometraggi siciliani proposti in collaborazione con il comitato delle donne del Circolo. Nello stesso mese ha organizzato un concerto per l’8 marzo.', 'In March 2022 the club hosted a stop on the DOC touring film programme, with Sicilian short films presented in collaboration with the club’s women’s committee. That same month it organised a concert for International Women’s Day.'),
-        l('Nel 2025 il consiglio di amministrazione ha deliberato di concedere in uso i locali del cinema per permettere alla sala di continuare la sua attività.', 'In 2025 the club’s board voted to make the cinema premises available free of charge so the venue could continue operating.'),
+        l('Nel dicembre 2026 i soci hanno eletto Enzo Torcetta presidente del Circolo, con Rino Granata e Bartolo Timpanaro come vicepresidenti.', 'In December 2026, members elected Enzo Torcetta as president of the club, with Rino Granata and Bartolo Timpanaro as vice presidents.'),
         l('Nel corso degli anni la sede ha ospitato conferenze e dibattiti ed è ancora oggi un luogo d’incontro culturale ad Agira. Per feste come il Carnevale, i soci continuano a ritrovarsi per ballare e passare una serata insieme.', 'Over the years the club has hosted talks and debates and it remains a place for cultural gatherings in Agira. On occasions such as Carnival, members still get together for an evening of dancing.'),
       ] },
       { title: l('6. La memoria del Circolo, raccontata dai soci', '6. The story of the club, told by its members'), paragraphs: [

@@ -667,10 +667,20 @@ for (const lang of ['it', 'en']) {
 console.log('PASS: Museum IT/EN, 16 audio tracks and transcripts.');
 
 for (const lang of ['it', 'en']) {
+  const html = htmlAt(sightUrl('workersClub', lang));
+  assert.ok(html.includes('data-audio-guide'), lang + ': workers club audio guide');
+  assert.equal((html.match(/<a\b[^>]*\sdata-audio-chapter(?:\s|>)/g) || []).length, 6, lang + ': workers club chapters');
+  assert.equal((html.match(/<details\b[^>]*id="audioguida-transcript-/g) || []).length, 6, lang + ': workers club transcripts');
+  for (let i = 0; i < 6; i++) {
+    const src = '/audio/circolo-degli-operai/' + lang + '/0' + i + '.mp3';
+    assert.ok(html.includes('href="' + src + '"') && fs.statSync(path.join(directory, src)).size > 0, src);
+  }
+  for (const name of ['Enzo Torcetta', 'Rino Granata', 'Bartolo Timpanaro']) assert.ok(html.includes(name), lang + ': ' + name);
   const catalogue = htmlAt(pageUrl('audio', lang));
   const links = [...catalogue.matchAll(/<template [^>]*data-guide [^>]*data-url="([^"]+)"/g)].map(m => m[1]);
-  assert.ok(links.length >= 13 && new Set(links).size === links.length, lang + ': unique audio guides');
+  assert.ok(links.length >= 14 && new Set(links).size === links.length, lang + ': unique audio guides');
   assert.equal((catalogue.match(/<article data-group=/g) || []).length, links.length);
+  assert.ok(links.includes(sightUrl('workersClub', lang) + '#audioguida'), lang + ': workers club in catalogue');
   for (const link of links) {
     const [url, id] = link.split('#');
     assert.ok(htmlAt(url).includes('id="' + id + '"'), link);
