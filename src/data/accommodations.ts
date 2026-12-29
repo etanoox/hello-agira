@@ -30,4 +30,5 @@ export const accommodations: Accommodation[] = [
   { id: 'mariu', name: 'Mariù', address: 'Via Sandro Pertini, 34, secondo piano, 94011 Agira (EN)', bookingUrl: 'https://www.booking.com/hotel/it/mariu-agira.it.html', category: 'shortStay', cir: '19086001C245971', cin: 'IT086001C2S9NT694M', coordinates: [14.5206862, 37.6585235] },
   { id: 'sopra-la-piazza', name: 'Sopra La Piazza', address: 'Via San Francesco di Paola, 94011 Agira (EN)', bookingUrl: 'https://www.booking.com/Share-Wvjm7w', category: 'shortStay', cir: '19086001C229472', cin: 'IT086001C2DTBTKF6V', coordinates: [14.5219002, 37.6570892] },
   { id: 'talia', name: 'Talìa', address: 'Via Giacomo Matteotti, 3, 94011 Agira (EN)', bookingUrl: 'https://www.booking.com/Share-GkgCxS', category: 'bedBreakfast', rating: 'threeStars', cir: '19086001C102325', cin: 'IT086001C18NX829PZ', coordinates: [14.5185843, 37.65899] },
+  { id: 'via-roma-home-relax', name: 'Via Roma Home Relax', address: 'Via Roma, 26, 94011 Agira (EN)', websiteUrl: 'https://viaromahomerelax.it/', category: 'shortStay', cir: '19086001C266102', cin: 'IT086001C2PDJVYNP2', coordinates: [14.5216, 37.6568], approximateLocation: true },
 ];
