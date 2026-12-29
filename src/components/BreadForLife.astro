@@ -37,10 +37,16 @@ const graph = Astro.site?.protocol === 'https:' ? getBreadForLifeGraph(Astro.sit
       <p class="eyebrow festival-topline">{l('AGIRA · TRADIZIONE E SOLIDARIETÀ', 'AGIRA · TRADITION AND SOLIDARITY')}</p>
       <div class="festival-hero-grid"><div class="route-page-copy"><h1 id="bread-title">{c.heading}</h1><p>{c.intro}</p>
         <div class="festival-date-lockup"><span>{l('35ª EDIZIONE · INGRESSO GRATUITO', '35TH EDITION · FREE ADMISSION')}</span><div><strong>05</strong><p>{l('GENNAIO', 'JANUARY')}<br/>2027</p></div></div>
-        <a class="button button-yellow" href="#programma">{l('L’appuntamento', 'The event')}<Icon name="arrow"/></a>
+        <a class="button button-yellow" href="#programma">{l('Programma e locandina', 'Programme and poster')}<Icon name="arrow"/></a>
       </div><figure class="route-page-photo festival-hero-photo"><a class="photo-link" href={imageUrl} data-gallery-open={hero} aria-haspopup="dialog" aria-label={l('Ingrandisci la foto della manifestazione', 'Enlarge the event photograph')}><Photo name={hero} lang={lang} priority sizes="(max-width: 700px) 92vw, 48vw"/></a><figcaption><span>{heroTitle}</span><span>{photos[hero].credit[lang]}</span></figcaption></figure></div>
     </div></section>
-    {c.sections.map(section => <section id={section.id} class="festival-story section" aria-labelledby={`${section.id}-title`}><div class="container festival-story-grid"><div><p class="eyebrow">{section.label}</p><h2 id={`${section.id}-title`}>{section.title}</h2></div><div class="festival-story-copy">{section.paragraphs.map(text => <p>{text}</p>)}{section.id === 'comunita' && <div class="festival-plan-links"><a class="text-link" href={pageUrl('nativity', lang)}>{l('Scopri il Presepe Vivente', 'Explore the Living Nativity')}<Icon name="arrow"/></a></div>}</div></div></section>)}
+    {c.sections.map(section => <section id={section.id} class="festival-story section" aria-labelledby={`${section.id}-title`}><div class="container festival-story-grid"><div><p class="eyebrow">{section.label}</p><h2 id={`${section.id}-title`}>{section.title}</h2></div><div class="festival-story-copy">{section.paragraphs.map(text => <p>{text}</p>)}{section.id === 'programma' && (
+          <a class="bread-poster" href="/images/un-pane-per-la-vita-2027.webp" target="_blank" rel="noopener">
+            <img src="/images/un-pane-per-la-vita-2027.webp" width="1122" height="1402" loading="lazy"
+              alt={l('Locandina ufficiale della 35ª edizione di Un Pane per la Vita ad Agira', 'Official poster for the 35th Un Pane per la Vita in Agira (in Italian)')} />
+            <span class="text-link">{l('Ingrandisci la locandina', 'Enlarge the poster')}<Icon name="diagonal"/></span>
+          </a>
+        )}{section.id === 'comunita' && <div class="festival-plan-links"><a class="text-link" href={pageUrl('nativity', lang)}>{l('Scopri il Presepe Vivente', 'Explore the Living Nativity')}<Icon name="arrow"/></a></div>}</div></div></section>)}
     <EventPhotoSection lang={lang} titleId="bread-photos-title" items={items}
       eyebrow={l('04 / IL RACCONTO FOTOGRAFICO', '04 / THE PHOTOGRAPHIC STORY')}
       title={l('I volti della comunità.', 'The faces of the community.')}
@@ -52,3 +58,8 @@ const graph = Astro.site?.protocol === 'https:' ? getBreadForLifeGraph(Astro.sit
   <PhotoGallery lang={lang} items={[{ key: hero, title: heroTitle }, ...items]}/>
   {graph && <script type="application/ld+json" set:html={serializeSchema(graph)}/>}
 </Base>
+
+<style>
+  .bread-poster { display: grid; gap: 1rem; margin-top: 2rem; max-width: 28rem; }
+  .bread-poster img { width: 100%; height: auto; }
+</style>
