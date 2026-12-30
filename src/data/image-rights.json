@@ -1,5 +1,10 @@
 {
   "people": {
+    "amici-del-presepe": {
+      "name": "Associazione Amici del Presepe",
+      "type": "Organization",
+      "licenseContactUrl": "https://www.facebook.com/AmicidelPresepeAgiraOfficialPage"
+    },
     "filippo-anello": {
       "name": "Filippo Anello",
       "type": "Person",
@@ -32,6 +37,51 @@
     }
   },
   "images": {
+    "breadForLifeGallery01": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery02": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery03": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery04": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery05": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery06": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery07": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeGallery08": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
+    "breadForLifeOven": {
+      "creatorId": "amici-del-presepe",
+      "copyrightHolderId": "amici-del-presepe",
+      "licenseContactId": "amici-del-presepe"
+    },
     "grotta": {
       "creatorId": null
     },
